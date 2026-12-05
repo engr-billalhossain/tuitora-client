@@ -228,19 +228,19 @@ function CheckoutInner() {
 
   if (isPending) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#050B0E] text-white">
-        <Loader2 className="h-6 w-6 animate-spin text-[#B6F70B]" />
+      <main className="flex min-h-[70vh] items-center justify-center bg-background text-foreground">
+        <Loader2 className="h-6 w-6 animate-spin text-brand" />
       </main>
     );
   }
 
   if (alreadyPro) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#050B0E] px-5 text-white">
-        <div className="w-full max-w-md rounded-2xl border border-[#B6F70B]/30 bg-[#0B1215] p-8 text-center">
-          <Crown className="mx-auto h-10 w-10 text-[#E8C34A]" />
+      <main className="flex min-h-[70vh] items-center justify-center bg-background px-5 text-foreground">
+        <div className="w-full max-w-md rounded-2xl border border-[#B6F70B]/30 bg-secondary p-8 text-center">
+          <Crown className="mx-auto h-10 w-10 text-gold" />
           <h1 className="mt-4 text-xl font-extrabold">You are already PRO</h1>
-          <p className="mt-2 text-sm text-gray-400">
+          <p className="mt-2 text-sm text-muted-foreground">
             Your account already has all PRO features unlocked.
           </p>
           <Link
@@ -255,57 +255,57 @@ function CheckoutInner() {
   }
 
   return (
-    <main className="min-h-[80vh] bg-[#050B0E] px-5 py-12 text-white">
+    <main className="min-h-[80vh] bg-background px-5 py-12 text-foreground">
       <div className="mx-auto max-w-[960px]">
         <Link
           href="/pricing"
-          className="inline-flex items-center gap-2 text-[13px] font-semibold text-gray-400 hover:text-[#B6F70B]"
+          className="inline-flex items-center gap-2 text-[13px] font-semibold text-muted-foreground hover:text-brand"
         >
           <ArrowLeft className="h-4 w-4" /> Back to pricing
         </Link>
 
         <div className="mt-8 grid gap-6 md:grid-cols-[1fr_1.3fr]">
           {/* Order summary */}
-          <section className="rounded-2xl border border-[#1E2A2E] bg-[#0B1215] p-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3 py-1 text-[10px] font-bold text-[#E8C34A]">
+          <section className="rounded-2xl border border-border bg-secondary p-6">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3 py-1 text-[10px] font-bold text-gold">
               <Crown className="h-3 w-3" /> PRO PLAN
             </span>
             <h1 className="mt-4 text-2xl font-extrabold">{price.label}</h1>
-            <p className="mt-2 text-[13px] leading-relaxed text-gray-400">
+            <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               One-time upgrade. PRO is activated on your account as soon as the
               payment is confirmed.
             </p>
 
-            <div className="mt-6 flex items-end gap-1 border-t border-[#1E2A2E] pt-5">
-              <span className="text-4xl font-extrabold text-[#B6F70B]">
+            <div className="mt-6 flex items-end gap-1 border-t border-border pt-5">
+              <span className="text-4xl font-extrabold text-brand">
                 ${(price.amount / 100).toFixed(2)}
               </span>
-              <span className="pb-1 text-[12px] text-gray-500">USD</span>
+              <span className="pb-1 text-[12px] text-muted-foreground">USD</span>
             </div>
 
-            <ul className="mt-5 space-y-3 text-[13px] text-gray-300">
+            <ul className="mt-5 space-y-3 text-[13px] text-foreground/80">
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#B6F70B]" /> Unlimited plan features
+                <CheckCircle2 className="h-4 w-4 text-brand" /> Unlimited plan features
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#B6F70B]" /> Verified PRO badge
+                <CheckCircle2 className="h-4 w-4 text-brand" /> Verified PRO badge
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#B6F70B]" /> Active on your own account
+                <CheckCircle2 className="h-4 w-4 text-brand" /> Active on your own account
               </li>
             </ul>
           </section>
 
           {/* Payment */}
-          <section className="rounded-2xl border border-[#1E2A2E] bg-[#0B1215] p-6">
+          <section className="rounded-2xl border border-border bg-secondary p-6">
             <h2 className="text-lg font-bold">Payment details</h2>
-            <p className="mt-1 text-[12px] text-gray-500">
+            <p className="mt-1 text-[12px] text-muted-foreground">
               Your card details are handled by Stripe and never touch this server.
             </p>
 
             {loading ? (
-              <div className="mt-8 flex items-center gap-2 text-sm text-gray-400">
-                <Loader2 className="h-4 w-4 animate-spin text-[#B6F70B]" />
+              <div className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
+                <Loader2 className="h-4 w-4 animate-spin text-brand" />
                 Preparing secure checkout...
               </div>
             ) : error && !setup ? (
@@ -345,8 +345,8 @@ function CheckoutInner() {
                   )}
                 </button>
 
-                <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-gray-500">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#B6F70B]" />
+                <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
+                  <ShieldCheck className="h-3.5 w-3.5 text-brand" />
                   Secured by Stripe ·Encrypted payment
                 </p>
               </form>
@@ -354,16 +354,16 @@ function CheckoutInner() {
           </section>
         </div>
 
-        <section className="mt-6 rounded-2xl border border-white/10 bg-[#0B1215] p-6 text-center">
-          <h2 className="text-sm font-bold text-white">Prefer Stripe Checkout?</h2>
-          <p className="mt-1 text-[12px] text-gray-500">
+        <section className="mt-6 rounded-2xl border border-border bg-secondary p-6 text-center">
+          <h2 className="text-sm font-bold text-foreground">Prefer Stripe Checkout?</h2>
+          <p className="mt-1 text-[12px] text-muted-foreground">
             Pay on Stripe&apos;s secure hosted page. The price is fixed by the server.
           </p>
           <button
             type="button"
             onClick={startHostedCheckout}
             disabled={hostedLoading}
-            className="mt-4 inline-flex h-11 items-center gap-2 rounded-xl border border-[#B6F70B]/50 px-6 text-[13px] font-extrabold text-[#B6F70B] transition-colors hover:bg-[#B6F70B]/10 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-4 inline-flex h-11 items-center gap-2 rounded-xl border border-[#B6F70B]/50 px-6 text-[13px] font-extrabold text-brand transition-colors hover:bg-[#B6F70B]/10 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {hostedLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -382,8 +382,8 @@ export default function CheckoutPage() {
   return (
     <React.Suspense
       fallback={
-        <main className="flex min-h-[70vh] items-center justify-center bg-[#050B0E]">
-          <Loader2 className="h-6 w-6 animate-spin text-[#B6F70B]" />
+        <main className="flex min-h-[70vh] items-center justify-center bg-background">
+          <Loader2 className="h-6 w-6 animate-spin text-brand" />
         </main>
       }
     >

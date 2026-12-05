@@ -30,7 +30,7 @@ type Profile = {
 };
 
 const inputClass =
-  "h-11 w-full rounded-xl border border-white/10 bg-[#141C21] px-3.5 text-[13px] text-white outline-none transition-colors placeholder:text-gray-600 focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10";
+  "h-11 w-full rounded-xl border border-border bg-card px-3.5 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10";
 
 export default function ProfilePage() {
   const { data: session, isPending, refetch } = useSession();
@@ -134,17 +134,17 @@ export default function ProfilePage() {
 
   if (isPending || loading) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#050B0E] text-white">
-        <Loader2 className="h-6 w-6 animate-spin text-[#B6F70B]" />
+      <main className="flex min-h-[70vh] items-center justify-center bg-background text-foreground">
+        <Loader2 className="h-6 w-6 animate-spin text-brand" />
       </main>
     );
   }
 
   if (!session?.user?.id) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#050B0E] px-5 text-white">
-        <div className="max-w-md rounded-2xl border border-white/10 bg-[#0B1215] p-8 text-center">
-          <ShieldCheck className="mx-auto h-10 w-10 text-[#B6F70B]" />
+      <main className="flex min-h-[70vh] items-center justify-center bg-background px-5 text-foreground">
+        <div className="max-w-md rounded-2xl border border-border bg-secondary p-8 text-center">
+          <ShieldCheck className="mx-auto h-10 w-10 text-brand" />
           <h1 className="mt-4 text-xl font-extrabold">Sign in to view your profile</h1>
           <Link
             href="/sign-in?callbackURL=/profile"
@@ -158,17 +158,17 @@ export default function ProfilePage() {
   }
 
   return (
-    <main className="min-h-[85vh] bg-[#050B0E] px-5 py-10 text-white">
+    <main className="min-h-[85vh] bg-background px-5 py-10 text-foreground">
       <div className="mx-auto max-w-[760px]">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 text-[13px] font-semibold text-gray-400 hover:text-[#B6F70B]"
+          className="inline-flex items-center gap-2 text-[13px] font-semibold text-muted-foreground hover:text-brand"
         >
           <ArrowLeft className="h-4 w-4" /> Back to dashboard
         </Link>
 
         <h1 className="mt-7 text-3xl font-extrabold tracking-tight">My Profile</h1>
-        <p className="mt-2 text-[13px] text-gray-400">
+        <p className="mt-2 text-[13px] text-muted-foreground">
           Keep your contact details up to date. Your role and plan can only be
           changed by an administrator or a verified payment.
         </p>
@@ -181,7 +181,7 @@ export default function ProfilePage() {
 
         <form
           onSubmit={handleSave}
-          className="mt-8 rounded-2xl border border-white/10 bg-[#0B1215] p-6 sm:p-8"
+          className="mt-8 rounded-2xl border border-border bg-secondary p-6 sm:p-8"
         >
           <div className="flex flex-wrap items-center gap-5">
             <div className="relative">
@@ -193,17 +193,17 @@ export default function ProfilePage() {
                   className="h-20 w-20 rounded-full border-2 border-[#B6F70B]/40 object-cover"
                 />
               ) : (
-                <span className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#B6F70B]/40 bg-[#B6F70B]/10 text-2xl font-extrabold text-[#B6F70B]">
+                <span className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#B6F70B]/40 bg-[#B6F70B]/10 text-2xl font-extrabold text-brand">
                   {(name || "U").charAt(0).toUpperCase()}
                 </span>
               )}
             </div>
             <div>
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-[12px] font-bold text-white transition-colors hover:border-[#B6F70B]">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border px-4 py-2 text-[12px] font-bold text-foreground transition-colors hover:border-[#B6F70B]">
                 {uploading ? (
-                  <Loader2 className="h-4 w-4 animate-spin text-[#B6F70B]" />
+                  <Loader2 className="h-4 w-4 animate-spin text-brand" />
                 ) : (
-                  <Upload className="h-4 w-4 text-[#B6F70B]" />
+                  <Upload className="h-4 w-4 text-brand" />
                 )}
                 {uploading ? "Uploading..." : "Upload photo"}
                 <input
@@ -214,7 +214,7 @@ export default function ProfilePage() {
                   className="hidden"
                 />
               </label>
-              <p className="mt-2 text-[11px] text-gray-500">
+              <p className="mt-2 text-[11px] text-muted-foreground">
                 JPG/PNG up to 5 MB. Stored securely on ImgBB.
               </p>
             </div>
@@ -222,7 +222,7 @@ export default function ProfilePage() {
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-2 block text-[12px] font-semibold text-gray-300">
+              <span className="mb-2 block text-[12px] font-semibold text-foreground/80">
                 Full name
               </span>
               <input
@@ -235,13 +235,13 @@ export default function ProfilePage() {
               />
             </label>
             <label className="block">
-              <span className="mb-2 block text-[12px] font-semibold text-gray-300">
+              <span className="mb-2 block text-[12px] font-semibold text-foreground/80">
                 Email address (read only)
               </span>
               <input value={profile?.email ?? ""} readOnly className={`${inputClass} opacity-60`} />
             </label>
             <label className="block">
-              <span className="mb-2 block text-[12px] font-semibold text-gray-300">
+              <span className="mb-2 block text-[12px] font-semibold text-foreground/80">
                 Phone number
               </span>
               <input
@@ -253,11 +253,11 @@ export default function ProfilePage() {
               />
             </label>
             <div className="block">
-              <span className="mb-2 block text-[12px] font-semibold text-gray-300">
+              <span className="mb-2 block text-[12px] font-semibold text-foreground/80">
                 Profile photo
               </span>
-              <div className="flex h-11 items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#141C21] px-3.5">
-                <span className="truncate text-[12px] text-gray-400">
+              <div className="flex h-11 items-center justify-between gap-3 rounded-xl border border-border bg-card px-3.5">
+                <span className="truncate text-[12px] text-muted-foreground">
                   {image ? "Uploaded to ImgBB" : "No photo uploaded yet"}
                 </span>
                 {image && (
@@ -274,7 +274,7 @@ export default function ProfilePage() {
           </div>
 
           <label className="mt-5 block">
-            <span className="mb-2 block text-[12px] font-semibold text-gray-300">
+            <span className="mb-2 block text-[12px] font-semibold text-foreground/80">
               Bio
             </span>
             <textarea
@@ -285,12 +285,12 @@ export default function ProfilePage() {
               placeholder="Tell students a little about yourself..."
               className={`${inputClass} h-auto resize-y py-3`}
             />
-            <span className="mt-1 block text-right text-[10px] text-gray-600">
+            <span className="mt-1 block text-right text-[10px] text-muted-foreground">
               {bio.length}/500
             </span>
           </label>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-6">
             <button
               type="submit"
               disabled={saving}
@@ -299,11 +299,11 @@ export default function ProfilePage() {
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               {saving ? "Saving..." : "Save changes"}
             </button>
-            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-bold capitalize text-gray-300">
+            <span className="rounded-full border border-border bg-foreground/5 px-3 py-1.5 text-[11px] font-bold capitalize text-foreground/80">
               {profile?.role}
             </span>
             {isProValue(profile?.plan) && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3 py-1.5 text-[11px] font-bold text-[#E8C34A]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3 py-1.5 text-[11px] font-bold text-gold">
                 <Crown className="h-3.5 w-3.5" /> PRO member
               </span>
             )}

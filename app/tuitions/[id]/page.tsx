@@ -4,7 +4,7 @@ import { TuitionDetails } from "@/components/tuitions/TuitionDetails";
 
 export default function TuitionDetailsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#080D0F]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
       <TuitionDetails />
     </Suspense>
   );

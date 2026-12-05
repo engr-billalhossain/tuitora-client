@@ -78,18 +78,18 @@ export default function StudentDashboardPage() {
   ];
 
   return (
-    <div className="-mx-4 -mt-4 min-h-screen bg-[#080D0F] text-white sm:-mx-6 sm:-mt-6">
+    <div className="-mx-4 -mt-4 min-h-screen bg-background text-foreground sm:-mx-6 sm:-mt-6">
       <div className="mx-auto max-w-[1100px] px-4 py-7 sm:px-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B6F70B]/50 bg-[#B6F70B]/5">
-              <GraduationCap className="h-5 w-5 text-[#B6F70B]" />
+              <GraduationCap className="h-5 w-5 text-brand" />
             </span>
             <div>
-              <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-white">
+              <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-foreground">
                 Student Dashboard
               </h1>
-              <p className="mt-1.5 text-[11px] text-gray-500">
+              <p className="mt-1.5 text-[11px] text-muted-foreground">
                 Find tuitions, track applications and save bookmarks.
               </p>
             </div>
@@ -106,9 +106,9 @@ export default function StudentDashboardPage() {
           <StatsGrid items={stats} />
         </div>
 
-        <div className="mt-5 rounded-2xl border border-white/[0.07] bg-[#10191D] p-6">
-          <h2 className="text-[15px] font-extrabold text-white">Pick up where you left off</h2>
-          <p className="mt-1 text-[12px] text-gray-400">
+        <div className="mt-5 rounded-2xl border border-border bg-card p-6">
+          <h2 className="text-[15px] font-extrabold text-foreground">Pick up where you left off</h2>
+          <p className="mt-1 text-[12px] text-muted-foreground">
             Browse the latest approved batches or review the applications you have already sent.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
@@ -120,7 +120,7 @@ export default function StudentDashboardPage() {
             </Link>
             <Link
               href="/dashboard/student/my-applications"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-5 text-[12px] font-bold text-gray-200 transition-colors hover:border-[#B6F70B] hover:text-[#B6F70B]"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-5 text-[12px] font-bold text-foreground/80 transition-colors hover:border-[#B6F70B] hover:text-brand"
             >
               My Applications
             </Link>

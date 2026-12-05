@@ -16,23 +16,23 @@ export type InfoPageProps = {
 /** Shared, consistent layout for the static informational pages. */
 export function InfoPage({ eyebrow, title, intro, icon: Icon, sections }: InfoPageProps) {
   return (
-    <div className="min-h-screen bg-[#050B0E] text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <main className="mx-auto max-w-[900px] px-5 py-14 sm:px-8 sm:py-20">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[12px] font-semibold text-gray-400 transition-colors hover:text-[#B6F70B]"
+          className="inline-flex items-center gap-2 text-[12px] font-semibold text-muted-foreground transition-colors hover:text-brand"
         >
           <ArrowLeft className="h-4 w-4" /> Back to home
         </Link>
 
-        <div className="mt-8 flex items-center gap-2 text-[11px] font-bold tracking-wide text-[#B6F70B] uppercase">
+        <div className="mt-8 flex items-center gap-2 text-[11px] font-bold tracking-wide text-brand uppercase">
           <Icon className="h-4 w-4" />
           {eyebrow}
         </div>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-[40px]">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-gray-400">
+        <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">
           {intro}
         </p>
 
@@ -40,12 +40,12 @@ export function InfoPage({ eyebrow, title, intro, icon: Icon, sections }: InfoPa
           {sections.map((section) => (
             <section
               key={section.heading}
-              className="rounded-2xl border border-white/[0.07] bg-[#0B1215] p-6"
+              className="rounded-2xl border border-border bg-secondary p-6"
             >
-              <h2 className="text-[15px] font-extrabold text-white">
+              <h2 className="text-[15px] font-extrabold text-foreground">
                 {section.heading}
               </h2>
-              <p className="mt-2 text-[12px] leading-[1.8] text-gray-400">
+              <p className="mt-2 text-[12px] leading-[1.8] text-muted-foreground">
                 {section.body}
               </p>
             </section>
@@ -53,10 +53,10 @@ export function InfoPage({ eyebrow, title, intro, icon: Icon, sections }: InfoPa
         </div>
 
         <div className="mt-10 rounded-2xl border border-[#B6F70B]/25 bg-[#B6F70B]/5 p-6 text-center">
-          <h2 className="text-[16px] font-extrabold text-white">
+          <h2 className="text-[16px] font-extrabold text-foreground">
             Ready to find your next tutor?
           </h2>
-          <p className="mt-1 text-[12px] text-gray-400">
+          <p className="mt-1 text-[12px] text-muted-foreground">
             Browse hundreds of admin-approved tuitions across every subject.
           </p>
           <Link

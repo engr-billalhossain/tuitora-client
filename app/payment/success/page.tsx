@@ -83,13 +83,13 @@ function SuccessInner() {
   }, [paymentIntentId, sessionId, refetch, router]);
 
   return (
-    <main className="flex min-h-[75vh] items-center justify-center bg-[#050B0E] px-5 text-white">
-      <div className="w-full max-w-md rounded-2xl border border-[#1E2A2E] bg-[#0B1215] p-8 text-center">
+    <main className="flex min-h-[75vh] items-center justify-center bg-background px-5 text-foreground">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-secondary p-8 text-center">
         {status === "checking" && (
           <>
-            <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#B6F70B]" />
+            <Loader2 className="mx-auto h-10 w-10 animate-spin text-brand" />
             <h1 className="mt-5 text-xl font-extrabold">Confirming payment...</h1>
-            <p className="mt-2 text-[13px] text-gray-400">
+            <p className="mt-2 text-[13px] text-muted-foreground">
               Verifying your payment with Stripe. Please wait a moment.
             </p>
           </>
@@ -98,11 +98,11 @@ function SuccessInner() {
         {status === "done" && (
           <>
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#B6F70B]/15">
-              <CheckCircle2 className="h-7 w-7 text-[#B6F70B]" />
+              <CheckCircle2 className="h-7 w-7 text-brand" />
             </div>
-            <Crown className="mx-auto mt-3 h-7 w-7 text-[#E8C34A]" />
+            <Crown className="mx-auto mt-3 h-7 w-7 text-gold" />
             <h1 className="mt-3 text-2xl font-extrabold">You are PRO now!</h1>
-            <p className="mt-2 text-[13px] leading-relaxed text-gray-400">
+            <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               Payment confirmed. Your account is upgraded and all PRO features
               are unlocked.
             </p>
@@ -119,14 +119,14 @@ function SuccessInner() {
           <>
             <XCircle className="mx-auto h-10 w-10 text-[#FB7185]" />
             <h1 className="mt-5 text-xl font-extrabold">Could not confirm</h1>
-            <p className="mt-2 text-[13px] text-gray-400">{message}</p>
-            <p className="mt-3 text-[12px] text-gray-500">
+            <p className="mt-2 text-[13px] text-muted-foreground">{message}</p>
+            <p className="mt-3 text-[12px] text-muted-foreground">
               If you completed the payment, refresh this page in a moment — the
               confirmation webhook may still be arriving.
             </p>
             <Link
               href="/pricing"
-              className="mt-6 inline-flex rounded-lg border border-white/20 px-5 py-2.5 text-sm font-bold text-white hover:border-[#B6F70B] hover:text-[#B6F70B]"
+              className="mt-6 inline-flex rounded-lg border border-border px-5 py-2.5 text-sm font-bold text-foreground hover:border-[#B6F70B] hover:text-brand"
             >
               Back to pricing
             </Link>
@@ -141,8 +141,8 @@ export default function PaymentSuccessPage() {
   return (
     <React.Suspense
       fallback={
-        <main className="flex min-h-[75vh] items-center justify-center bg-[#050B0E]">
-          <Loader2 className="h-6 w-6 animate-spin text-[#B6F70B]" />
+        <main className="flex min-h-[75vh] items-center justify-center bg-background">
+          <Loader2 className="h-6 w-6 animate-spin text-brand" />
         </main>
       }
     >

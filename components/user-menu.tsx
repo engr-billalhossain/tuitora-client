@@ -164,7 +164,7 @@ export function UserMenu({ user }: { user: MenuUser }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`Open profile menu for ${name}`}
-        className="flex items-center gap-2 rounded-full border border-gray-200 bg-white py-1.5 pr-3 pl-1.5 shadow-sm transition-all duration-200 hover:border-[#B6F70B] hover:shadow-md dark:border-white/10 dark:bg-[#11191C]"
+        className="flex items-center gap-2 rounded-full border border-border bg-white py-1.5 pr-3 pl-1.5 shadow-sm transition-all duration-200 hover:border-[#B6F70B] hover:shadow-md dark:border-border dark:bg-card"
       >
         <span className="relative shrink-0">
           <Avatar
@@ -172,25 +172,25 @@ export function UserMenu({ user }: { user: MenuUser }) {
             name={name}
             className="h-8 w-8 rounded-full text-[11px]"
           />
-          <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#4ADE80] dark:border-[#11191C]" />
+          <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-border bg-[#4ADE80] dark:border-border" />
         </span>
 
-        <span className="max-w-[110px] truncate text-[13px] font-bold text-[#101418] dark:text-white">
+        <span className="max-w-[110px] truncate text-[13px] font-bold text-[#101418] dark:text-foreground">
           {name}
         </span>
 
-        <span className="hidden shrink-0 rounded-full bg-[#E7FA9E] px-2 py-0.5 text-[10px] font-bold text-[#3F5A00] sm:inline dark:bg-[#B6F70B]/15 dark:text-[#B6F70B]">
+        <span className="hidden shrink-0 rounded-full bg-[#E7FA9E] px-2 py-0.5 text-[10px] font-bold text-[#3F5A00] sm:inline dark:bg-[#B6F70B]/15 dark:text-brand">
           {roleLabel}
         </span>
 
         {isPro && (
-          <span className="shrink-0 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-1.5 py-0.5 text-[9px] font-extrabold tracking-wide text-[#B8860B] dark:text-[#E8C34A]">
+          <span className="shrink-0 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-1.5 py-0.5 text-[9px] font-extrabold tracking-wide text-gold dark:text-gold">
             PRO
           </span>
         )}
 
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-gray-500 transition-transform duration-200 ${
+          className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -200,10 +200,10 @@ export function UserMenu({ user }: { user: MenuUser }) {
       {open && (
         <div
           role="menu"
-          className="absolute top-[calc(100%+14px)] right-0 z-50 w-[320px] overflow-hidden rounded-[26px] border border-gray-100 bg-white shadow-[0_20px_60px_rgba(16,20,24,0.16)] sm:w-[330px] dark:border-white/10 dark:bg-[#11191C]"
+          className="absolute top-[calc(100%+14px)] right-0 z-50 w-[320px] overflow-hidden rounded-[26px] border border-gray-100 bg-white shadow-[0_20px_60px_rgba(16,20,24,0.16)] sm:w-[330px] dark:border-border dark:bg-card"
         >
           {/* Arrow pointing to trigger */}
-          <span className="absolute -top-2 right-9 h-4 w-4 rotate-45 border-t border-l border-gray-100 bg-white dark:border-white/10 dark:bg-[#11191C]" />
+          <span className="absolute -top-2 right-9 h-4 w-4 rotate-45 border-t border-l border-gray-100 bg-white dark:border-border dark:bg-card" />
 
           {/* Green glow */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-36 overflow-hidden rounded-t-[26px]">
@@ -220,14 +220,14 @@ export function UserMenu({ user }: { user: MenuUser }) {
                   name={name}
                   className="h-[74px] w-[74px] rounded-full text-xl ring-[3px] ring-[#B6F70B] ring-offset-2 ring-offset-white dark:ring-offset-[#11191C]"
                 />
-                <span className="absolute -right-0.5 bottom-1 h-4 w-4 rounded-full border-[3px] border-white bg-[#4ADE80] dark:border-[#11191C]" />
+                <span className="absolute -right-0.5 bottom-1 h-4 w-4 rounded-full border-[3px] border-border bg-[#4ADE80] dark:border-border" />
               </div>
 
-              <h3 className="mt-3 text-[21px] leading-tight font-extrabold text-[#101418] dark:text-white">
+              <h3 className="mt-3 text-[21px] leading-tight font-extrabold text-[#101418] dark:text-foreground">
                 {name}
               </h3>
 
-              <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#E7FA9E] px-3 py-1 text-[11px] font-bold text-[#3F5A00] dark:bg-[#B6F70B]/15 dark:text-[#B6F70B]">
+              <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#E7FA9E] px-3 py-1 text-[11px] font-bold text-[#3F5A00] dark:bg-[#B6F70B]/15 dark:text-brand">
                 <GraduationCap className="h-3.5 w-3.5" />
                 {roleLabel}
               </span>
@@ -235,21 +235,21 @@ export function UserMenu({ user }: { user: MenuUser }) {
               <span
                 className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold ${
                   isPro
-                    ? "border border-[#C9A227]/40 bg-[#C9A227]/10 text-[#B8860B] dark:text-[#E8C34A]"
-                    : "border border-white/10 bg-gray-100 text-gray-500 dark:bg-white/5 dark:text-gray-400"
+                    ? "border border-[#C9A227]/40 bg-[#C9A227]/10 text-gold dark:text-gold"
+                    : "border border-border bg-gray-100 text-muted-foreground dark:bg-foreground/5 dark:text-muted-foreground"
                 }`}
               >
                 <Crown className="h-3.5 w-3.5" />
                 {isPro ? "PRO MEMBER" : "FREE PLAN"}
               </span>
 
-              <p className="mt-2.5 flex items-center gap-1.5 text-[12px] text-gray-500 dark:text-gray-400">
+              <p className="mt-2.5 flex items-center gap-1.5 text-[12px] text-muted-foreground dark:text-muted-foreground">
                 <Mail className="h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{user.email || "No email"}</span>
               </p>
             </div>
 
-            <div className="my-4 h-px bg-gray-200 dark:bg-white/10" />
+            <div className="my-4 h-px bg-gray-200 dark:bg-foreground/10" />
 
             {/* Menu links */}
             <div className="space-y-1">
@@ -264,20 +264,20 @@ export function UserMenu({ user }: { user: MenuUser }) {
                     href={href}
                     onClick={() => setOpen(false)}
                     role="menuitem"
-                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#252B2D] transition-colors hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5"
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#252B2D] transition-colors hover:bg-gray-100 dark:text-foreground/80 dark:hover:bg-foreground/5"
                   >
-                    <Icon className="h-[18px] w-[18px] shrink-0 text-[#76B900] dark:text-[#B6F70B]" />
+                    <Icon className="h-[18px] w-[18px] shrink-0 text-brand dark:text-brand" />
                     <span className="flex-1">{item.label}</span>
 
                   
 
-                    <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                   </Link>
                 )
               })}
             </div>
 
-            <div className="my-4 h-px bg-gray-200 dark:bg-white/10" />
+            <div className="my-4 h-px bg-gray-200 dark:bg-foreground/10" />
 
             {/* Sign out */}
             <button

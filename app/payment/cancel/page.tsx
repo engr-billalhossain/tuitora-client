@@ -17,11 +17,11 @@ export default function PaymentCancelPage() {
   }, []);
 
   return (
-    <main className="flex min-h-[75vh] items-center justify-center bg-[#050B0E] px-5 text-white">
-      <div className="w-full max-w-md rounded-2xl border border-[#1E2A2E] bg-[#0B1215] p-8 text-center">
+    <main className="flex min-h-[75vh] items-center justify-center bg-background px-5 text-foreground">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-secondary p-8 text-center">
         <XCircle className="mx-auto h-11 w-11 text-amber-400" />
         <h1 className="mt-5 text-xl font-extrabold">Payment cancelled</h1>
-        <p className="mt-2 text-[13px] leading-relaxed text-gray-400">
+        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
           No charge was made. Your account is still on the Free plan — you can
           try again whenever you are ready.
         </p>

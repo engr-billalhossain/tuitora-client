@@ -25,8 +25,8 @@ export default function DashboardIndexPage() {
   }, [isPending, session?.user, router]);
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center text-white">
-      <Loader2 className="h-6 w-6 animate-spin text-[#B6F70B]" />
+    <div className="flex min-h-[60vh] items-center justify-center text-foreground">
+      <Loader2 className="h-6 w-6 animate-spin text-brand" />
     </div>
   );
 }

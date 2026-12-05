@@ -83,8 +83,8 @@ function FieldLabel({
 }) {
   return (
     <span className="mb-2 flex items-center gap-2">
-      <Icon className={cn("h-3.5 w-3.5 text-gray-500", iconClassName)} />
-      <span className="text-[12px] font-semibold text-gray-300">
+      <Icon className={cn("h-3.5 w-3.5 text-muted-foreground", iconClassName)} />
+      <span className="text-[12px] font-semibold text-foreground/80">
         {children}
         {required && <span className="ml-0.5 text-red-500">*</span>}
       </span>
@@ -110,21 +110,21 @@ function SelectField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className={cn(
-          "h-10 w-full appearance-none rounded-lg border border-white/10 bg-[#141C21] pr-9 pl-3 text-[12px] outline-none transition-colors",
+          "h-10 w-full appearance-none rounded-lg border border-border bg-card pr-9 pl-3 text-[12px] outline-none transition-colors",
           "focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10",
-          value ? "text-gray-200" : "text-gray-600"
+          value ? "text-foreground/80" : "text-muted-foreground"
         )}
       >
-        <option value="" disabled className="bg-[#141C21] text-gray-500">
+        <option value="" disabled className="bg-card text-muted-foreground">
           {placeholder}
         </option>
         {options.map((option) => (
-          <option key={option} value={option} className="bg-[#141C21] text-gray-200">
+          <option key={option} value={option} className="bg-card text-foreground/80">
             {option}
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+      <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
     </div>
   )
 }
@@ -268,19 +268,19 @@ export default function PostTuitionPage() {
   }
 
   return (
-    <div className="-mx-4 -mt-4 min-h-screen bg-[#080D0F] text-white sm:-mx-6 sm:-mt-6">
+    <div className="-mx-4 -mt-4 min-h-screen bg-background text-foreground sm:-mx-6 sm:-mt-6">
       <div className="mx-auto max-w-[1100px] px-4 py-7 sm:px-6">
         {/* ---------- HEADER ---------- */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B6F70B]/50 bg-[#B6F70B]/5">
-              <GraduationCap className="h-5 w-5 text-[#B6F70B]" strokeWidth={2} />
+              <GraduationCap className="h-5 w-5 text-brand" strokeWidth={2} />
             </span>
             <div>
-              <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-white">
+              <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-foreground">
                 Post a New Tuition
               </h1>
-              <p className="mt-1.5 max-w-[640px] text-[11px] leading-relaxed text-gray-500">
+              <p className="mt-1.5 max-w-[640px] text-[11px] leading-relaxed text-muted-foreground">
                 Fill in the details about the subject, class level, mode, and fees.
                 Tutors will be reviewed by admin prior to publication.
               </p>
@@ -290,7 +290,7 @@ export default function PostTuitionPage() {
         </div>
 
         {submitted && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#B6F70B]/25 bg-[#B6F70B]/5 px-4 py-3 text-[12px] font-semibold text-[#B6F70B]">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#B6F70B]/25 bg-[#B6F70B]/5 px-4 py-3 text-[12px] font-semibold text-brand">
             <span className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               Tuition submitted successfully! It will be published after admin review.
@@ -314,7 +314,7 @@ export default function PostTuitionPage() {
         {/* ---------- FORM CARD ---------- */}
         <form
           onSubmit={handleSubmit}
-          className="mt-5 rounded-2xl border border-white/[0.07] bg-[#0D1417] p-4 shadow-[0_8px_40px_rgba(0,0,0,0.25)] sm:p-6"
+          className="mt-5 rounded-2xl border border-border bg-card p-4 shadow-[0_8px_40px_rgba(0,0,0,0.25)] sm:p-6"
         >
           <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2">
             {/* Tuition Title */}
@@ -330,9 +330,9 @@ export default function PostTuitionPage() {
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder="e.g. Master HSC Higher Mathematics & Calculus"
-                  className="h-10 w-full rounded-lg border border-white/10 bg-[#141C21] pr-14 pl-3 text-[12px] text-gray-200 outline-none transition-colors placeholder:text-gray-600 focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
+                  className="h-10 w-full rounded-lg border border-border bg-card pr-14 pl-3 text-[12px] text-foreground/80 outline-none transition-colors placeholder:text-muted-foreground focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
                 />
-                <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[10px] text-gray-600">
+                <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[10px] text-muted-foreground">
                   {title.length}/{TITLE_LIMIT}
                 </span>
               </div>
@@ -340,7 +340,7 @@ export default function PostTuitionPage() {
 
             {/* Subject */}
             <div>
-              <FieldLabel icon={Circle} required iconClassName="text-[#B6F70B]">
+              <FieldLabel icon={Circle} required iconClassName="text-brand">
                 Subject
               </FieldLabel>
               <SelectField
@@ -376,8 +376,8 @@ export default function PostTuitionPage() {
                   className={cn(
                     "flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border px-2 text-[11px] font-semibold transition-colors",
                     mode === "online"
-                      ? "border-[#B6F70B]/70 bg-[#B6F70B]/5 text-[#B6F70B]"
-                      : "border-white/10 bg-[#141C21] text-gray-400 hover:border-white/20 hover:text-gray-200"
+                      ? "border-[#B6F70B]/70 bg-[#B6F70B]/5 text-brand"
+                      : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground/80"
                   )}
                 >
                   <Video className="h-3.5 w-3.5 shrink-0" />
@@ -389,8 +389,8 @@ export default function PostTuitionPage() {
                   className={cn(
                     "flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border px-2 text-[11px] font-semibold transition-colors",
                     mode === "offline"
-                      ? "border-[#B6F70B]/70 bg-[#B6F70B]/5 text-[#B6F70B]"
-                      : "border-white/10 bg-[#141C21] text-gray-400 hover:border-white/20 hover:text-gray-200"
+                      ? "border-[#B6F70B]/70 bg-[#B6F70B]/5 text-brand"
+                      : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground/80"
                   )}
                 >
                   <MapPin className="h-3.5 w-3.5 shrink-0" />
@@ -412,7 +412,7 @@ export default function PostTuitionPage() {
                 onChange={(event) => setLocation(event.target.value)}
                 maxLength={120}
                 placeholder="e.g. Dhaka, Banani or Online"
-                className="h-10 w-full rounded-lg border border-white/10 bg-[#141C21] px-3 text-[12px] text-gray-200 outline-none transition-colors placeholder:text-gray-600 focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
+                className="h-10 w-full rounded-lg border border-border bg-card px-3 text-[12px] text-foreground/80 outline-none transition-colors placeholder:text-muted-foreground focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
               />
             </div>
 
@@ -422,7 +422,7 @@ export default function PostTuitionPage() {
                 Monthly Fee (USD)
               </FieldLabel>
               <div className="relative">
-                <DollarSign className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+                <DollarSign className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="number"
                   min={0}
@@ -430,7 +430,7 @@ export default function PostTuitionPage() {
                   value={fee}
                   onChange={(event) => setFee(event.target.value)}
                   placeholder="e.g. 150"
-                  className="h-10 w-full rounded-lg border border-white/10 bg-[#141C21] pr-3 pl-8 text-[12px] text-gray-200 outline-none transition-colors placeholder:text-gray-600 focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
+                  className="h-10 w-full rounded-lg border border-border bg-card pr-3 pl-8 text-[12px] text-foreground/80 outline-none transition-colors placeholder:text-muted-foreground focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
                 />
               </div>
             </div>
@@ -453,7 +453,7 @@ export default function PostTuitionPage() {
               <FieldLabel icon={Clock3} required>
                 Available Time Slots (per day)
               </FieldLabel>
-              <p className="mb-2 text-[10px] text-gray-500">
+              <p className="mb-2 text-[10px] text-muted-foreground">
                 Choose the slots you can teach. The same subject can be posted
                 again with different slots. Students can only book a slot you
                 select here.
@@ -468,7 +468,7 @@ export default function PostTuitionPage() {
                         "cursor-pointer rounded-lg border p-2.5 transition-colors",
                         checked
                           ? "border-[#B6F70B]/60 bg-[#B6F70B]/[0.07]"
-                          : "border-white/10 bg-[#141C21] hover:border-white/20"
+                          : "border-border bg-card hover:border-brand/40"
                       )}
                     >
                       <input
@@ -483,20 +483,20 @@ export default function PostTuitionPage() {
                         }
                         className="h-3 w-3 accent-[#B6F70B]"
                       />
-                      <p className="mt-1.5 text-[10px] font-bold text-white">
+                      <p className="mt-1.5 text-[10px] font-bold text-foreground">
                         {slot.label}
                       </p>
-                      <p className="mt-0.5 text-[10px] font-semibold text-[#B6F70B]">
+                      <p className="mt-0.5 text-[10px] font-semibold text-brand">
                         {slot.start} – {slot.end}
                       </p>
-                      <p className="mt-0.5 text-[9px] text-gray-500">
+                      <p className="mt-0.5 text-[9px] text-muted-foreground">
                         {slot.duration}
                       </p>
                     </label>
                   )
                 })}
               </div>
-              <p className="mt-2 text-[10px] font-semibold text-gray-500">
+              <p className="mt-2 text-[10px] font-semibold text-muted-foreground">
                 {slots.length} of {TUITION_SLOTS.length} slots selected
               </p>
             </div>
@@ -504,7 +504,7 @@ export default function PostTuitionPage() {
             {/* Banner Image */}
             <div className="md:col-span-2">
               <FieldLabel icon={ImagePlus}>Banner Image</FieldLabel>
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#10181C] px-4 py-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-3.5">
                 <div className="flex min-w-0 items-center gap-3">
                   <span
                     className="flex h-12 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#B6F70B]/25 bg-[#B6F70B]/5 bg-cover bg-center"
@@ -514,15 +514,15 @@ export default function PostTuitionPage() {
                         : undefined
                     }
                   >
-                    {!bannerUrl && <ImagePlus className="h-4 w-4 text-[#B6F70B]" />}
+                    {!bannerUrl && <ImagePlus className="h-4 w-4 text-brand" />}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[12px] font-semibold text-gray-300">
+                    <p className="truncate text-[12px] font-semibold text-foreground/80">
                       {uploading
                         ? "Uploading image..."
                         : bannerName || "Upload Banner Image (JPG, PNG)"}
                     </p>
-                    <p className="mt-0.5 text-[10px] text-gray-600">
+                    <p className="mt-0.5 text-[10px] text-muted-foreground">
                       {bannerUrl
                         ? "Uploaded — this image becomes the tuition card background."
                         : "Recommended size: 1200 x 600 (16:9). Max 32 MB."}
@@ -542,7 +542,7 @@ export default function PostTuitionPage() {
                       type="button"
                       onClick={clearBanner}
                       aria-label="Remove banner image"
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#182127] text-gray-400 transition-colors hover:border-rose-400/40 hover:text-rose-300"
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary text-muted-foreground transition-colors hover:border-rose-400/40 hover:text-rose-300"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -551,7 +551,7 @@ export default function PostTuitionPage() {
                     type="button"
                     disabled={uploading}
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-[#182127] px-3 text-[11px] font-semibold text-gray-300 transition-colors hover:border-[#B6F70B]/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex h-9 items-center gap-2 rounded-lg border border-border bg-secondary px-3 text-[11px] font-semibold text-foreground/80 transition-colors hover:border-[#B6F70B]/40 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {uploading ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -582,9 +582,9 @@ export default function PostTuitionPage() {
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                   placeholder="Describe what students will learn, your teaching methodology, prerequisites, and expected outcomes..."
-                  className="min-h-[108px] w-full resize-y rounded-lg border border-white/10 bg-[#141C21] p-3 pb-7 text-[12px] leading-relaxed text-gray-200 outline-none transition-colors placeholder:text-gray-600 focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
+                  className="min-h-[108px] w-full resize-y rounded-lg border border-border bg-card p-3 pb-7 text-[12px] leading-relaxed text-foreground/80 outline-none transition-colors placeholder:text-muted-foreground focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
                 />
-                <span className="pointer-events-none absolute right-3 bottom-2.5 text-[10px] text-gray-600">
+                <span className="pointer-events-none absolute right-3 bottom-2.5 text-[10px] text-muted-foreground">
                   {description.length}/{DESCRIPTION_LIMIT} chars
                 </span>
               </div>
@@ -596,7 +596,7 @@ export default function PostTuitionPage() {
             <button
               type="button"
               onClick={() => router.push("/dashboard/tutor")}
-              className="h-10 rounded-lg border border-white/10 bg-[#141C21] px-5 text-[12px] font-semibold text-gray-300 transition-colors hover:border-white/20 hover:text-white"
+              className="h-10 rounded-lg border border-border bg-card px-5 text-[12px] font-semibold text-foreground/80 transition-colors hover:border-brand/40 hover:text-foreground"
             >
               Cancel
             </button>

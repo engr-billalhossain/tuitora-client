@@ -138,15 +138,15 @@ function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2 px-1">
       <GraduationCap
-        className="h-8 w-8 shrink-0 text-[#B6F70B]"
+        className="h-8 w-8 shrink-0 text-brand"
         strokeWidth={2.2}
       />
       <div className="min-w-0">
-        <p className="text-[19px] leading-none font-extrabold tracking-tight text-white">
+        <p className="text-[19px] leading-none font-extrabold tracking-tight text-foreground">
           MentorLagbe
         </p>
         {!compact && (
-          <p className="mt-1 text-[10px] leading-none text-gray-500">
+          <p className="mt-1 text-[10px] leading-none text-muted-foreground">
             Tuition &amp; Mentorship Platform
           </p>
         )}
@@ -161,7 +161,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   if (collapsed) return null
 
   return (
-    <p className="px-3 pb-2 text-[10px] font-bold tracking-[0.12em] text-gray-500 uppercase">
+    <p className="px-3 pb-2 text-[10px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
       {children}
     </p>
   )
@@ -191,13 +191,13 @@ function NavItem({
         collapsed ? "justify-center px-0" : "gap-3 px-3",
         active
           ? "bg-[#B6F70B] text-[#101418] shadow-[0_4px_16px_rgba(182,247,11,0.2)]"
-          : "text-gray-300 hover:bg-white/5 hover:text-white"
+          : "text-foreground/80 hover:bg-foreground/5 hover:text-foreground"
       )}
     >
       <Icon
         className={cn(
           "h-[18px] w-[18px] shrink-0",
-          active ? "text-[#101418]" : "text-gray-400 group-hover:text-[#B6F70B]"
+          active ? "text-[#101418]" : "text-muted-foreground group-hover:text-brand"
         )}
       />
       {!collapsed && <span className="flex-1 truncate">{label}</span>}
@@ -235,7 +235,7 @@ function ThemeToggle() {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#151D22] text-gray-400 transition-colors hover:border-[#B6F70B]/40 hover:text-[#B6F70B]"
+      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-muted-foreground transition-colors hover:border-[#B6F70B]/40 hover:text-brand"
     >
       {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       {!collapsed && <span className="sr-only">Toggle theme</span>}
@@ -274,11 +274,11 @@ function SignOutButton() {
       disabled={signingOut}
       title="Sign Out"
       className={cn(
-        "h-10 w-full shrink-0 rounded-xl border border-white/[0.08] bg-[#1A2329] text-[12px] font-semibold text-gray-200 shadow-[0_2px_12px_rgba(0,0,0,0.18)] transition-all hover:border-white/20 hover:bg-[#222E35] hover:text-white",
+        "h-10 w-full shrink-0 rounded-xl border border-border bg-secondary text-[12px] font-semibold text-foreground/80 shadow-[0_2px_12px_rgba(0,0,0,0.18)] transition-all hover:border-brand/40 hover:bg-foreground/5 hover:text-foreground",
         collapsed ? "justify-center px-0" : "justify-start gap-3 px-4"
       )}
     >
-      <LogOut className="h-[16px] w-[16px] shrink-0 text-gray-300" />
+      <LogOut className="h-[16px] w-[16px] shrink-0 text-foreground/80" />
       {!collapsed && <span>{signingOut ? "Signing out..." : "Sign Out"}</span>}
     </Button>
   )
@@ -306,7 +306,7 @@ function SidebarShell({
 
       <aside
         className={cn(
-          "fixed top-[66px] left-0 z-40 flex h-[calc(100vh-66px)] flex-col border-r border-white/5 bg-[#0F1519] py-5 transition-[width] duration-300",
+          "fixed top-[66px] left-0 z-40 flex h-[calc(100vh-66px)] flex-col border-r border-border bg-card py-5 transition-[width] duration-300",
           sidebarWidth,
           collapsed ? "px-2" : "px-4"
         )}
@@ -327,7 +327,7 @@ function SidebarShell({
               onClick={() => setUserCollapsed(!collapsed)}
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
               title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#151D22] text-gray-400 transition-colors hover:border-[#B6F70B]/40 hover:text-[#B6F70B]"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-muted-foreground transition-colors hover:border-[#B6F70B]/40 hover:text-brand"
             >
               {collapsed ? (
                 <PanelLeftOpen className="h-4 w-4" />
@@ -364,7 +364,7 @@ function UserPill({
       type="button"
       title={collapsed ? name : undefined}
       className={cn(
-        "flex w-full items-center rounded-2xl border border-white/10 bg-[#151D22] text-left transition-colors hover:border-white/20",
+        "flex w-full items-center rounded-2xl border border-border bg-secondary text-left transition-colors hover:border-brand/40",
         collapsed
           ? "justify-center p-2"
           : cn(compact ? "mt-5 gap-2 p-2" : "gap-3 p-3")
@@ -383,7 +383,7 @@ function UserPill({
           <span className="min-w-0 flex-1">
             <span
               className={cn(
-                "block truncate font-bold text-white",
+                "block truncate font-bold text-foreground",
                 compact ? "text-[12px]" : "text-[13px]"
               )}
             >
@@ -393,22 +393,22 @@ function UserPill({
               className={cn(
                 "block truncate",
                 compact
-                  ? "text-[10px] font-semibold text-[#B6F70B]"
-                  : "text-[11px] text-gray-400"
+                  ? "text-[10px] font-semibold text-brand"
+                  : "text-[11px] text-muted-foreground"
               )}
             >
               {roleLabel}
               {pro && (
-                <span className="ml-1.5 inline-flex items-center gap-0.5 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-1.5 py-0.5 text-[9px] font-extrabold text-[#E8C34A]">
+                <span className="ml-1.5 inline-flex items-center gap-0.5 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-1.5 py-0.5 text-[9px] font-extrabold text-gold">
                   <Crown className="h-2.5 w-2.5" /> PRO
                 </span>
               )}
             </span>
           </span>
           {compact ? (
-            <ChevronDown className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
           ) : (
-            <ChevronUp className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
           )}
         </>
       )}
@@ -482,7 +482,7 @@ export function AdminSidebar() {
       </nav>
 
       <div className="shrink-0 space-y-3">
-        <Separator className="bg-white/10" />
+        <Separator className="bg-foreground/10" />
 
         <UserPill
           image="/admin.png"
@@ -549,7 +549,7 @@ export function StudentSidebar() {
       </nav>
 
       <div className="shrink-0 space-y-3">
-        <Separator className="bg-white/10" />
+        <Separator className="bg-foreground/10" />
         <SignOutButton />
       </div>
     </SidebarShell>
@@ -621,7 +621,7 @@ export function TeacherSidebar() {
       </nav>
 
       <div className="shrink-0 space-y-3">
-        <Separator className="bg-white/10" />
+        <Separator className="bg-foreground/10" />
         <SignOutButton />
       </div>
     </SidebarShell>
@@ -665,7 +665,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   if (isPending || !session?.user) return null
 
   return (
-    <div className="flex min-h-screen bg-[#F3F7F1] dark:bg-[#080D0F]">
+    <div className="flex min-h-screen bg-[#F3F7F1] dark:bg-background">
       <DashboardSideBar role={role} />
       <main className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
     </div>

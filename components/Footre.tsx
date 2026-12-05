@@ -66,11 +66,11 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#080D0F] text-white">
+    <footer className="w-full bg-background text-foreground">
       <div className="mx-auto max-w-[1320px] px-5 pt-10 sm:px-8 lg:px-10 lg:pt-12">
         {/* Top Separator */}
 
-        <Separator className="mb-6 bg-[#273136]" />
+        <Separator className="mb-6 bg-secondary" />
 
         {/* Main Footer */}
 
@@ -83,14 +83,14 @@ export default function Footer() {
               className="mb-5 flex w-fit items-center gap-2"
               aria-label="MentorLagbe Home"
             >
-              <GraduationCap className="h-8 w-8 text-[#B6F70B]" />
+              <GraduationCap className="h-8 w-8 text-brand" />
 
-              <span className="text-[23px] font-extrabold tracking-tight text-white">
+              <span className="text-[23px] font-extrabold tracking-tight text-foreground">
                 MentorLagbe
               </span>
             </Link>
 
-            <p className="max-w-[270px] text-[12px] leading-[1.8] text-gray-300">
+            <p className="max-w-[270px] text-[12px] leading-[1.8] text-foreground/80">
               A trusted platform to find verified tutors and quality tuitions
               for a better learning journey.
             </p>
@@ -99,14 +99,14 @@ export default function Footer() {
           {/* Quick Links */}
 
           <div className="lg:col-span-2">
-            <h3 className="mb-4 text-sm font-bold text-white">Quick Links</h3>
+            <h3 className="mb-4 text-sm font-bold text-foreground">Quick Links</h3>
 
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-[12px] text-gray-300 transition-colors duration-200 hover:text-[#B6F70B]"
+                    className="text-[12px] text-foreground/80 transition-colors duration-200 hover:text-brand"
                   >
                     {link.name}
                   </Link>
@@ -118,14 +118,14 @@ export default function Footer() {
           {/* Support */}
 
           <div className="lg:col-span-2">
-            <h3 className="mb-4 text-sm font-bold text-white">Support</h3>
+            <h3 className="mb-4 text-sm font-bold text-foreground">Support</h3>
 
             <ul className="space-y-2.5">
               {supportLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-[12px] text-gray-300 transition-colors duration-200 hover:text-[#B6F70B]"
+                    className="text-[12px] text-foreground/80 transition-colors duration-200 hover:text-brand"
                   >
                     {link.name}
                   </Link>
@@ -137,17 +137,17 @@ export default function Footer() {
           {/* Contact */}
 
           <div className="lg:col-span-2">
-            <h3 className="mb-4 text-sm font-bold text-white">Contact</h3>
+            <h3 className="mb-4 text-sm font-bold text-foreground">Contact</h3>
 
             <ul className="space-y-3.5">
               {/* Email */}
 
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#D9F69A]" />
+                <Mail className="h-4 w-4 shrink-0 text-brand" />
 
                 <a
                   href="mailto:support@mentorlagbe.com"
-                  className="text-[11px] text-gray-300 transition-colors hover:text-[#B6F70B]"
+                  className="text-[11px] text-foreground/80 transition-colors hover:text-brand"
                 >
                   support@mentorlagbe.com
                 </a>
@@ -156,9 +156,9 @@ export default function Footer() {
               {/* Phone */}
 
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#D9F69A]" />
+                <Phone className="h-4 w-4 shrink-0 text-brand" />
 
-                <span className="text-[11px] text-gray-300">
+                <span className="text-[11px] text-foreground/80">
                   +880 1846918599
                 </span>
               </li>
@@ -166,9 +166,9 @@ export default function Footer() {
               {/* Location */}
 
               <li className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-[#B6F70B]" />
+                <MapPin className="h-4 w-4 shrink-0 text-brand" />
 
-                <span className="text-[11px] text-gray-300">
+                <span className="text-[11px] text-foreground/80">
                   Dhaka, Bangladesh
                 </span>
               </li>
@@ -178,7 +178,7 @@ export default function Footer() {
           {/* Social Media */}
 
           <div className="lg:col-span-3">
-            <h3 className="mb-4 text-sm font-bold text-white">Follow Us</h3>
+            <h3 className="mb-4 text-sm font-bold text-foreground">Follow Us</h3>
 
             <div className="flex items-center gap-1.5">
               {socialLinks.map((social) => {
@@ -201,7 +201,7 @@ export default function Footer() {
                         )
                       }
                     }}
-                    className="h-9 w-9 shrink-0 rounded-lg bg-[#182328] text-gray-200 transition-all duration-200 hover:-translate-y-1 hover:bg-[#B6F70B] hover:text-black"
+                    className="h-9 w-9 shrink-0 rounded-lg bg-secondary text-foreground/80 transition-all duration-200 hover:-translate-y-1 hover:bg-[#B6F70B] hover:text-black"
                   >
                     <Icon className="h-[18px] w-[18px]" />
                   </Button>
@@ -213,11 +213,11 @@ export default function Footer() {
 
         {/* Bottom Separator */}
 
-        <Separator className="bg-[#273136]" />
+        <Separator className="bg-secondary" />
 
         {/* Copyright */}
 
-        <div className="flex flex-col items-start justify-between gap-3 py-5 text-[11px] text-gray-400 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-3 py-5 text-[11px] text-muted-foreground sm:flex-row sm:items-center">
           <p>© 2026 MentorLagbe. All rights reserved.</p>
 
           <p>Tuition &amp; Mentorship Platform (MentorLagbe)</p>

@@ -76,7 +76,7 @@ export default function Banner() {
   }
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#080D0F] text-white">
+    <section className="relative w-full overflow-hidden bg-background text-foreground">
       {/* Background Decoration */}
 
       <div className="pointer-events-none absolute -top-40 right-0 h-[450px] w-[450px] rounded-full bg-[#B6F70B]/10 blur-[120px]" />
@@ -94,8 +94,8 @@ export default function Banner() {
           <div className="relative z-10">
             {/* Badge */}
 
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B6F70B]/40 bg-[#B6F70B]/5 px-3.5 py-2 text-xs font-semibold text-gray-200">
-              <Search className="h-3.5 w-3.5 text-[#B6F70B]" />
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B6F70B]/40 bg-[#B6F70B]/5 px-3.5 py-2 text-xs font-semibold text-foreground/80">
+              <Search className="h-3.5 w-3.5 text-brand" />
               Smart Tuition & Mentorship Platform
             </div>
 
@@ -103,12 +103,12 @@ export default function Banner() {
 
             <h1 className="max-w-[620px] text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl lg:text-[52px]">
               Find Your Ideal Tutor or{" "}
-              <span className="text-[#B6F70B]">Mentorship Batch</span> Today
+              <span className="text-brand">Mentorship Batch</span> Today
             </h1>
 
             {/* Description */}
 
-            <p className="mt-5 max-w-[510px] text-[15px] leading-7 text-gray-300 sm:text-base">
+            <p className="mt-5 max-w-[510px] text-[15px] leading-7 text-foreground/80 sm:text-base">
               Discover verified tutors, quality tuitions and mentorship batches
               for your academic and career goals – online or offline.
             </p>
@@ -129,9 +129,9 @@ export default function Banner() {
                 type="button"
                 variant="outline"
                 onClick={() => router.push("/how-it-works")}
-                className="h-12 gap-2 rounded-xl border border-[#B6F70B]/50 bg-transparent px-5 text-sm font-semibold text-white hover:bg-[#B6F70B]/10 hover:text-[#B6F70B]"
+                className="h-12 gap-2 rounded-xl border border-[#B6F70B]/50 bg-transparent px-5 text-sm font-semibold text-foreground hover:bg-[#B6F70B]/10 hover:text-brand"
               >
-                <PlayCircle className="h-4 w-4 text-[#B6F70B]" />
+                <PlayCircle className="h-4 w-4 text-brand" />
                 How It Works
               </Button>
             </div>
@@ -159,25 +159,25 @@ export default function Banner() {
 
             {/* Verified Tutors Badge */}
 
-            <div className="absolute top-[45%] left-0 z-20 flex items-center gap-2 rounded-2xl border border-white/5 bg-[#142025]/95 px-3 py-2 shadow-xl sm:left-2">
-              <GraduationCap className="h-6 w-6 shrink-0 text-[#B6F70B]" />
+            <div className="absolute top-[45%] left-0 z-20 flex items-center gap-2 rounded-2xl border border-border bg-card/95 px-3 py-2 shadow-xl sm:left-2">
+              <GraduationCap className="h-6 w-6 shrink-0 text-brand" />
 
               <div>
                 <p className="text-sm font-extrabold">2,500+</p>
 
-                <p className="text-[10px] text-gray-300">Verified Tutors</p>
+                <p className="text-[10px] text-foreground/80">Verified Tutors</p>
               </div>
             </div>
 
             {/* Students Badge */}
 
-            <div className="absolute top-[45%] right-0 z-20 flex items-center gap-2 rounded-2xl border border-white/5 bg-[#142025]/95 px-3 py-2 shadow-xl sm:right-2">
-              <GraduationCap className="h-6 w-6 shrink-0 text-[#B6F70B]" />
+            <div className="absolute top-[45%] right-0 z-20 flex items-center gap-2 rounded-2xl border border-border bg-card/95 px-3 py-2 shadow-xl sm:right-2">
+              <GraduationCap className="h-6 w-6 shrink-0 text-brand" />
 
               <div>
                 <p className="text-sm font-extrabold">50,000+</p>
 
-                <p className="text-[10px] text-gray-300">Students</p>
+                <p className="text-[10px] text-foreground/80">Students</p>
               </div>
             </div>
           </div>
@@ -188,13 +188,13 @@ export default function Banner() {
         ================================= */}
 
         <form onSubmit={handleSearch} className="mt-5 lg:mt-8">
-          <Card className="overflow-visible rounded-3xl border border-[#26343A] bg-[#141E23] py-0 shadow-[0_20px_60px_rgba(0,0,0,0.16)]">
+          <Card className="overflow-visible rounded-3xl border border-border bg-card py-0 shadow-[0_20px_60px_rgba(0,0,0,0.16)]">
             <CardContent className="p-3 sm:p-4">
               <div className="grid grid-cols-1 items-center gap-1 md:grid-cols-[minmax(0,1.35fr)_1px_minmax(0,1fr)_1px_minmax(0,1fr)_auto]">
                 {/* Search Input */}
 
                 <div className="flex min-w-0 items-center gap-3 px-4">
-                  <Search className="h-5 w-5 shrink-0 text-[#B6F70B]" />
+                  <Search className="h-5 w-5 shrink-0 text-brand" />
 
                   <Input
                     type="search"
@@ -202,19 +202,19 @@ export default function Banner() {
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search tuition title or subject..."
                     aria-label="Search tuition title or subject"
-                    className="h-12 min-w-0 border-0 bg-transparent px-0 text-sm text-white shadow-none placeholder:text-gray-400 focus-visible:ring-0"
+                    className="h-12 min-w-0 border-0 bg-transparent px-0 text-sm text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-0"
                   />
                 </div>
 
                 <Separator
                   orientation="vertical"
-                  className="hidden h-7 bg-[#334047] md:block"
+                  className="hidden h-7 bg-secondary md:block"
                 />
 
                 {/* Class Level Select */}
 
                 <div className="flex min-w-0 items-center gap-2 px-4">
-                  <GraduationCap className="h-5 w-5 shrink-0 text-[#B6F70B]" />
+                  <GraduationCap className="h-5 w-5 shrink-0 text-brand" />
 
                   <Select
                     value={classLevel}
@@ -222,12 +222,12 @@ export default function Banner() {
                   >
                     <SelectTrigger
                       aria-label="Select class level"
-                      className="h-12 w-full min-w-0 border-0 bg-transparent text-sm text-gray-300 shadow-none focus:ring-0 focus-visible:ring-0"
+                      className="h-12 w-full min-w-0 border-0 bg-transparent text-sm text-foreground/80 shadow-none focus:ring-0 focus-visible:ring-0"
                     >
                       <SelectValue placeholder="Select Class Level" />
                     </SelectTrigger>
 
-                    <SelectContent className="border-[#29383D] bg-[#142025] text-white">
+                    <SelectContent className="border-border bg-card text-foreground">
                       <SelectItem value="class-6">Class 6</SelectItem>
                       <SelectItem value="class-7">Class 7</SelectItem>
                       <SelectItem value="class-8">Class 8</SelectItem>
@@ -243,13 +243,13 @@ export default function Banner() {
 
                 <Separator
                   orientation="vertical"
-                  className="hidden h-7 bg-[#334047] md:block"
+                  className="hidden h-7 bg-secondary md:block"
                 />
 
                 {/* Online / Offline Select */}
 
                 <div className="flex min-w-0 items-center gap-2 px-4">
-                  <Monitor className="h-5 w-5 shrink-0 text-[#B6F70B]" />
+                  <Monitor className="h-5 w-5 shrink-0 text-brand" />
 
                   <Select
                     value={mode}
@@ -257,12 +257,12 @@ export default function Banner() {
                   >
                     <SelectTrigger
                       aria-label="Select tuition mode"
-                      className="h-12 w-full min-w-0 border-0 bg-transparent text-sm text-gray-300 shadow-none focus:ring-0 focus-visible:ring-0"
+                      className="h-12 w-full min-w-0 border-0 bg-transparent text-sm text-foreground/80 shadow-none focus:ring-0 focus-visible:ring-0"
                     >
                       <SelectValue placeholder="Online / Offline" />
                     </SelectTrigger>
 
-                    <SelectContent className="border-[#29383D] bg-[#142025] text-white">
+                    <SelectContent className="border-border bg-card text-foreground">
                       <SelectItem value="both">Online / Offline</SelectItem>
 
                       <SelectItem value="online">Online</SelectItem>
@@ -290,7 +290,7 @@ export default function Banner() {
             STATISTICS SECTION
         ================================= */}
 
-        <Card className="mt-4 rounded-3xl border border-[#1F2C31] bg-[#111B20] py-0 shadow-sm">
+        <Card className="mt-4 rounded-3xl border border-border bg-card py-0 shadow-sm">
           <CardContent className="p-3 sm:p-4">
             <div className="grid grid-cols-2 lg:grid-cols-4">
               {statistics.map((stat, index) => {
@@ -300,23 +300,23 @@ export default function Banner() {
                   <div
                     key={stat.label}
                     className={`flex min-h-[68px] items-center justify-center gap-3 px-3 py-3 sm:px-6 ${
-                      index % 2 === 0 ? "border-r border-[#334047]" : ""
+                      index % 2 === 0 ? "border-r border-border" : ""
                     } ${
-                      index < 2 ? "border-b border-[#334047] lg:border-b-0" : ""
+                      index < 2 ? "border-b border-border lg:border-b-0" : ""
                     } ${
                       index < 3
-                        ? "lg:border-r lg:border-[#334047]"
+                        ? "lg:border-r lg:border-border"
                         : "lg:border-r-0"
                     }`}
                   >
-                    <Icon className="h-7 w-7 shrink-0 text-[#B6F70B] drop-shadow-[0_0_8px_rgba(182,247,11,0.35)] sm:h-8 sm:w-8" />
+                    <Icon className="h-7 w-7 shrink-0 text-brand drop-shadow-[0_0_8px_rgba(182,247,11,0.35)] sm:h-8 sm:w-8" />
 
                     <div className="min-w-0">
-                      <p className="text-base font-extrabold text-white sm:text-lg">
+                      <p className="text-base font-extrabold text-foreground sm:text-lg">
                         {stat.value}
                       </p>
 
-                      <p className="text-[10px] text-gray-300 sm:text-[11px]">
+                      <p className="text-[10px] text-foreground/80 sm:text-[11px]">
                         {stat.label}
                       </p>
                     </div>

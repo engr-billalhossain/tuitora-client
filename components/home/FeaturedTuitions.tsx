@@ -58,18 +58,18 @@ export function FeaturedTuitions() {
   }, []);
 
   return (
-    <section className="fade-up w-full bg-[#080D0F] px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-14">
+    <section className="fade-up w-full bg-background px-5 py-14 text-foreground sm:px-8 sm:py-16 lg:px-14">
       <div className="mx-auto max-w-[1280px]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-bold tracking-wide text-[#B6F70B] uppercase">
+            <div className="flex items-center gap-2 text-[11px] font-bold tracking-wide text-brand uppercase">
               <Sparkles className="h-4 w-4" />
               Hand-picked for you
             </div>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
               Featured Tuitions
             </h2>
-            <p className="mt-2 text-sm leading-6 text-gray-400">
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
               The latest admin-approved batches from verified tutors.
             </p>
           </div>
@@ -77,7 +77,7 @@ export function FeaturedTuitions() {
             href="/tuitions"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "h-10 rounded-full border-[#B6F70B]/50 bg-transparent px-4 text-xs font-bold text-[#B6F70B] hover:bg-[#B6F70B]/10 hover:text-[#C9FF42]"
+              "h-10 rounded-full border-[#B6F70B]/50 bg-transparent px-4 text-xs font-bold text-brand hover:bg-[#B6F70B]/10 hover:text-brand"
             )}
           >
             Browse all tuitions <ArrowRight className="h-3.5 w-3.5" />
@@ -89,13 +89,13 @@ export function FeaturedTuitions() {
             {[1, 2, 3, 4, 5, 6].map((item) => (
               <div
                 key={item}
-                className="h-[290px] animate-pulse rounded-2xl bg-[#10191D]"
+                className="h-[290px] animate-pulse rounded-2xl bg-card"
               />
             ))}
           </div>
         ) : tuitions.length === 0 ? (
-          <Card className="mt-8 rounded-2xl border border-dashed border-white/10 bg-[#0D1417] py-0 shadow-none">
-            <CardContent className="p-12 text-center text-sm text-gray-500">
+          <Card className="mt-8 rounded-2xl border border-dashed border-border bg-card py-0 shadow-none">
+            <CardContent className="p-12 text-center text-sm text-muted-foreground">
               No approved tuitions yet. Check back soon!
             </CardContent>
           </Card>
@@ -104,7 +104,7 @@ export function FeaturedTuitions() {
             {tuitions.map((tuition) => (
               <article
                 key={tuition.id}
-                className="flex h-full min-h-[310px] flex-col rounded-2xl border border-white/[0.07] bg-[#10191D] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#B6F70B]/40 hover:shadow-xl"
+                className="flex h-full min-h-[310px] flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#B6F70B]/40 hover:shadow-xl"
               >
                 <div className="flex items-start gap-3">
                   <SubjectIconTile
@@ -112,49 +112,49 @@ export function FeaturedTuitions() {
                     className="h-11 w-11 shrink-0"
                   />
                   <div className="min-w-0">
-                    <span className="inline-flex rounded-md border border-[#B6F70B]/25 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-[#B6F70B]">
+                    <span className="inline-flex rounded-md border border-[#B6F70B]/25 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-brand">
                       {tuition.mode}
                     </span>
-                    <h3 className="mt-2 line-clamp-2 text-base leading-snug font-extrabold text-white">
+                    <h3 className="mt-2 line-clamp-2 text-base leading-snug font-extrabold text-foreground">
                       {tuition.title}
                     </h3>
                   </div>
                 </div>
 
-                <div className="mt-5 grid gap-2.5 text-xs font-semibold text-gray-400">
+                <div className="mt-5 grid gap-2.5 text-xs font-semibold text-muted-foreground">
                   <span className="flex items-center gap-2">
-                    <GraduationCap className="h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                    <GraduationCap className="h-3.5 w-3.5 shrink-0 text-brand" />
                     {tuition.subject}
                   </span>
                   <span className="flex items-center gap-2">
-                    <Layers3 className="h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                    <Layers3 className="h-3.5 w-3.5 shrink-0 text-brand" />
                     {tuition.classLevel}
                   </span>
                   <span className="flex items-center gap-2">
                     {tuition.mode.toLowerCase() === "online" ? (
-                      <Monitor className="h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                      <Monitor className="h-3.5 w-3.5 shrink-0 text-brand" />
                     ) : (
-                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-brand" />
                     )}
                     {tuition.mode}
                     {tuition.location ? ` · ${tuition.location}` : ""}
                   </span>
                   <span className="flex items-center gap-2">
-                    <CalendarDays className="h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                    <CalendarDays className="h-3.5 w-3.5 shrink-0 text-brand" />
                     {tuition.days} / week
                   </span>
                 </div>
 
-                <div className="mt-auto border-t border-white/[0.06] pt-5">
+                <div className="mt-auto border-t border-border pt-5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex min-w-0 items-center gap-1.5 text-[11px] font-bold text-gray-300">
-                      <UserRound className="h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                    <span className="flex min-w-0 items-center gap-1.5 text-[11px] font-bold text-foreground/80">
+                      <UserRound className="h-3.5 w-3.5 shrink-0 text-brand" />
                       <span className="truncate">{tuition.tutorName || "Tutor"}</span>
                     </span>
-                    <span className="flex shrink-0 items-center gap-1 text-[13px] font-extrabold text-[#B6F70B]">
+                    <span className="flex shrink-0 items-center gap-1 text-[13px] font-extrabold text-brand">
                       <DollarSign className="h-3.5 w-3.5" />
                       {tuition.monthlyFee || tuition.fee}
-                      <span className="text-[10px] font-semibold text-gray-500">/mo</span>
+                      <span className="text-[10px] font-semibold text-muted-foreground">/mo</span>
                     </span>
                   </div>
                   <Link

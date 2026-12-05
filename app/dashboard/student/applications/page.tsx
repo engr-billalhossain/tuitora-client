@@ -145,17 +145,17 @@ export default function StudentApplicationsPage() {
   }
 
   return (
-    <div className="-mx-4 -mt-4 min-h-screen bg-[#080D0F] text-white sm:-mx-6 sm:-mt-6">
+    <div className="-mx-4 -mt-4 min-h-screen bg-background text-foreground sm:-mx-6 sm:-mt-6">
       <div className="mx-auto max-w-[1100px] px-4 py-7 sm:px-6">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B6F70B]/50 bg-[#B6F70B]/5">
-            <FileText className="h-5 w-5 text-[#B6F70B]" strokeWidth={2} />
+            <FileText className="h-5 w-5 text-brand" strokeWidth={2} />
           </span>
           <div>
-            <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-white">
+            <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-foreground">
               My Applications
             </h1>
-            <p className="mt-1.5 text-[11px] text-gray-500">
+            <p className="mt-1.5 text-[11px] text-muted-foreground">
               Tuitions you have requested. Tutors will confirm your booking
               shortly.
             </p>
@@ -163,14 +163,14 @@ export default function StudentApplicationsPage() {
         </div>
 
         {applications.length === 0 ? (
-          <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-[#0D1417] px-6 py-16 text-center">
+          <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B6F70B]/20 bg-[#B6F70B]/5">
-              <BookOpen className="h-6 w-6 text-[#B6F70B]" />
+              <BookOpen className="h-6 w-6 text-brand" />
             </span>
-            <h2 className="mt-4 text-[15px] font-extrabold text-white">
+            <h2 className="mt-4 text-[15px] font-extrabold text-foreground">
               No applications yet
             </h2>
-            <p className="mt-1.5 max-w-sm text-[12px] text-gray-500">
+            <p className="mt-1.5 max-w-sm text-[12px] text-muted-foreground">
               Browse tuitions and apply for one to see it here.
             </p>
             <Link
@@ -182,7 +182,7 @@ export default function StudentApplicationsPage() {
           </div>
         ) : (
           <>
-            <p className="mt-6 text-[11px] font-semibold text-gray-500">
+            <p className="mt-6 text-[11px] font-semibold text-muted-foreground">
               {applications.length} application
               {applications.length === 1 ? "" : "s"} found
             </p>
@@ -190,14 +190,14 @@ export default function StudentApplicationsPage() {
               {applications.map((application) => (
                 <article
                   key={application.id}
-                  className="rounded-2xl border border-white/[0.07] bg-[#0D1417] p-5 shadow-[0_8px_40px_rgba(0,0,0,0.2)]"
+                  className="rounded-2xl border border-border bg-card p-5 shadow-[0_8px_40px_rgba(0,0,0,0.2)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h2 className="text-[15px] font-extrabold text-white">
+                    <h2 className="text-[15px] font-extrabold text-foreground">
                       {application.tuitionTitle}
                     </h2>
                     {bookingFor(application)?.status === "accepted" ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#B6F70B]/30 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-[#B6F70B]">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#B6F70B]/30 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-brand">
                         <CheckCircle2 className="h-3 w-3" />
                         Added to course
                       </span>
@@ -221,36 +221,36 @@ export default function StudentApplicationsPage() {
                   ) : null}
 
                   {application.slotLabel && (
-                    <div className="mt-3 flex items-center gap-2 rounded-lg border border-[#B6F70B]/25 bg-[#B6F70B]/[0.06] px-3 py-2 text-[11px] font-bold text-[#B6F70B]">
+                    <div className="mt-3 flex items-center gap-2 rounded-lg border border-[#B6F70B]/25 bg-[#B6F70B]/[0.06] px-3 py-2 text-[11px] font-bold text-brand">
                       <Clock3 className="h-3.5 w-3.5 shrink-0" />
                       {application.slotLabel}
                     </div>
                   )}
 
-                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-semibold text-gray-400">
+                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-semibold text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
-                      <UserRound className="h-3.5 w-3.5 text-[#B6F70B]" />
+                      <UserRound className="h-3.5 w-3.5 text-brand" />
                       {application.tutorName}
                       {bookingFor(application)?.tutorEmail && (
-                        <span className="text-gray-500">
+                        <span className="text-muted-foreground">
                           ({bookingFor(application)?.tutorEmail})
                         </span>
                       )}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <DollarSign className="h-3.5 w-3.5 text-[#B6F70B]" />$
+                      <DollarSign className="h-3.5 w-3.5 text-brand" />$
                       {application.fee} / month
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <CalendarDays className="h-3.5 w-3.5 text-[#B6F70B]" />
+                      <CalendarDays className="h-3.5 w-3.5 text-brand" />
                       {formatDate(application.createdAt)}
                     </span>
                   </div>
 
                   {bookingFor(application)?.status === "accepted" && (
-                    <div className="mt-4 border-t border-white/[0.06] pt-4">
+                    <div className="mt-4 border-t border-border pt-4">
                       {hasReviewed(application) ? (
-                        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#B6F70B]">
+                        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-brand">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           You reviewed {application.tutorName}
                         </p>
@@ -268,7 +268,7 @@ export default function StudentApplicationsPage() {
                         <button
                           type="button"
                           onClick={() => setReviewing(application.id)}
-                          className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#B6F70B]/40 px-4 text-[11px] font-extrabold text-[#B6F70B] transition-colors hover:bg-[#B6F70B]/10"
+                          className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#B6F70B]/40 px-4 text-[11px] font-extrabold text-brand transition-colors hover:bg-[#B6F70B]/10"
                         >
                           <Star className="h-3.5 w-3.5" />
                           Review {application.tutorName}

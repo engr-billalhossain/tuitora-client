@@ -91,22 +91,22 @@ export default async function AuthErrorPage({
     "Something went wrong while connecting to Google. Please try again."
 
   return (
-    <main className="min-h-screen bg-[#F3F7F1] p-4 transition-colors duration-300 sm:p-6 dark:bg-[#050B0E]">
+    <main className="min-h-screen bg-[#F3F7F1] p-4 transition-colors duration-300 sm:p-6 dark:bg-background">
       <div className="mx-auto flex min-h-[calc(100vh-32px)] max-w-xl items-center justify-center">
-        <div className="w-full rounded-[22px] border border-gray-200 bg-white p-8 shadow-xl sm:p-10 dark:border-white/5 dark:bg-[#080D0F]">
+        <div className="w-full rounded-[22px] border border-border bg-white p-8 shadow-xl sm:p-10 dark:border-border dark:bg-background">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-500">
             <TriangleAlert className="h-7 w-7" />
           </span>
 
-          <h1 className="mt-6 text-center text-2xl font-extrabold tracking-tight text-[#101418] dark:text-white">
+          <h1 className="mt-6 text-center text-2xl font-extrabold tracking-tight text-[#101418] dark:text-foreground">
             {title}
           </h1>
-          <p className="mt-3 text-center text-sm leading-6 text-gray-600 dark:text-gray-400">
+          <p className="mt-3 text-center text-sm leading-6 text-muted-foreground dark:text-muted-foreground">
             {detail}
           </p>
 
           {code && !known && (
-            <p className="mt-3 text-center font-mono text-xs text-gray-400 dark:text-gray-500">
+            <p className="mt-3 text-center font-mono text-xs text-muted-foreground dark:text-muted-foreground">
               error: {code}
             </p>
           )}

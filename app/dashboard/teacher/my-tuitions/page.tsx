@@ -52,7 +52,7 @@ function StatusBadge({ status }: { status?: string }) {
       className={cn(
         "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold",
         approved
-          ? "border-[#B6F70B]/30 bg-[#B6F70B]/10 text-[#B6F70B]"
+          ? "border-[#B6F70B]/30 bg-[#B6F70B]/10 text-brand"
           : declined
             ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
             : "border-amber-400/30 bg-amber-400/10 text-amber-300"
@@ -90,12 +90,12 @@ function TuitionCard({
   return (
     <article
       style={bannerBackgroundStyle(tuition.bannerUrl)}
-      className="rounded-2xl border border-white/[0.07] bg-[#0D1417] p-5 shadow-[0_8px_40px_rgba(0,0,0,0.2)] transition-colors hover:border-[#B6F70B]/25"
+      className="rounded-2xl border border-border bg-card p-5 shadow-[0_8px_40px_rgba(0,0,0,0.2)] transition-colors hover:border-[#B6F70B]/25"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-[15px] font-extrabold text-white">{tuition.title}</h2>
-          <p className="mt-1 text-[11px] text-gray-500">
+          <h2 className="text-[15px] font-extrabold text-foreground">{tuition.title}</h2>
+          <p className="mt-1 text-[11px] text-muted-foreground">
             Posted {formatDate(tuition.createdAt)}
           </p>
         </div>
@@ -105,7 +105,7 @@ function TuitionCard({
               "rounded-full border px-2 py-0.5 text-[10px] font-bold",
               tuition.isActive
                 ? "border-sky-400/30 bg-sky-400/10 text-sky-300"
-                : "border-white/10 bg-white/5 text-gray-400"
+                : "border-border bg-foreground/5 text-muted-foreground"
             )}
           >
             {tuition.isActive ? "Active" : "Paused"}
@@ -122,10 +122,10 @@ function TuitionCard({
       )}
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <span className="rounded-lg border border-white/10 bg-[#141C21] px-2.5 py-1 text-[11px] font-semibold text-gray-300">
+        <span className="rounded-lg border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-foreground/80">
           {tuition.subject}
         </span>
-        <span className="rounded-lg border border-white/10 bg-[#141C21] px-2.5 py-1 text-[11px] font-semibold text-gray-300">
+        <span className="rounded-lg border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-foreground/80">
           {tuition.classLevel}
         </span>
         <span
@@ -146,7 +146,7 @@ function TuitionCard({
       </div>
 
       <div className="mt-4">
-        <p className="mb-1.5 text-[10px] font-bold text-gray-500">
+        <p className="mb-1.5 text-[10px] font-bold text-muted-foreground">
           Time slots ({offeredSlots.length})
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -160,7 +160,7 @@ function TuitionCard({
                   "inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold",
                   booked
                     ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
-                    : "border-[#B6F70B]/25 bg-[#B6F70B]/5 text-[#B6F70B]"
+                    : "border-[#B6F70B]/25 bg-[#B6F70B]/5 text-brand"
                 )}
               >
                 {slot?.label ?? slotId} · {slot?.start}–{slot?.end}
@@ -172,21 +172,21 @@ function TuitionCard({
       </div>
 
       {tuition.description && (
-        <p className="mt-4 line-clamp-3 text-[12px] leading-relaxed text-gray-400">
+        <p className="mt-4 line-clamp-3 text-[12px] leading-relaxed text-muted-foreground">
           {tuition.description}
         </p>
       )}
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.06] pt-4 text-[11px] font-semibold text-gray-400">
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-4 text-[11px] font-semibold text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
-          <DollarSign className="h-3.5 w-3.5 text-[#B6F70B]" />${tuition.fee || "0"} / month
+          <DollarSign className="h-3.5 w-3.5 text-brand" />${tuition.fee || "0"} / month
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <CalendarDays className="h-3.5 w-3.5 text-[#B6F70B]" />
+          <CalendarDays className="h-3.5 w-3.5 text-brand" />
           {tuition.days || "—"} per week
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <BookOpen className="h-3.5 w-3.5 text-[#B6F70B]" />
+          <BookOpen className="h-3.5 w-3.5 text-brand" />
           {tuition.bannerName || "No banner"}
         </span>
       </div>
@@ -195,7 +195,7 @@ function TuitionCard({
         <button
           type="button"
           onClick={() => onToggleActive?.(!tuition.isActive)}
-          className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-bold text-gray-300 transition-colors hover:border-[#B6F70B]/40 hover:text-white"
+          className="rounded-lg border border-border bg-foreground/5 px-3 py-1.5 text-[11px] font-bold text-foreground/80 transition-colors hover:border-[#B6F70B]/40 hover:text-foreground"
         >
           {tuition.isActive ? "Pause (hide from students)" : "Activate"}
         </button>
@@ -260,19 +260,19 @@ export default function MyTuitionsPage() {
   }, [refreshKey])
 
   return (
-    <div className="-mx-4 -mt-4 min-h-screen bg-[#080D0F] text-white sm:-mx-6 sm:-mt-6">
+    <div className="-mx-4 -mt-4 min-h-screen bg-background text-foreground sm:-mx-6 sm:-mt-6">
       <div className="mx-auto max-w-[1100px] px-4 py-7 sm:px-6">
         {/* HEADER */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B6F70B]/50 bg-[#B6F70B]/5">
-              <GraduationCap className="h-5 w-5 text-[#B6F70B]" strokeWidth={2} />
+              <GraduationCap className="h-5 w-5 text-brand" strokeWidth={2} />
             </span>
             <div>
-              <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-white">
+              <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-foreground">
                 My Tuitions
               </h1>
-              <p className="mt-1.5 text-[11px] text-gray-500">
+              <p className="mt-1.5 text-[11px] text-muted-foreground">
                 All the tuitions you have posted, with their review status.
               </p>
             </div>
@@ -284,7 +284,7 @@ export default function MyTuitionsPage() {
               onClick={handleRefresh}
               disabled={loading}
               title="Refresh"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#141C21] text-gray-300 transition-colors hover:border-[#B6F70B]/40 hover:text-white disabled:opacity-50"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground/80 transition-colors hover:border-[#B6F70B]/40 hover:text-foreground disabled:opacity-50"
             >
               <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} />
             </button>
@@ -311,19 +311,19 @@ export default function MyTuitionsPage() {
             {[0, 1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-56 animate-pulse rounded-2xl border border-white/[0.06] bg-[#0D1417]"
+                className="h-56 animate-pulse rounded-2xl border border-border bg-card"
               />
             ))}
           </div>
         ) : tuitions.length === 0 ? (
-          <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-[#0D1417] px-6 py-16 text-center">
+          <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B6F70B]/20 bg-[#B6F70B]/5">
-              <BookOpen className="h-6 w-6 text-[#B6F70B]" />
+              <BookOpen className="h-6 w-6 text-brand" />
             </span>
-            <h2 className="mt-4 text-[15px] font-extrabold text-white">
+            <h2 className="mt-4 text-[15px] font-extrabold text-foreground">
               No tuitions yet
             </h2>
-            <p className="mt-1.5 max-w-sm text-[12px] text-gray-500">
+            <p className="mt-1.5 max-w-sm text-[12px] text-muted-foreground">
               Post your first tuition and it will appear here while it waits for
               admin approval.
             </p>
@@ -336,7 +336,7 @@ export default function MyTuitionsPage() {
           </div>
         ) : (
           <>
-            <p className="mt-6 text-[11px] font-semibold text-gray-500">
+            <p className="mt-6 text-[11px] font-semibold text-muted-foreground">
               {tuitions.length} tuition{tuitions.length === 1 ? "" : "s"} found
             </p>
             <div className="mt-3 grid gap-4 md:grid-cols-2">

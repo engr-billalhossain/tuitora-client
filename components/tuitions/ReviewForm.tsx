@@ -54,7 +54,7 @@ export function ReviewForm({
 
   if (done) {
     return (
-      <div className="flex items-center gap-2 rounded-xl border border-[#B6F70B]/25 bg-[#B6F70B]/5 px-4 py-3 text-[12px] font-semibold text-[#B6F70B]">
+      <div className="flex items-center gap-2 rounded-xl border border-[#B6F70B]/25 bg-[#B6F70B]/5 px-4 py-3 text-[12px] font-semibold text-brand">
         <CheckCircle2 className="h-4 w-4 shrink-0" />
         Thanks! Your review of {tutorName} is now public.
       </div>
@@ -64,9 +64,9 @@ export function ReviewForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-white/[0.07] bg-[#0F171B] p-4"
+      className="rounded-xl border border-border bg-card p-4"
     >
-      <Label htmlFor={`rating-${tuitionId}`} className="text-[11px] font-bold text-white">
+      <Label htmlFor={`rating-${tuitionId}`} className="text-[11px] font-bold text-foreground">
         How was {tutorName}?
       </Label>
       <div className="mt-2 flex items-center gap-1" id={`rating-${tuitionId}`}>
@@ -81,13 +81,13 @@ export function ReviewForm({
           >
             <Star
               className={cn(
-                "h-5 w-5 text-gray-600 transition-colors",
+                "h-5 w-5 text-muted-foreground transition-colors",
                 value <= rating && "fill-amber-400 text-amber-400"
               )}
             />
           </button>
         ))}
-        <span className="ml-2 text-[11px] font-semibold text-gray-400">
+        <span className="ml-2 text-[11px] font-semibold text-muted-foreground">
           {rating ? `${rating} / 5` : "Select a rating"}
         </span>
       </div>
@@ -95,7 +95,7 @@ export function ReviewForm({
       <div className="mt-3 space-y-1.5">
         <Label
           htmlFor={`comment-${tuitionId}`}
-          className="text-[11px] font-bold text-white"
+          className="text-[11px] font-bold text-foreground"
         >
           Your review
         </Label>
@@ -105,7 +105,7 @@ export function ReviewForm({
           onChange={(event) => setComment(event.target.value)}
           placeholder="Share how the classes helped you…"
           maxLength={500}
-          className="min-h-[84px] resize-y rounded-xl border-white/10 bg-[#141C21] text-[12px] text-white placeholder:text-gray-500 focus-visible:border-[#B6F70B]/50 focus-visible:ring-[#B6F70B]/30"
+          className="min-h-[84px] resize-y rounded-xl border-border bg-card text-[12px] text-foreground placeholder:text-muted-foreground focus-visible:border-[#B6F70B]/50 focus-visible:ring-[#B6F70B]/30"
         />
       </div>
 
@@ -129,7 +129,7 @@ export function ReviewForm({
             type="button"
             variant="ghost"
             onClick={onCancel}
-            className="h-9 rounded-lg px-4 text-[11px] font-bold text-gray-400 hover:text-white"
+            className="h-9 rounded-lg px-4 text-[11px] font-bold text-muted-foreground hover:text-foreground"
           >
             Cancel
           </Button>

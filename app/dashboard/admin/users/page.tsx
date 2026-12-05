@@ -77,7 +77,7 @@ function RolePill({ role }: { role: Role }) {
     },
     admin: {
       label: "Admin",
-      className: "border-[#B6F70B]/25 bg-[#B6F70B]/10 text-[#B6F70B]",
+      className: "border-[#B6F70B]/25 bg-[#B6F70B]/10 text-brand",
       icon: ShieldCheck,
     },
   }
@@ -114,16 +114,16 @@ function RoleSelect({
         disabled={disabled}
         onChange={(event) => onChange(event.target.value as Role)}
         className={cn(
-          "h-8 w-[112px] cursor-pointer appearance-none rounded-lg border border-white/12 bg-[#141B1E] pr-7 pl-3 text-[11px] font-semibold text-white outline-none transition-colors hover:border-[#B6F70B]/40 focus:border-[#B6F70B]/60 disabled:cursor-wait disabled:opacity-50"
+          "h-8 w-[112px] cursor-pointer appearance-none rounded-lg border border-border bg-card pr-7 pl-3 text-[11px] font-semibold text-foreground outline-none transition-colors hover:border-[#B6F70B]/40 focus:border-[#B6F70B]/60 disabled:cursor-wait disabled:opacity-50"
         )}
       >
         {ROLES.map((item) => (
-          <option key={item.value} value={item.value} className="bg-[#141B1E]">
+          <option key={item.value} value={item.value} className="bg-card">
             {item.label}
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
+      <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
     </div>
   )
 }
@@ -216,35 +216,35 @@ export default function AdminUsersPage() {
     users.filter((user) => user.role === role).length
 
   return (
-    <div className="-mx-4 -mt-4 min-h-screen bg-[#080D0F] text-white sm:-mx-6 sm:-mt-6">
+    <div className="-mx-4 -mt-4 min-h-screen bg-background text-foreground sm:-mx-6 sm:-mt-6">
 
       {/* ---------- TOP BAR ---------- */}
-      <div className="border-b border-white/[0.06] bg-[#0B1012] px-5 py-3 sm:px-7">
+      <div className="border-b border-border bg-background px-5 py-3 sm:px-7">
         <div className="mx-auto flex max-w-[1500px] items-center gap-3">
           <button
             type="button"
             aria-label="Toggle menu"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
           >
             <Menu className="h-[18px] w-[18px]" />
           </button>
 
           <div className="flex shrink-0 items-center gap-2 text-[13px]">
-            <span className="text-gray-500">Dashboard</span>
+            <span className="text-muted-foreground">Dashboard</span>
             <span className="text-gray-700">/</span>
-            <span className="text-gray-500">Admin</span>
+            <span className="text-muted-foreground">Admin</span>
             <span className="text-gray-700">/</span>
-            <span className="font-semibold text-white">Users &amp; Roles</span>
+            <span className="font-semibold text-foreground">Users &amp; Roles</span>
           </div>
 
           <div className="ml-auto hidden w-full max-w-[300px] md:block">
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search users..."
-                className="h-8 rounded-lg border-white/10 bg-[#141B1E] pr-3 pl-8 text-[11px] text-gray-300 placeholder:text-gray-600 focus-visible:border-[#B6F70B]/40 focus-visible:ring-[#B6F70B]/20"
+                className="h-8 rounded-lg border-border bg-card pr-3 pl-8 text-[11px] text-foreground/80 placeholder:text-muted-foreground focus-visible:border-[#B6F70B]/40 focus-visible:ring-[#B6F70B]/20"
               />
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function AdminUsersPage() {
             onClick={reload}
             disabled={loading}
             title="Refresh data"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#141B1E] text-gray-400 transition-colors hover:border-[#B6F70B]/40 hover:text-[#B6F70B] disabled:opacity-50"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-[#B6F70B]/40 hover:text-brand disabled:opacity-50"
           >
             <RefreshCw className={cn("h-3.5 w-3.5", loading && "animate-spin")} />
           </button>
@@ -267,18 +267,18 @@ export default function AdminUsersPage() {
           <div className="flex items-stretch gap-3">
             <span className="w-1 shrink-0 rounded-full bg-[#B6F70B]" />
             <div>
-              <h1 className="text-[23px] leading-tight font-extrabold tracking-tight text-white">
+              <h1 className="text-[23px] leading-tight font-extrabold tracking-tight text-foreground">
                 Users &amp; Roles
               </h1>
-              <p className="mt-1 text-[12px] text-gray-500">
+              <p className="mt-1 text-[12px] text-muted-foreground">
                 Manage every account on the platform and update user roles.
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-lg border border-white/[0.08] bg-[#11181B] px-3 py-2 text-[11px] font-semibold text-gray-400">
-              Total <b className="ml-1 text-white">{users.length}</b>
+            <span className="rounded-lg border border-border bg-card px-3 py-2 text-[11px] font-semibold text-muted-foreground">
+              Total <b className="ml-1 text-foreground">{users.length}</b>
             </span>
             <span className="rounded-lg border border-sky-400/20 bg-sky-400/5 px-3 py-2 text-[11px] font-semibold text-sky-300">
               Students <b className="ml-1">{countByRole("student")}</b>
@@ -297,27 +297,27 @@ export default function AdminUsersPage() {
         )}
 
         {/* ---------- USERS TABLE ---------- */}
-        <div className="mt-5 overflow-hidden rounded-xl border border-white/[0.07] bg-[#0F1519]">
+        <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[860px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#141B1E]">
-                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-gray-500 uppercase">
+                <tr className="border-b border-border bg-card">
+                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
                     User
                   </th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-gray-500 uppercase">
+                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
                     Email
                   </th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-gray-500 uppercase">
+                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
                     Current Role
                   </th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-gray-500 uppercase">
+                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
                     Plan
                   </th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-gray-500 uppercase">
+                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
                     Joined Date
                   </th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-gray-500 uppercase">
+                  <th className="px-5 py-3.5 text-[10px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
                     Change Role
                   </th>
                 </tr>
@@ -325,14 +325,14 @@ export default function AdminUsersPage() {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-16 text-center text-[12px] text-gray-500">
-                      <RefreshCw className="mx-auto mb-3 h-5 w-5 animate-spin text-[#B6F70B]" />
+                    <td colSpan={6} className="px-5 py-16 text-center text-[12px] text-muted-foreground">
+                      <RefreshCw className="mx-auto mb-3 h-5 w-5 animate-spin text-brand" />
                       Loading users...
                     </td>
                   </tr>
                 ) : filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-16 text-center text-[12px] text-gray-500">
+                    <td colSpan={6} className="px-5 py-16 text-center text-[12px] text-muted-foreground">
                       {query ? "No users match your search." : "No users have registered yet."}
                     </td>
                   </tr>
@@ -340,21 +340,21 @@ export default function AdminUsersPage() {
                   filtered.map((user) => (
                     <tr
                       key={user.id}
-                      className="border-b border-white/[0.05] last:border-0 hover:bg-white/[0.02]"
+                      className="border-b border-border last:border-0 hover:bg-foreground/[0.02]"
                     >
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-emerald-600 text-[12px] font-extrabold text-white">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-emerald-600 text-[12px] font-extrabold text-foreground">
                             {initials(user.name)}
                           </span>
-                          <span className="text-[13px] font-bold text-white">
+                          <span className="text-[13px] font-bold text-foreground">
                             {user.name}
                           </span>
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className="flex items-center gap-2 text-[12px] text-gray-400">
-                          <Mail className="h-3.5 w-3.5 shrink-0 text-gray-600" />
+                        <span className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                          <Mail className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                           {user.email || "—"}
                         </span>
                       </td>
@@ -362,11 +362,11 @@ export default function AdminUsersPage() {
                         <RolePill role={user.role} />
                       </td>
                       <td className="px-5 py-4">
-                        <span className="inline-flex h-6 items-center rounded-full border border-white/12 px-2.5 text-[10px] font-bold tracking-wide text-gray-400">
+                        <span className="inline-flex h-6 items-center rounded-full border border-border px-2.5 text-[10px] font-bold tracking-wide text-muted-foreground">
                           {user.plan.toUpperCase()}
                         </span>
                       </td>
-                      <td className="px-5 py-4 text-[12px] text-gray-500">
+                      <td className="px-5 py-4 text-[12px] text-muted-foreground">
                         {formatDate(user.createdAt)}
                       </td>
                       <td className="px-5 py-4">
@@ -384,7 +384,7 @@ export default function AdminUsersPage() {
           </div>
         </div>
 
-        <p className="mt-3 text-[11px] text-gray-600">
+        <p className="mt-3 text-[11px] text-muted-foreground">
           Showing {filtered.length} of {users.length} users · Roles update instantly in the database.
         </p>
       </div>

@@ -192,7 +192,7 @@ export function BookButton({
           role="dialog"
           aria-modal="true"
           aria-labelledby={`booking-title-${tuition.id}`}
-          className="relative w-full max-w-[480px] overflow-hidden rounded-2xl border border-white/10 bg-[#11191D] shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
+          className="relative w-full max-w-[480px] overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
         >
           <div className="pointer-events-none absolute -top-20 -right-16 h-48 w-48 rounded-full bg-[#B6F70B]/15 blur-3xl" />
 
@@ -200,29 +200,29 @@ export function BookButton({
             type="button"
             onClick={() => setDialogOpen(false)}
             aria-label="Close booking dialog"
-            className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gray-400 transition-colors hover:text-white"
+            className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-foreground/5 text-muted-foreground transition-colors hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
 
           <div className="relative max-h-[85vh] overflow-y-auto p-5 sm:p-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B6F70B]/30 bg-[#B6F70B]/10 px-3 py-1 text-[10px] font-bold tracking-wide text-[#B6F70B] uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B6F70B]/30 bg-[#B6F70B]/10 px-3 py-1 text-[10px] font-bold tracking-wide text-brand uppercase">
               <ShieldCheck className="h-3.5 w-3.5" />
               Student booking
             </span>
 
             <h2
               id={`booking-title-${tuition.id}`}
-              className="mt-4 pr-8 text-[18px] leading-snug font-extrabold text-white"
+              className="mt-4 pr-8 text-[18px] leading-snug font-extrabold text-foreground"
             >
               Choose your time slot
             </h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-gray-400">
+            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
               These are the slots offered by the tutor. Pick one to reserve it —
               a booked slot disappears for everyone.
             </p>
 
-            <div className="mt-4 rounded-xl border border-white/[0.07] bg-[#0D1417] p-3.5">
+            <div className="mt-4 rounded-xl border border-border bg-card p-3.5">
               <div className="flex items-center gap-3">
                 <TutorAvatar
                   name={tuition.tutorName}
@@ -230,32 +230,32 @@ export function BookButton({
                   className="h-9 w-9 text-[11px]"
                 />
                 <div className="min-w-0">
-                  <p className="flex items-center gap-1.5 truncate text-[12px] font-bold text-white">
+                  <p className="flex items-center gap-1.5 truncate text-[12px] font-bold text-foreground">
                     {tuition.tutorName}
                     {tuition.verified && (
-                      <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                      <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-brand" />
                     )}
                   </p>
-                  <p className="truncate text-[11px] text-gray-400">
+                  <p className="truncate text-[11px] text-muted-foreground">
                     {tuition.title}
                   </p>
                 </div>
               </div>
-              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/[0.06] pt-3 text-[11px] font-semibold text-gray-300">
+              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 text-[11px] font-semibold text-foreground/80">
                 <span className="flex items-center gap-1.5">
-                  <DollarSign className="h-3.5 w-3.5 text-[#B6F70B]" />$
+                  <DollarSign className="h-3.5 w-3.5 text-brand" />$
                   {tuition.fee} / month
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CalendarDays className="h-3.5 w-3.5 text-[#B6F70B]" />
+                  <CalendarDays className="h-3.5 w-3.5 text-brand" />
                   {tuition.days}
                 </span>
               </div>
             </div>
 
             <div className="mt-5">
-              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-gray-300">
-                <Clock3 className="h-3.5 w-3.5 text-[#B6F70B]" />
+              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-foreground/80">
+                <Clock3 className="h-3.5 w-3.5 text-brand" />
                 Available slots ({availableSlots.length})
               </p>
               <div
@@ -276,21 +276,21 @@ export function BookButton({
                         "rounded-xl border p-2.5 text-left transition-colors",
                         active
                           ? "border-[#B6F70B] bg-[#B6F70B]/10"
-                          : "border-white/10 bg-[#141C21] hover:border-[#B6F70B]/40"
+                          : "border-border bg-card hover:border-[#B6F70B]/40"
                       )}
                     >
                       <span className="flex items-center justify-between gap-1">
-                        <span className="text-[11px] font-bold text-white">
+                        <span className="text-[11px] font-bold text-foreground">
                           {slot.label}
                         </span>
                         {active && (
-                          <Check className="h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-brand" />
                         )}
                       </span>
-                      <span className="mt-1 block text-[10px] font-semibold text-[#B6F70B]">
+                      <span className="mt-1 block text-[10px] font-semibold text-brand">
                         {slot.start} – {slot.end}
                       </span>
-                      <span className="mt-0.5 block text-[10px] text-gray-500">
+                      <span className="mt-0.5 block text-[10px] text-muted-foreground">
                         {slot.duration}
                       </span>
                     </button>
@@ -301,7 +301,7 @@ export function BookButton({
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-2 block text-[11px] font-bold text-gray-300">
+                <span className="mb-2 block text-[11px] font-bold text-foreground/80">
                   Phone number <span className="text-red-500">*</span>
                 </span>
                 <input
@@ -310,17 +310,17 @@ export function BookButton({
                   onChange={(event) => setPhone(event.target.value)}
                   maxLength={30}
                   placeholder="+880 1XXX-XXXXXX"
-                  className="h-10 w-full rounded-xl border border-white/10 bg-[#141C21] px-3 text-[12px] text-white outline-none placeholder:text-gray-600 focus:border-[#B6F70B]/50"
+                  className="h-10 w-full rounded-xl border border-border bg-card px-3 text-[12px] text-foreground outline-none placeholder:text-muted-foreground focus:border-[#B6F70B]/50"
                 />
               </label>
               <label className="block">
-                <span className="mb-2 block text-[11px] font-bold text-gray-300">
+                <span className="mb-2 block text-[11px] font-bold text-foreground/80">
                   Preferred schedule
                 </span>
                 <select
                   value={preferredSchedule}
                   onChange={(event) => setPreferredSchedule(event.target.value)}
-                  className="h-10 w-full rounded-xl border border-white/10 bg-[#141C21] px-3 text-[12px] text-white outline-none focus:border-[#B6F70B]/50"
+                  className="h-10 w-full rounded-xl border border-border bg-card px-3 text-[12px] text-foreground outline-none focus:border-[#B6F70B]/50"
                 >
                   <option value="">Same as selected slot</option>
                   <option value="Weekday mornings">Weekday mornings</option>
@@ -332,8 +332,8 @@ export function BookButton({
             </div>
 
             <label className="mt-5 block">
-              <span className="mb-2 block text-[11px] font-bold text-gray-300">
-                Learning note <span className="font-normal text-gray-500">(optional)</span>
+              <span className="mb-2 block text-[11px] font-bold text-foreground/80">
+                Learning note <span className="font-normal text-muted-foreground">(optional)</span>
               </span>
               <textarea
                 value={note}
@@ -341,7 +341,7 @@ export function BookButton({
                 maxLength={500}
                 rows={3}
                 placeholder="Tell the tutor about your learning goals..."
-                className="w-full resize-none rounded-xl border border-white/10 bg-[#141C21] p-3 text-[12px] text-white outline-none placeholder:text-gray-600 focus:border-[#B6F70B]/50"
+                className="w-full resize-none rounded-xl border border-border bg-card p-3 text-[12px] text-foreground outline-none placeholder:text-muted-foreground focus:border-[#B6F70B]/50"
               />
             </label>
 
@@ -349,7 +349,7 @@ export function BookButton({
               <button
                 type="button"
                 onClick={() => setDialogOpen(false)}
-                className="h-11 flex-1 rounded-xl border border-white/10 bg-white/5 text-[12px] font-semibold text-gray-300 transition-colors hover:text-white"
+                className="h-11 flex-1 rounded-xl border border-border bg-foreground/5 text-[12px] font-semibold text-foreground/80 transition-colors hover:text-foreground"
               >
                 Cancel
               </button>
@@ -383,7 +383,7 @@ export function BookButton({
         onClick={handleClick}
         disabled={applied}
         className={cn(
-          "inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#C7F529] font-extrabold text-[#0B1100] shadow-[0_4px_18px_rgba(182,247,11,0.18)] transition-colors hover:bg-[#D6FF4A] disabled:cursor-default disabled:border disabled:border-[#B6F70B]/30 disabled:bg-[#B6F70B]/10 disabled:text-[#B6F70B] disabled:shadow-none text-[13px]"
+          "inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#C7F529] font-extrabold text-[#0B1100] shadow-[0_4px_18px_rgba(182,247,11,0.18)] transition-colors hover:bg-[#D6FF4A] disabled:cursor-default disabled:border disabled:border-[#B6F70B]/30 disabled:bg-[#B6F70B]/10 disabled:text-brand disabled:shadow-none text-[13px]"
         )}
       >
         {applied ? (

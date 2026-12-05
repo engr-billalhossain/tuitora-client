@@ -70,16 +70,16 @@ function FilterSection({
   const [open, setOpen] = React.useState(true);
 
   return (
-    <div className="border-b border-[#0B1100]/10 py-4 first:pt-0 last:border-0 last:pb-0 dark:border-white/[0.07]">
+    <div className="border-b border-[#0B1100]/10 py-4 first:pt-0 last:border-0 last:pb-0 dark:border-border">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center justify-between text-[13px] font-bold text-[#0B1100] dark:text-white"
+        className="flex w-full items-center justify-between text-[13px] font-bold text-[#0B1100] dark:text-foreground"
       >
         {title}
         <ChevronDown
           className={cn(
-            "h-4 w-4 text-gray-500 transition-transform",
+            "h-4 w-4 text-muted-foreground transition-transform",
             open && "rotate-180"
           )}
         />
@@ -101,16 +101,16 @@ function FilterCheckbox({
   onChange: () => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2.5 rounded-lg py-1 text-xs font-semibold text-[#424B50] transition-colors hover:text-[#0B1100] dark:text-gray-300 dark:hover:text-white">
+    <label className="flex cursor-pointer items-center gap-2.5 rounded-lg py-1 text-xs font-semibold text-[#424B50] transition-colors hover:text-[#0B1100] dark:text-foreground/80 dark:hover:text-foreground">
       <input
         type="checkbox"
         checked={checked}
         onChange={onChange}
-        className="h-3.5 w-3.5 shrink-0 cursor-pointer rounded border-white/20 accent-[#B6F70B]"
+        className="h-3.5 w-3.5 shrink-0 cursor-pointer rounded border-border accent-[#B6F70B]"
       />
       <span className="min-w-0 flex-1">{label}</span>
       {count !== undefined && (
-        <span className="text-[11px] font-semibold text-gray-500">{count}</span>
+        <span className="text-[11px] font-semibold text-muted-foreground">{count}</span>
       )}
     </label>
   );
@@ -134,14 +134,14 @@ function Select({
   return (
     <div className="relative flex min-w-0 items-center">
       {Icon && (
-        <Icon className="pointer-events-none absolute left-3 h-4 w-4 shrink-0 text-[#78B900]" />
+        <Icon className="pointer-events-none absolute left-3 h-4 w-4 shrink-0 text-brand" />
       )}
       <select
         aria-label={ariaLabel}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className={cn(
-          "h-12 w-full min-w-0 appearance-none rounded-xl border border-[#0B1100]/10 bg-white pr-9 text-xs font-semibold text-[#101418] outline-none transition-colors focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-200",
+          "h-12 w-full min-w-0 appearance-none rounded-xl border border-[#0B1100]/10 bg-white pr-9 text-xs font-semibold text-[#101418] outline-none transition-colors focus:border-[#B6F70B]/50 dark:border-border dark:bg-card dark:text-foreground/80",
           Icon ? "pl-9" : "pl-3"
         )}
       >
@@ -152,7 +152,7 @@ function Select({
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-3 h-3.5 w-3.5 text-gray-500" />
+      <ChevronDown className="pointer-events-none absolute right-3 h-3.5 w-3.5 text-muted-foreground" />
     </div>
   );
 }
@@ -291,17 +291,17 @@ export function TuitionBrowser({
   const lastItem = Math.min(pageInfo.page * pageInfo.limit, pageInfo.total);
 
   return (
-    <div className="min-h-screen bg-[#F3F7F1] pb-16 text-[#0B1100] transition-colors duration-300 dark:bg-[#080D0F] dark:text-white">
+    <div className="min-h-screen bg-[#F3F7F1] pb-16 text-[#0B1100] transition-colors duration-300 dark:bg-background dark:text-foreground">
       <div className="mx-auto max-w-[1280px] px-5 pt-9 sm:px-8 lg:px-10">
         {/* Page heading */}
         <div className="mb-7">
-          <p className="text-xs font-bold tracking-[0.16em] text-[#78B900] uppercase dark:text-[#B6F70B]">
+          <p className="text-xs font-bold tracking-[0.16em] text-brand uppercase dark:text-brand">
             Explore tuitions
           </p>
           <h1 className="mt-2 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
             Find a tuition that fits you
           </h1>
-          <p className="mt-2 text-sm leading-6 text-[#5A666B] dark:text-gray-400">
+          <p className="mt-2 text-sm leading-6 text-[#5A666B] dark:text-muted-foreground">
             Browse all posted tuitions, compare details and request a booking
             in a few clicks.
           </p>
@@ -313,18 +313,18 @@ export function TuitionBrowser({
             event.preventDefault();
             applyFilters();
           }}
-          className="rounded-3xl border border-[#0B1100]/10 bg-white p-3 shadow-[0_8px_32px_rgba(0,0,0,0.04)] sm:p-4 dark:border-white/[0.07] dark:bg-[#10191D] dark:shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
+          className="rounded-3xl border border-[#0B1100]/10 bg-white p-3 shadow-[0_8px_32px_rgba(0,0,0,0.04)] sm:p-4 dark:border-border dark:bg-card dark:shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
         >
           <div className="grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
             <div className="relative flex items-center">
-              <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[#78B900] dark:text-[#B6F70B]" />
+              <Search className="pointer-events-none absolute left-3 h-4 w-4 text-brand dark:text-brand" />
               <input
                 type="search"
                 value={draft.query}
                 onChange={(event) => updateDraft("query", event.target.value)}
                 placeholder="Search by subject, class, location or tutor name..."
                 aria-label="Search tuitions"
-                className="h-12 w-full rounded-xl border border-[#0B1100]/10 bg-[#F7F9F5] pr-3 pl-9 text-xs text-[#101418] outline-none transition-colors placeholder:text-gray-500 focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-200"
+                className="h-12 w-full rounded-xl border border-[#0B1100]/10 bg-[#F7F9F5] pr-3 pl-9 text-xs text-[#101418] outline-none transition-colors placeholder:text-muted-foreground focus:border-[#B6F70B]/50 dark:border-border dark:bg-card dark:text-foreground/80"
               />
             </div>
             <Select
@@ -361,16 +361,16 @@ export function TuitionBrowser({
         {/* Filters + results */}
         <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
           {/* Sidebar */}
-          <aside className="rounded-2xl border border-[#0B1100]/10 bg-white p-4 shadow-[0_8px_32px_rgba(0,0,0,0.03)] lg:sticky lg:top-[86px] dark:border-white/[0.07] dark:bg-[#10191D] dark:shadow-[0_8px_32px_rgba(0,0,0,0.2)]">
+          <aside className="rounded-2xl border border-[#0B1100]/10 bg-white p-4 shadow-[0_8px_32px_rgba(0,0,0,0.03)] lg:sticky lg:top-[86px] dark:border-border dark:bg-card dark:shadow-[0_8px_32px_rgba(0,0,0,0.2)]">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-sm font-extrabold">
-                <SlidersHorizontal className="h-4 w-4 text-[#78B900] dark:text-[#B6F70B]" />
+                <SlidersHorizontal className="h-4 w-4 text-brand dark:text-brand" />
                 Filters
               </h2>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="text-xs font-bold text-[#78B900] transition-colors hover:text-[#C9FF42] dark:text-[#B6F70B]"
+                className="text-xs font-bold text-brand transition-colors hover:text-brand dark:text-brand"
               >
                 Reset
               </button>
@@ -408,7 +408,7 @@ export function TuitionBrowser({
 
               <FilterSection title="Monthly Fee (USD)">
                 <div className="relative mt-1 h-5">
-                  <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-[#2A363D]" />
+                  <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-secondary" />
                   <div
                     className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[#B6F70B]"
                     style={{
@@ -446,8 +446,8 @@ export function TuitionBrowser({
                   />
                 </div>
                 <div className="mt-2 flex items-center gap-2">
-                  <div className="flex h-9 min-w-0 flex-1 items-center gap-1 rounded-lg border border-[#0B1100]/10 bg-[#F7F9F5] px-2.5 dark:border-white/10 dark:bg-[#141C21]">
-                    <span className="text-[11px] text-gray-500">$</span>
+                  <div className="flex h-9 min-w-0 flex-1 items-center gap-1 rounded-lg border border-[#0B1100]/10 bg-[#F7F9F5] px-2.5 dark:border-border dark:bg-card">
+                    <span className="text-[11px] text-muted-foreground">$</span>
                     <input
                       type="number"
                       min={0}
@@ -463,9 +463,9 @@ export function TuitionBrowser({
                       className="w-full min-w-0 bg-transparent text-[11px] font-semibold outline-none"
                     />
                   </div>
-                  <span className="text-gray-600">–</span>
-                  <div className="flex h-9 min-w-0 flex-1 items-center gap-1 rounded-lg border border-[#0B1100]/10 bg-[#F7F9F5] px-2.5 dark:border-white/10 dark:bg-[#141C21]">
-                    <span className="text-[11px] text-gray-500">$</span>
+                  <span className="text-muted-foreground">–</span>
+                  <div className="flex h-9 min-w-0 flex-1 items-center gap-1 rounded-lg border border-[#0B1100]/10 bg-[#F7F9F5] px-2.5 dark:border-border dark:bg-card">
+                    <span className="text-[11px] text-muted-foreground">$</span>
                     <input
                       type="number"
                       min={draft.minFee}
@@ -486,12 +486,12 @@ export function TuitionBrowser({
 
               <FilterSection title="Days Per Week">
                 <div className="relative">
-                  <CalendarDays className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+                  <CalendarDays className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
                   <select
                     aria-label="Filter by days per week"
                     value={draft.days}
                     onChange={(event) => updateDraft("days", event.target.value)}
-                    className="h-10 w-full appearance-none rounded-lg border border-[#0B1100]/10 bg-[#F7F9F5] pr-8 pl-8 text-xs font-semibold outline-none focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21]"
+                    className="h-10 w-full appearance-none rounded-lg border border-[#0B1100]/10 bg-[#F7F9F5] pr-8 pl-8 text-xs font-semibold outline-none focus:border-[#B6F70B]/50 dark:border-border dark:bg-card"
                   >
                     {DAY_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -499,7 +499,7 @@ export function TuitionBrowser({
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
                 </div>
               </FilterSection>
 
@@ -528,8 +528,8 @@ export function TuitionBrowser({
                         className={cn(
                           "rounded-full border px-3 py-1.5 text-[11px] font-bold transition-colors",
                           active
-                            ? "border-[#B6F70B]/50 bg-[#B6F70B]/10 text-[#78B900] dark:text-[#B6F70B]"
-                            : "border-[#0B1100]/10 bg-[#F7F9F5] text-[#5A666B] hover:text-[#0B1100] dark:border-white/10 dark:bg-[#141C21] dark:text-gray-400 dark:hover:text-white"
+                            ? "border-[#B6F70B]/50 bg-[#B6F70B]/10 text-brand dark:text-brand"
+                            : "border-[#0B1100]/10 bg-[#F7F9F5] text-[#5A666B] hover:text-[#0B1100] dark:border-border dark:bg-card dark:text-muted-foreground dark:hover:text-foreground"
                         )}
                       >
                         {chip.label}
@@ -555,7 +555,7 @@ export function TuitionBrowser({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p
                 className={cn(
-                  "text-xs font-semibold text-[#5A666B] dark:text-gray-400",
+                  "text-xs font-semibold text-[#5A666B] dark:text-muted-foreground",
                   isPending && "opacity-60"
                 )}
               >
@@ -572,7 +572,7 @@ export function TuitionBrowser({
                 )}
               </p>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-gray-500">
+                <span className="text-xs font-semibold text-muted-foreground">
                   Sort by:
                 </span>
                 <div className="relative">
@@ -580,7 +580,7 @@ export function TuitionBrowser({
                     aria-label="Sort tuitions"
                     value={draft.sort}
                     onChange={(event) => changeSort(event.target.value)}
-                    className="h-10 appearance-none rounded-lg border border-[#0B1100]/10 bg-white pr-8 pl-3 text-xs font-semibold outline-none focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-200"
+                    className="h-10 appearance-none rounded-lg border border-[#0B1100]/10 bg-white pr-8 pl-3 text-xs font-semibold outline-none focus:border-[#B6F70B]/50 dark:border-border dark:bg-card dark:text-foreground/80"
                   >
                     {sortSelectOptions.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -588,9 +588,9 @@ export function TuitionBrowser({
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
                 </div>
-                <div className="flex items-center rounded-lg border border-[#0B1100]/10 bg-white p-0.5 dark:border-white/10 dark:bg-[#141C21]">
+                <div className="flex items-center rounded-lg border border-[#0B1100]/10 bg-white p-0.5 dark:border-border dark:bg-card">
                   <button
                     type="button"
                     onClick={() => setView("grid")}
@@ -600,7 +600,7 @@ export function TuitionBrowser({
                       "flex h-8 w-8 items-center justify-center rounded-md transition-colors",
                       view === "grid"
                         ? "bg-[#B6F70B] text-[#0B1100]"
-                        : "text-gray-500 hover:text-[#0B1100] dark:hover:text-white"
+                        : "text-muted-foreground hover:text-[#0B1100] dark:hover:text-foreground"
                     )}
                   >
                     <LayoutGrid className="h-4 w-4" />
@@ -614,7 +614,7 @@ export function TuitionBrowser({
                       "flex h-8 w-8 items-center justify-center rounded-md transition-colors",
                       view === "list"
                         ? "bg-[#B6F70B] text-[#0B1100]"
-                        : "text-gray-500 hover:text-[#0B1100] dark:hover:text-white"
+                        : "text-muted-foreground hover:text-[#0B1100] dark:hover:text-foreground"
                     )}
                   >
                     <List className="h-4 w-4" />
@@ -628,19 +628,19 @@ export function TuitionBrowser({
                 {[0, 1, 2, 3, 4, 5].map((item) => (
                   <div
                     key={item}
-                    className="h-56 animate-pulse rounded-2xl border border-[#0B1100]/5 bg-white dark:border-white/[0.06] dark:bg-[#10191D]"
+                    className="h-56 animate-pulse rounded-2xl border border-[#0B1100]/5 bg-white dark:border-border dark:bg-card"
                   />
                 ))}
               </div>
             ) : tuitions.length === 0 ? (
-              <div className="mt-4 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#0B1100]/15 bg-white px-6 py-20 text-center dark:border-white/10 dark:bg-[#10191D]">
+              <div className="mt-4 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#0B1100]/15 bg-white px-6 py-20 text-center dark:border-border dark:bg-card">
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B6F70B]/20 bg-[#B6F70B]/5">
-                  <Search className="h-6 w-6 text-[#78B900] dark:text-[#B6F70B]" />
+                  <Search className="h-6 w-6 text-brand dark:text-brand" />
                 </span>
                 <h2 className="mt-4 text-[15px] font-extrabold">
                   No tuitions found
                 </h2>
-                <p className="mt-1.5 max-w-sm text-[12px] text-[#5A666B] dark:text-gray-500">
+                <p className="mt-1.5 max-w-sm text-[12px] text-[#5A666B] dark:text-muted-foreground">
                   Try changing your search or clearing a few filters to see more
                   results.
                 </p>
@@ -682,7 +682,7 @@ export function TuitionBrowser({
                       onClick={() => goToPage(pageInfo.page - 1)}
                       disabled={!pageInfo.hasPrev || isPending}
                       aria-label="Previous page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#0B1100]/10 bg-white text-[#101418] transition-colors hover:border-[#B6F70B]/40 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-300"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#0B1100]/10 bg-white text-[#101418] transition-colors hover:border-[#B6F70B]/40 disabled:cursor-not-allowed disabled:opacity-40 dark:border-border dark:bg-card dark:text-foreground/80"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -698,7 +698,7 @@ export function TuitionBrowser({
                             "h-8 w-8 rounded-lg border text-[11px] font-bold transition-colors",
                             pageInfo.page === pageNumber
                               ? "border-[#B6F70B] bg-[#B6F70B] text-[#0B1100]"
-                              : "border-[#0B1100]/10 bg-white text-[#101418] hover:border-[#B6F70B]/40 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-300"
+                              : "border-[#0B1100]/10 bg-white text-[#101418] hover:border-[#B6F70B]/40 dark:border-border dark:bg-card dark:text-foreground/80"
                           )}
                         >
                           {pageNumber}
@@ -710,7 +710,7 @@ export function TuitionBrowser({
                       onClick={() => goToPage(pageInfo.page + 1)}
                       disabled={!pageInfo.hasNext || isPending}
                       aria-label="Next page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#0B1100]/10 bg-white text-[#101418] transition-colors hover:border-[#B6F70B]/40 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-300"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#0B1100]/10 bg-white text-[#101418] transition-colors hover:border-[#B6F70B]/40 disabled:cursor-not-allowed disabled:opacity-40 dark:border-border dark:bg-card dark:text-foreground/80"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>

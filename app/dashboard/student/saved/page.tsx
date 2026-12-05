@@ -60,11 +60,11 @@ export default function SavedTuitionsPage() {
     <main className="min-h-[80vh] px-4 py-8 sm:px-8 lg:px-12">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.16em] text-[#78B900] uppercase dark:text-[#B6F70B]">
+          <p className="text-[11px] font-bold tracking-[0.16em] text-brand uppercase dark:text-brand">
             Your collection
           </p>
           <h1 className="mt-1 text-2xl font-extrabold">Saved Tuitions</h1>
-          <p className="mt-1 text-[12px] text-[#5A666B] dark:text-gray-400">
+          <p className="mt-1 text-[12px] text-[#5A666B] dark:text-muted-foreground">
             Bookmarked listings are stored in your account, so they follow you
             across devices.
           </p>
@@ -79,15 +79,15 @@ export default function SavedTuitionsPage() {
 
       {loading ? (
         <div className="mt-8 flex justify-center py-20">
-          <Loader2 className="h-6 w-6 animate-spin text-[#78B900] dark:text-[#B6F70B]" />
+          <Loader2 className="h-6 w-6 animate-spin text-brand dark:text-brand" />
         </div>
       ) : tuitions.length === 0 ? (
-        <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#0B1100]/15 bg-white px-6 py-20 text-center dark:border-white/10 dark:bg-[#10191D]">
+        <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#0B1100]/15 bg-white px-6 py-20 text-center dark:border-border dark:bg-card">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B6F70B]/20 bg-[#B6F70B]/5">
-            <Bookmark className="h-6 w-6 text-[#78B900] dark:text-[#B6F70B]" />
+            <Bookmark className="h-6 w-6 text-brand dark:text-brand" />
           </span>
           <h2 className="mt-4 text-[15px] font-extrabold">Nothing saved yet</h2>
-          <p className="mt-1.5 max-w-sm text-[12px] text-[#5A666B] dark:text-gray-500">
+          <p className="mt-1.5 max-w-sm text-[12px] text-[#5A666B] dark:text-muted-foreground">
             Tap the heart on any tuition to keep it here for later.
           </p>
           <Link

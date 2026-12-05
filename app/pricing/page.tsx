@@ -187,8 +187,8 @@ function PlanCard({
     <div
       className={`relative flex flex-col rounded-2xl border p-6 sm:p-7 ${
         highlighted
-          ? "border-[#B6F70B]/45 bg-[#0B1215] shadow-[0_0_40px_rgba(182,247,11,0.07)]"
-          : "border-[#1E2A2E] bg-[#0B1215]"
+          ? "border-[#B6F70B]/45 bg-secondary shadow-[0_0_40px_rgba(182,247,11,0.07)]"
+          : "border-border bg-secondary"
       }`}
     >
       {/* Recommended ribbon */}
@@ -201,19 +201,19 @@ function PlanCard({
 
       {/* Header */}
       <div className="mb-5 flex items-start justify-between gap-3">
-        <h3 className="text-lg font-bold text-white">{plan.name}</h3>
+        <h3 className="text-lg font-bold text-foreground">{plan.name}</h3>
         <span
           className={`shrink-0 rounded-full px-3 py-1 text-[10px] font-bold ${
             highlighted
-              ? "border border-[#C9A227]/40 bg-[#C9A227]/10 text-[#E8C34A]"
-              : "border border-white/15 bg-white/5 text-gray-300"
+              ? "border border-[#C9A227]/40 bg-[#C9A227]/10 text-gold"
+              : "border border-border bg-foreground/5 text-foreground/80"
           }`}
         >
           {plan.badge}
         </span>
       </div>
 
-      <p className="mb-5 min-h-[42px] text-[13px] leading-relaxed text-gray-400">
+      <p className="mb-5 min-h-[42px] text-[13px] leading-relaxed text-muted-foreground">
         {plan.description}
       </p>
 
@@ -221,20 +221,20 @@ function PlanCard({
       <div className="mb-6 flex items-end gap-1">
         <span
           className={`text-4xl font-extrabold tracking-tight ${
-            highlighted ? "text-[#B6F70B]" : "text-white"
+            highlighted ? "text-brand" : "text-foreground"
           }`}
         >
           {plan.price}
         </span>
-        <span className="pb-1 text-[13px] text-gray-400">/ month</span>
+        <span className="pb-1 text-[13px] text-muted-foreground">/ month</span>
       </div>
 
       {/* Features */}
       <ul className="mb-7 flex flex-1 flex-col gap-3.5">
         {plan.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2.5">
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B6F70B]" />
-            <span className="text-[13px] text-gray-300">{feature}</span>
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+            <span className="text-[13px] text-foreground/80">{feature}</span>
           </li>
         ))}
       </ul>
@@ -245,7 +245,7 @@ function PlanCard({
         className={`inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-[13px] font-bold transition-all duration-200 ${
           highlighted
             ? "bg-[#B6F70B] text-black hover:bg-[#C9FF42] hover:shadow-[0_0_20px_rgba(182,247,11,0.3)]"
-            : "border border-white/20 text-white hover:border-[#B6F70B] hover:text-[#B6F70B]"
+            : "border border-border text-foreground hover:border-[#B6F70B] hover:text-brand"
         }`}
       >
         {highlighted && <Crown className="h-4 w-4" />}
@@ -260,35 +260,35 @@ export default function PricingPage() {
   const data = content[audience]
 
   return (
-    <main className="min-h-screen bg-[#050B0E] text-white">
+    <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-[1100px] px-5 py-16 sm:px-8 sm:py-20">
         {/* HEADER */}
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-[#B6F70B]/40 bg-[#B6F70B]/5 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#B6F70B]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-[#B6F70B]/40 bg-[#B6F70B]/5 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand">
             <Sparkles className="h-3 w-3" />
             Subscription Plans
           </span>
 
           <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-[40px] sm:leading-tight">
-            Simple, Transparent <span className="text-[#B6F70B]">Pricing</span>
+            Simple, Transparent <span className="text-brand">Pricing</span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-xl text-[13px] leading-relaxed text-gray-400 sm:text-sm">
+          <p className="mx-auto mt-4 max-w-xl text-[13px] leading-relaxed text-muted-foreground sm:text-sm">
             Choose the right plan to power your tuition journey. Whether you
             are finding the best mentors or expanding your tutoring reach, we
             have you covered.
           </p>
 
           {/* TUTOR / STUDENT TOGGLE */}
-          <div className="mt-8 inline-flex rounded-full border border-white/10 bg-[#0D1518] p-1">
+          <div className="mt-8 inline-flex rounded-full border border-border bg-card p-1">
             <button
               type="button"
               onClick={() => setAudience("tutors")}
               aria-pressed={audience === "tutors"}
               className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-[13px] font-semibold transition-all duration-200 ${
                 audience === "tutors"
-                  ? "border border-[#B6F70B]/30 bg-[#B6F70B]/15 text-[#B6F70B]"
-                  : "text-gray-400 hover:text-gray-200"
+                  ? "border border-[#B6F70B]/30 bg-[#B6F70B]/15 text-brand"
+                  : "text-muted-foreground hover:text-foreground/80"
               }`}
             >
               <GraduationCap className="h-4 w-4" />
@@ -300,8 +300,8 @@ export default function PricingPage() {
               aria-pressed={audience === "students"}
               className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-[13px] font-semibold transition-all duration-200 ${
                 audience === "students"
-                  ? "border border-[#B6F70B]/30 bg-[#B6F70B]/15 text-[#B6F70B]"
-                  : "text-gray-400 hover:text-gray-200"
+                  ? "border border-[#B6F70B]/30 bg-[#B6F70B]/15 text-brand"
+                  : "text-muted-foreground hover:text-foreground/80"
               }`}
             >
               <Users className="h-4 w-4" />
@@ -317,28 +317,28 @@ export default function PricingPage() {
         </div>
 
         {/* DIVIDER */}
-        <div className="my-14 h-px w-full bg-[#1E2A2E]" />
+        <div className="my-14 h-px w-full bg-secondary" />
 
         {/* FEATURE MATRIX */}
         <div className="mx-auto max-w-[860px] text-center">
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-[28px]">
             Comprehensive Feature Matrix
           </h2>
-          <p className="mt-2 text-[13px] text-gray-400">
+          <p className="mt-2 text-[13px] text-muted-foreground">
             Compare our Free and PRO tiers side by side.
           </p>
         </div>
 
-        <div className="mx-auto mt-8 max-w-[860px] overflow-hidden rounded-xl border border-[#1E2A2E] bg-[#0B1215]">
+        <div className="mx-auto mt-8 max-w-[860px] overflow-hidden rounded-xl border border-border bg-secondary">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-left">
               <thead>
-                <tr className="bg-[#111A1D] text-[11px] uppercase tracking-wider">
-                  <th className="px-5 py-4 font-bold text-gray-300">Feature</th>
-                  <th className="px-5 py-4 text-center font-bold text-gray-300">
+                <tr className="bg-card text-[11px] uppercase tracking-wider">
+                  <th className="px-5 py-4 font-bold text-foreground/80">Feature</th>
+                  <th className="px-5 py-4 text-center font-bold text-foreground/80">
                     Free Tier
                   </th>
-                  <th className="px-5 py-4 text-center font-bold text-[#B6F70B]">
+                  <th className="px-5 py-4 text-center font-bold text-brand">
                     PRO Tier
                   </th>
                 </tr>
@@ -347,23 +347,23 @@ export default function PricingPage() {
                 {data.matrix.map((row) => (
                   <tr
                     key={row.feature}
-                    className="border-t border-[#1E2A2E] transition-colors hover:bg-white/[0.02]"
+                    className="border-t border-border transition-colors hover:bg-foreground/[0.02]"
                   >
-                    <td className="px-5 py-4 text-[13px] font-medium text-gray-200">
+                    <td className="px-5 py-4 text-[13px] font-medium text-foreground/80">
                       {row.feature}
                     </td>
-                    <td className="px-5 py-4 text-center text-[13px] text-gray-400">
+                    <td className="px-5 py-4 text-center text-[13px] text-muted-foreground">
                       <span className="inline-flex items-center justify-center gap-1.5">
                         {row.freeIncluded === false && (
-                          <X className="h-3.5 w-3.5 text-gray-600" />
+                          <X className="h-3.5 w-3.5 text-muted-foreground" />
                         )}
                         {row.free}
                       </span>
                     </td>
-                    <td className="px-5 py-4 text-center text-[13px] font-semibold text-[#B6F70B]">
+                    <td className="px-5 py-4 text-center text-[13px] font-semibold text-brand">
                       <span className="inline-flex items-center justify-center gap-1.5">
                         {row.proIncluded && (
-                          <Check className="h-3.5 w-3.5 text-[#B6F70B]" />
+                          <Check className="h-3.5 w-3.5 text-brand" />
                         )}
                         {row.pro}
                       </span>
@@ -375,8 +375,8 @@ export default function PricingPage() {
           </div>
         </div>
 
-        <p className="mx-auto mt-8 flex max-w-fit items-center gap-2 text-center text-[12px] text-gray-500">
-          <Zap className="h-3.5 w-3.5 text-[#B6F70B]" />
+        <p className="mx-auto mt-8 flex max-w-fit items-center gap-2 text-center text-[12px] text-muted-foreground">
+          <Zap className="h-3.5 w-3.5 text-brand" />
           Upgrade or downgrade your plan at any time.
         </p>
       </div>

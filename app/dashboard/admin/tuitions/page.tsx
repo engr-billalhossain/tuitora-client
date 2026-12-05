@@ -89,24 +89,24 @@ function FilterPill({
 }) {
   return (
     <div className="relative min-w-0">
-      <Icon className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+      <Icon className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
       <select
         aria-label={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className={cn(
-          "h-9 w-full appearance-none rounded-lg border border-white/10 bg-[#141B1E] pr-8 pl-8 text-[11px] font-semibold outline-none transition-colors focus:border-[#B6F70B]/50 sm:w-[150px]",
-          value ? "text-gray-200" : "text-gray-400"
+          "h-9 w-full appearance-none rounded-lg border border-border bg-card pr-8 pl-8 text-[11px] font-semibold outline-none transition-colors focus:border-[#B6F70B]/50 sm:w-[150px]",
+          value ? "text-foreground/80" : "text-muted-foreground"
         )}
       >
         <option value="">{placeholder}</option>
         {options.map((option) => (
-          <option key={option.value} value={option.value} className="bg-[#141B1E]">
+          <option key={option.value} value={option.value} className="bg-card">
             {option.label}
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+      <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
     </div>
   )
 }
@@ -115,7 +115,7 @@ function StatusBadge({ status }: { status?: string }) {
   const value = (status || "pending").toLowerCase()
   if (value === "approved" || value === "published") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-[#B6F70B]/25 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-[#B6F70B]">
+      <span className="inline-flex items-center gap-1 rounded-full border border-[#B6F70B]/25 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-brand">
         <CheckCircle2 className="h-3 w-3" />
         Approved
       </span>
@@ -160,11 +160,11 @@ function ActionButton({
       className={cn(
         "flex h-7 w-7 items-center justify-center rounded-md border transition-colors disabled:cursor-not-allowed disabled:opacity-40",
         tone === "approve" &&
-          "border-[#B6F70B]/30 bg-[#B6F70B]/15 text-[#B6F70B] hover:bg-[#B6F70B]/25",
+          "border-[#B6F70B]/30 bg-[#B6F70B]/15 text-brand hover:bg-[#B6F70B]/25",
         tone === "decline" &&
           "border-rose-500/25 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20",
         tone === "neutral" &&
-          "border-white/10 bg-white/[0.03] text-gray-400 hover:border-[#B6F70B]/40 hover:text-[#B6F70B]"
+          "border-border bg-foreground/[0.03] text-muted-foreground hover:border-[#B6F70B]/40 hover:text-brand"
       )}
     >
       <Icon className="h-3.5 w-3.5" />
@@ -173,7 +173,7 @@ function ActionButton({
 }
 
 const INPUT_CLASS =
-  "h-9 w-full rounded-lg border border-white/10 bg-[#141C21] px-3 text-[12px] text-gray-200 outline-none transition-colors placeholder:text-gray-600 focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
+  "h-9 w-full rounded-lg border border-border bg-card px-3 text-[12px] text-foreground/80 outline-none transition-colors placeholder:text-muted-foreground focus:border-[#B6F70B]/50 focus:ring-2 focus:ring-[#B6F70B]/10"
 
 function DetailModal({
   tuition,
@@ -238,20 +238,20 @@ function DetailModal({
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className="max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-2xl border border-white/10 bg-[#0D1417] shadow-[0_24px_80px_rgba(0,0,0,0.6)]">
-        <div className="flex items-start justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
+      <div className="max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-2xl border border-border bg-card shadow-[0_24px_80px_rgba(0,0,0,0.6)]">
+        <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
           <div className="flex min-w-0 items-start gap-3">
             <SubjectIconTile
               icon={iconForSubject(tuition.subject)}
               className="h-10 w-10 shrink-0"
             />
             <div className="min-w-0">
-              <h2 className="text-[15px] leading-snug font-extrabold text-white">
+              <h2 className="text-[15px] leading-snug font-extrabold text-foreground">
                 {tuition.title}
               </h2>
               <div className="mt-1 flex items-center gap-2">
                 <StatusBadge status={tuition.status} />
-                <span className="text-[10px] text-gray-500">
+                <span className="text-[10px] text-muted-foreground">
                   ID: {tuition.id}
                 </span>
               </div>
@@ -261,7 +261,7 @@ function DetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-gray-400 hover:border-white/25 hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground hover:border-brand/40 hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
@@ -271,7 +271,7 @@ function DetailModal({
           {editing ? (
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="sm:col-span-2">
-                <span className="mb-1.5 block text-[11px] font-bold text-gray-400">Title</span>
+                <span className="mb-1.5 block text-[11px] font-bold text-muted-foreground">Title</span>
                 <input
                   className={INPUT_CLASS}
                   value={form.title}
@@ -279,7 +279,7 @@ function DetailModal({
                 />
               </label>
               <label>
-                <span className="mb-1.5 block text-[11px] font-bold text-gray-400">Subject</span>
+                <span className="mb-1.5 block text-[11px] font-bold text-muted-foreground">Subject</span>
                 <input
                   className={INPUT_CLASS}
                   value={form.subject}
@@ -287,7 +287,7 @@ function DetailModal({
                 />
               </label>
               <label>
-                <span className="mb-1.5 block text-[11px] font-bold text-gray-400">Class level</span>
+                <span className="mb-1.5 block text-[11px] font-bold text-muted-foreground">Class level</span>
                 <input
                   className={INPUT_CLASS}
                   value={form.classLevel}
@@ -295,7 +295,7 @@ function DetailModal({
                 />
               </label>
               <label>
-                <span className="mb-1.5 block text-[11px] font-bold text-gray-400">Mode</span>
+                <span className="mb-1.5 block text-[11px] font-bold text-muted-foreground">Mode</span>
                 <select
                   className={INPUT_CLASS}
                   value={form.mode}
@@ -306,7 +306,7 @@ function DetailModal({
                 </select>
               </label>
               <label>
-                <span className="mb-1.5 block text-[11px] font-bold text-gray-400">Fee (৳)</span>
+                <span className="mb-1.5 block text-[11px] font-bold text-muted-foreground">Fee (৳)</span>
                 <input
                   className={INPUT_CLASS}
                   value={form.fee}
@@ -314,7 +314,7 @@ function DetailModal({
                 />
               </label>
               <label>
-                <span className="mb-1.5 block text-[11px] font-bold text-gray-400">Days / week</span>
+                <span className="mb-1.5 block text-[11px] font-bold text-muted-foreground">Days / week</span>
                 <input
                   className={INPUT_CLASS}
                   value={form.days}
@@ -322,7 +322,7 @@ function DetailModal({
                 />
               </label>
               <label className="sm:col-span-2">
-                <span className="mb-1.5 block text-[11px] font-bold text-gray-400">Description</span>
+                <span className="mb-1.5 block text-[11px] font-bold text-muted-foreground">Description</span>
                 <textarea
                   rows={4}
                   className={cn(INPUT_CLASS, "h-auto resize-y py-2")}
@@ -333,14 +333,14 @@ function DetailModal({
             </div>
           ) : (
             <>
-              <p className="text-[12px] leading-[1.8] text-gray-400">
+              <p className="text-[12px] leading-[1.8] text-muted-foreground">
                 {tuition.description || "No description was provided for this tuition."}
               </p>
-              <dl className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
+              <dl className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 rounded-xl border border-border bg-foreground/[0.02] p-4">
                 {rows.map((row) => (
                   <div key={row.label} className="min-w-0">
-                    <dt className="text-[10px] font-semibold text-gray-500">{row.label}</dt>
-                    <dd className="mt-0.5 truncate text-[11px] font-bold text-gray-200">
+                    <dt className="text-[10px] font-semibold text-muted-foreground">{row.label}</dt>
+                    <dd className="mt-0.5 truncate text-[11px] font-bold text-foreground/80">
                       {row.value}
                     </dd>
                   </div>
@@ -350,7 +350,7 @@ function DetailModal({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-5 py-4">
           <div className="flex flex-wrap items-center gap-2">
             {tuition.status === "pending" && (
               <>
@@ -377,7 +377,7 @@ function DetailModal({
                 type="button"
                 disabled={busy}
                 onClick={() => onStatus("pending")}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-[11px] font-bold text-gray-300 hover:border-[#B6F70B]/40 hover:text-[#B6F70B] disabled:opacity-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-foreground/[0.03] px-3 text-[11px] font-bold text-foreground/80 hover:border-[#B6F70B]/40 hover:text-brand disabled:opacity-50"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Send back to review
               </button>
@@ -386,7 +386,7 @@ function DetailModal({
               <button
                 type="button"
                 onClick={onEditToggle}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-[11px] font-bold text-gray-300 hover:border-[#B6F70B]/40 hover:text-[#B6F70B]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-foreground/[0.03] px-3 text-[11px] font-bold text-foreground/80 hover:border-[#B6F70B]/40 hover:text-brand"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 {editing ? "Cancel edit" : "Edit details"}
@@ -398,7 +398,7 @@ function DetailModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-8 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-gray-400 hover:text-white"
+              className="h-8 rounded-lg border border-border px-3 text-[11px] font-semibold text-muted-foreground hover:text-foreground"
             >
               Close
             </button>
@@ -591,7 +591,7 @@ export default function AdminTuitionsPage() {
   }
 
   return (
-    <div className="-mx-4 -mt-4 min-h-screen bg-[#080D0F] text-white sm:-mx-6 sm:-mt-6">
+    <div className="-mx-4 -mt-4 min-h-screen bg-background text-foreground sm:-mx-6 sm:-mt-6">
       <div className="mx-auto max-w-[1500px] px-4 py-6 sm:px-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-stretch gap-3">
@@ -600,16 +600,16 @@ export default function AdminTuitionsPage() {
               <div className="flex items-center gap-2">
                 <Link
                   href="/dashboard/admin"
-                  className="text-gray-500 transition-colors hover:text-[#B6F70B]"
+                  className="text-muted-foreground transition-colors hover:text-brand"
                   aria-label="Back to dashboard"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </Link>
-                <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-white">
+                <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-foreground">
                   Tuition Approvals
                 </h1>
               </div>
-              <p className="mt-1 text-[12px] text-gray-500">
+              <p className="mt-1 text-[12px] text-muted-foreground">
                 Review, approve and manage every tuition submitted by tutors.
               </p>
             </div>
@@ -618,7 +618,7 @@ export default function AdminTuitionsPage() {
             type="button"
             onClick={reload}
             disabled={loading}
-            className="flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-[#141B1E] px-3 text-[11px] font-semibold text-gray-300 transition-colors hover:border-[#B6F70B]/40 hover:text-white disabled:opacity-50"
+            className="flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3 text-[11px] font-semibold text-foreground/80 transition-colors hover:border-[#B6F70B]/40 hover:text-foreground disabled:opacity-50"
           >
             <RefreshCw className={cn("h-3.5 w-3.5", loading && "animate-spin")} />
             Refresh
@@ -641,7 +641,7 @@ export default function AdminTuitionsPage() {
                   "inline-flex h-9 items-center gap-2 rounded-lg border px-3.5 text-[11px] font-bold transition-colors",
                   active
                     ? "border-[#B6F70B] bg-[#B6F70B] text-[#0B1100] shadow-[0_4px_16px_rgba(182,247,11,0.15)]"
-                    : "border-white/10 bg-[#141B1E] text-gray-400 hover:border-white/20 hover:text-white"
+                    : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground"
                 )}
               >
                 {item.key === "pending" && <Clock3 className="h-3.5 w-3.5" />}
@@ -657,7 +657,7 @@ export default function AdminTuitionsPage() {
         {/* Search + filters */}
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
           <div className="relative min-w-[220px] flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
               type="search"
               value={query}
@@ -666,7 +666,7 @@ export default function AdminTuitionsPage() {
                 setPage(1)
               }}
               placeholder="Search by title, tutor, or subject..."
-              className="h-9 w-full rounded-lg border border-white/10 bg-[#141B1E] pr-3 pl-9 text-[11px] text-gray-200 outline-none transition-colors placeholder:text-gray-600 focus:border-[#B6F70B]/50"
+              className="h-9 w-full rounded-lg border border-border bg-card pr-3 pl-9 text-[11px] text-foreground/80 outline-none transition-colors placeholder:text-muted-foreground focus:border-[#B6F70B]/50"
             />
           </div>
           <FilterPill
@@ -718,7 +718,7 @@ export default function AdminTuitionsPage() {
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 bg-[#141B1E] px-3 text-[11px] font-semibold text-gray-400 transition-colors hover:border-[#B6F70B]/40 hover:text-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[11px] font-semibold text-muted-foreground transition-colors hover:border-[#B6F70B]/40 hover:text-foreground"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
@@ -733,18 +733,18 @@ export default function AdminTuitionsPage() {
         )}
 
         {/* Table */}
-        <div className="mt-4 overflow-hidden rounded-xl border border-white/[0.07] bg-[#11181B]">
+        <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1000px] border-collapse text-left text-[11px]">
               <thead>
-                <tr className="border-b border-white/[0.07] bg-white/[0.015] text-[10px] font-bold tracking-wide text-gray-500 uppercase">
+                <tr className="border-b border-border bg-foreground/[0.015] text-[10px] font-bold tracking-wide text-muted-foreground uppercase">
                   <th className="w-10 py-3 pl-4">
                     <input
                       type="checkbox"
                       aria-label="Select all on this page"
                       checked={allOnPageSelected}
                       onChange={togglePageSelection}
-                      className="h-3.5 w-3.5 cursor-pointer rounded border-white/20 accent-[#B6F70B]"
+                      className="h-3.5 w-3.5 cursor-pointer rounded border-border accent-[#B6F70B]"
                     />
                   </th>
                   <th className="py-3 pr-4">Tuition Details</th>
@@ -759,9 +759,9 @@ export default function AdminTuitionsPage() {
               <tbody>
                 {loading ? (
                   Array.from({ length: PAGE_SIZE }).map((_, index) => (
-                    <tr key={index} className="border-b border-white/[0.05]">
+                    <tr key={index} className="border-b border-border">
                       <td colSpan={8} className="h-[74px] px-4">
-                        <div className="h-8 animate-pulse rounded-lg bg-white/[0.04]" />
+                        <div className="h-8 animate-pulse rounded-lg bg-foreground/[0.04]" />
                       </td>
                     </tr>
                   ))
@@ -769,10 +769,10 @@ export default function AdminTuitionsPage() {
                   <tr>
                     <td colSpan={8} className="px-4 py-16 text-center">
                       <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[#B6F70B]/20 bg-[#B6F70B]/5">
-                        <Search className="h-5 w-5 text-[#B6F70B]" />
+                        <Search className="h-5 w-5 text-brand" />
                       </span>
-                      <p className="mt-3 text-[12px] font-bold text-white">No tuitions found</p>
-                      <p className="mt-1 text-[11px] text-gray-500">
+                      <p className="mt-3 text-[12px] font-bold text-foreground">No tuitions found</p>
+                      <p className="mt-1 text-[11px] text-muted-foreground">
                         Try a different tab or clear your filters.
                       </p>
                     </td>
@@ -785,7 +785,7 @@ export default function AdminTuitionsPage() {
                     return (
                       <tr
                         key={item.id}
-                        className="border-b border-white/[0.05] transition-colors last:border-0 hover:bg-white/[0.02]"
+                        className="border-b border-border transition-colors last:border-0 hover:bg-foreground/[0.02]"
                       >
                         <td className="py-3 pl-4 align-middle">
                           <input
@@ -793,7 +793,7 @@ export default function AdminTuitionsPage() {
                             aria-label={`Select ${item.title}`}
                             checked={selected.includes(item.id)}
                             onChange={() => toggleSelect(item.id)}
-                            className="h-3.5 w-3.5 cursor-pointer rounded border-white/20 accent-[#B6F70B]"
+                            className="h-3.5 w-3.5 cursor-pointer rounded border-border accent-[#B6F70B]"
                           />
                         </td>
                         <td className="py-3 pr-4 align-middle">
@@ -804,10 +804,10 @@ export default function AdminTuitionsPage() {
                               iconClassName="h-5 w-5"
                             />
                             <div className="min-w-0">
-                              <p className="max-w-[240px] truncate text-[12px] font-bold text-white">
+                              <p className="max-w-[240px] truncate text-[12px] font-bold text-foreground">
                                 {item.title}
                               </p>
-                              <p className="mt-0.5 truncate text-[10px] text-gray-500">
+                              <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
                                 {item.subject || "General"}
                                 {item.classLevel ? ` · ${item.classLevel}` : ""}
                               </p>
@@ -822,7 +822,7 @@ export default function AdminTuitionsPage() {
                               className="h-8 w-8 text-[10px]"
                             />
                             <div className="min-w-0">
-                              <p className="max-w-[130px] truncate text-[11px] font-bold text-white">
+                              <p className="max-w-[130px] truncate text-[11px] font-bold text-foreground">
                                 {item.tutorName || "Unknown tutor"}
                               </p>
                               <p className="mt-0.5 text-[10px] text-amber-300/80">
@@ -850,10 +850,10 @@ export default function AdminTuitionsPage() {
                             {isOnline ? "Online" : "Offline"}
                           </span>
                         </td>
-                        <td className="py-3 pr-4 align-middle font-bold whitespace-nowrap text-white">
+                        <td className="py-3 pr-4 align-middle font-bold whitespace-nowrap text-foreground">
                           ৳ {formatFee(item.fee)}
                         </td>
-                        <td className="py-3 pr-4 align-middle whitespace-nowrap text-gray-400">
+                        <td className="py-3 pr-4 align-middle whitespace-nowrap text-muted-foreground">
                           {formatDate(item.createdAt)}
                         </td>
                         <td className="py-3 pr-4 align-middle">
@@ -916,7 +916,7 @@ export default function AdminTuitionsPage() {
                                 setDetail(item)
                                 setEditing(false)
                               }}
-                              className="flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-gray-500 transition-colors hover:text-white"
+                              className="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-foreground/[0.03] text-muted-foreground transition-colors hover:text-foreground"
                             >
                               <MoreHorizontal className="h-4 w-4" />
                             </button>
@@ -930,13 +930,13 @@ export default function AdminTuitionsPage() {
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] px-4 py-3">
-            <p className="text-[11px] font-semibold text-gray-500">
-              Showing <span className="font-bold text-white">{firstItem}</span> –{" "}
-              <span className="font-bold text-white">{lastItem}</span> of{" "}
-              <span className="font-bold text-white">{filtered.length}</span> tuitions
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3">
+            <p className="text-[11px] font-semibold text-muted-foreground">
+              Showing <span className="font-bold text-foreground">{firstItem}</span> –{" "}
+              <span className="font-bold text-foreground">{lastItem}</span> of{" "}
+              <span className="font-bold text-foreground">{filtered.length}</span> tuitions
               {selected.length > 0 && (
-                <span className="ml-2 text-[#B6F70B]">
+                <span className="ml-2 text-brand">
                   · {selected.length} selected
                 </span>
               )}
@@ -947,13 +947,13 @@ export default function AdminTuitionsPage() {
                 aria-label="Previous page"
                 disabled={currentPage === 1}
                 onClick={() => setPage((value) => Math.max(1, value - 1))}
-                className="flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-[#141B1E] text-gray-400 transition-colors hover:border-[#B6F70B]/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-[#B6F70B]/40 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
               {pageNumbers.map((number, index) =>
                 number === "…" ? (
-                  <span key={`gap-${index}`} className="px-1 text-[11px] text-gray-600">
+                  <span key={`gap-${index}`} className="px-1 text-[11px] text-muted-foreground">
                     …
                   </span>
                 ) : (
@@ -966,7 +966,7 @@ export default function AdminTuitionsPage() {
                       "h-7 min-w-7 rounded-md border px-1.5 text-[11px] font-bold transition-colors",
                       number === currentPage
                         ? "border-[#B6F70B] bg-[#B6F70B] text-[#0B1100]"
-                        : "border-white/10 bg-[#141B1E] text-gray-400 hover:border-[#B6F70B]/40 hover:text-white"
+                        : "border-border bg-card text-muted-foreground hover:border-[#B6F70B]/40 hover:text-foreground"
                     )}
                   >
                     {number}
@@ -978,7 +978,7 @@ export default function AdminTuitionsPage() {
                 aria-label="Next page"
                 disabled={currentPage === totalPages}
                 onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
-                className="flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-[#141B1E] text-gray-400 transition-colors hover:border-[#B6F70B]/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-[#B6F70B]/40 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>

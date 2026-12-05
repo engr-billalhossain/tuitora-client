@@ -88,7 +88,7 @@ type AdminOverview = {
 }
 
 const cardClass =
-  "gap-0 rounded-xl border border-white/[0.07] bg-[#11181B] p-0 text-white shadow-none ring-0"
+  "gap-0 rounded-xl border border-border bg-card p-0 text-foreground shadow-none ring-0"
 
 function initials(name: string) {
   return name
@@ -123,14 +123,14 @@ function PanelHeading({
   linkLabel?: string
 }) {
   return (
-    <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3">
-      <CardTitle className="flex items-center gap-2 text-[13px] font-bold text-white">
-        <Icon className="h-4 w-4 text-[#B6F70B]" />
+    <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <CardTitle className="flex items-center gap-2 text-[13px] font-bold text-foreground">
+        <Icon className="h-4 w-4 text-brand" />
         {children}
       </CardTitle>
       <a
         href={href}
-        className="flex shrink-0 items-center gap-1 text-[11px] font-semibold text-[#B6F70B] transition-colors hover:text-[#C9FF42]"
+        className="flex shrink-0 items-center gap-1 text-[11px] font-semibold text-brand transition-colors hover:text-brand"
       >
         {linkLabel}
         <ArrowRight className="h-3.5 w-3.5" />
@@ -154,18 +154,18 @@ function StatCard({
     <Card className={cardClass}>
       <CardContent className="p-4">
         <div className="flex items-start justify-between">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#B6F70B]/[0.12] text-[#B6F70B]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#B6F70B]/[0.12] text-brand">
             <Icon className="h-[18px] w-[18px]" />
           </div>
-          <Badge className="h-5 gap-0.5 rounded-full bg-[#B6F70B]/[0.12] px-2 text-[10px] font-bold text-[#B6F70B] hover:bg-[#B6F70B]/[0.12]">
+          <Badge className="h-5 gap-0.5 rounded-full bg-[#B6F70B]/[0.12] px-2 text-[10px] font-bold text-brand hover:bg-[#B6F70B]/[0.12]">
             <ArrowUpRight className="h-3 w-3" />
             Live
           </Badge>
         </div>
 
-        <p className="mt-3 text-[12px] font-medium text-gray-400">{label}</p>
+        <p className="mt-3 text-[12px] font-medium text-muted-foreground">{label}</p>
         {value && (
-          <p className="mt-0.5 text-[26px] leading-tight font-extrabold tracking-tight text-white">
+          <p className="mt-0.5 text-[26px] leading-tight font-extrabold tracking-tight text-foreground">
             {value}
           </p>
         )}
@@ -186,16 +186,16 @@ function StatCards({ stats }: { stats: AdminStats }) {
         label="Total Users"
         value={stats.totalUsers.toLocaleString("en-US")}
       >
-        <div className="mt-3 flex items-center gap-4 border-t border-white/[0.06] pt-3">
-          <span className="flex items-center gap-1.5 text-[11px] text-gray-400">
-            <UsersRound className="h-3.5 w-3.5 text-[#B6F70B]/70" />
+        <div className="mt-3 flex items-center gap-4 border-t border-border pt-3">
+          <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+            <UsersRound className="h-3.5 w-3.5 text-brand/70" />
             Students
-            <b className="text-white">{stats.students.toLocaleString("en-US")}</b>
+            <b className="text-foreground">{stats.students.toLocaleString("en-US")}</b>
           </span>
-          <span className="flex items-center gap-1.5 text-[11px] text-gray-400">
-            <GraduationCap className="h-3.5 w-3.5 text-[#B6F70B]/70" />
+          <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+            <GraduationCap className="h-3.5 w-3.5 text-brand/70" />
             Tutors
-            <b className="text-white">{stats.tutors.toLocaleString("en-US")}</b>
+            <b className="text-foreground">{stats.tutors.toLocaleString("en-US")}</b>
           </span>
         </div>
       </StatCard>
@@ -206,11 +206,11 @@ function StatCards({ stats }: { stats: AdminStats }) {
         value={stats.tutors.toLocaleString("en-US")}
       >
         <div className="mt-4">
-          <div className="flex items-center justify-between text-[10px] font-semibold text-gray-500">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-muted-foreground">
             <span>Share of all users</span>
-            <span className="text-[#B6F70B]">{tutorShare.toFixed(1)}%</span>
+            <span className="text-brand">{tutorShare.toFixed(1)}%</span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-foreground/[0.06]">
             <div
               className="h-full rounded-full bg-[#B6F70B]"
               style={{ width: `${tutorShare}%` }}
@@ -222,29 +222,29 @@ function StatCards({ stats }: { stats: AdminStats }) {
       <StatCard icon={Layers3} label="Tuition Moderation">
         <div className="mt-4 grid grid-cols-3 gap-2">
           <div>
-            <span className="flex items-center gap-1.5 text-[11px] text-gray-400">
+            <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-[#F5B849]" />
               Pending
             </span>
-            <p className="mt-1 text-[22px] leading-none font-extrabold text-white">
+            <p className="mt-1 text-[22px] leading-none font-extrabold text-foreground">
               {stats.pending}
             </p>
           </div>
-          <div className="border-l border-white/[0.06] pl-2">
-            <span className="flex items-center gap-1.5 text-[11px] text-gray-400">
+          <div className="border-l border-border pl-2">
+            <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B6F70B]" />
               Approved
             </span>
-            <p className="mt-1 text-[22px] leading-none font-extrabold text-white">
+            <p className="mt-1 text-[22px] leading-none font-extrabold text-foreground">
               {stats.approved}
             </p>
           </div>
-          <div className="border-l border-white/[0.06] pl-2">
-            <span className="flex items-center gap-1.5 text-[11px] text-gray-400">
+          <div className="border-l border-border pl-2">
+            <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
               Declined
             </span>
-            <p className="mt-1 text-[22px] leading-none font-extrabold text-white">
+            <p className="mt-1 text-[22px] leading-none font-extrabold text-foreground">
               {stats.declined}
             </p>
           </div>
@@ -256,14 +256,14 @@ function StatCards({ stats }: { stats: AdminStats }) {
         label="Total Tuitions"
         value={stats.totalTuitions.toLocaleString("en-US")}
       >
-        <div className="mt-3 flex items-center gap-4 border-t border-white/[0.06] pt-3 text-[11px] text-gray-400">
+        <div className="mt-3 flex items-center gap-4 border-t border-border pt-3 text-[11px] text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#B6F70B]" />
-            Published <b className="text-white">{stats.approved}</b>
+            <CheckCircle2 className="h-3.5 w-3.5 text-brand" />
+            Published <b className="text-foreground">{stats.approved}</b>
           </span>
           <span className="flex items-center gap-1.5">
             <XCircle className="h-3.5 w-3.5 text-rose-400" />
-            Hidden <b className="text-white">{stats.declined}</b>
+            Hidden <b className="text-foreground">{stats.declined}</b>
           </span>
         </div>
       </StatCard>
@@ -273,7 +273,7 @@ function StatCards({ stats }: { stats: AdminStats }) {
         label="Total Stripe Revenue"
         value={`$${((stats.totalRevenue ?? 0) / 100).toFixed(2)}`}
       >
-        <div className="mt-3 border-t border-white/[0.06] pt-3 text-[11px] text-gray-400">
+        <div className="mt-3 border-t border-border pt-3 text-[11px] text-muted-foreground">
           Confirmed PRO subscription payments
         </div>
       </StatCard>
@@ -291,7 +291,7 @@ function StatusPill({ status }: { status?: string }) {
       className={cn(
         "h-5 rounded-full px-2 text-[10px] font-bold hover:bg-transparent",
         approved
-          ? "bg-[#B6F70B]/[0.12] text-[#B6F70B]"
+          ? "bg-[#B6F70B]/[0.12] text-brand"
           : declined
             ? "bg-rose-500/10 text-rose-300"
             : "bg-[#F5B849]/[0.12] text-[#F5B849]"
@@ -323,10 +323,10 @@ function TuitionApprovalQueue({
         {queue.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#B6F70B]/20 bg-[#B6F70B]/5">
-              <CheckCircle2 className="h-5 w-5 text-[#B6F70B]" />
+              <CheckCircle2 className="h-5 w-5 text-brand" />
             </span>
-            <p className="mt-3 text-[12px] font-bold text-white">All caught up</p>
-            <p className="mt-1 text-[11px] text-gray-500">
+            <p className="mt-3 text-[12px] font-bold text-foreground">All caught up</p>
+            <p className="mt-1 text-[11px] text-muted-foreground">
               No pending tuitions need review right now.
             </p>
           </div>
@@ -334,43 +334,43 @@ function TuitionApprovalQueue({
           <div className="overflow-x-auto">
             <Table className="text-[11px]">
               <TableHeader>
-                <TableRow className="border-white/[0.06] hover:bg-transparent">
-                  <TableHead className="h-9 w-8 pl-4 text-[10px] font-semibold text-gray-500">#</TableHead>
-                  <TableHead className="h-9 text-[10px] font-semibold text-gray-500">Tuition Title</TableHead>
-                  <TableHead className="h-9 text-[10px] font-semibold text-gray-500">Tutor</TableHead>
-                  <TableHead className="h-9 text-[10px] font-semibold text-gray-500">Subject / Class</TableHead>
-                  <TableHead className="h-9 text-[10px] font-semibold text-gray-500">Submitted</TableHead>
-                  <TableHead className="h-9 text-[10px] font-semibold text-gray-500">Status</TableHead>
-                  <TableHead className="h-9 pr-4 text-[10px] font-semibold text-gray-500">Action</TableHead>
+                <TableRow className="border-border hover:bg-transparent">
+                  <TableHead className="h-9 w-8 pl-4 text-[10px] font-semibold text-muted-foreground">#</TableHead>
+                  <TableHead className="h-9 text-[10px] font-semibold text-muted-foreground">Tuition Title</TableHead>
+                  <TableHead className="h-9 text-[10px] font-semibold text-muted-foreground">Tutor</TableHead>
+                  <TableHead className="h-9 text-[10px] font-semibold text-muted-foreground">Subject / Class</TableHead>
+                  <TableHead className="h-9 text-[10px] font-semibold text-muted-foreground">Submitted</TableHead>
+                  <TableHead className="h-9 text-[10px] font-semibold text-muted-foreground">Status</TableHead>
+                  <TableHead className="h-9 pr-4 text-[10px] font-semibold text-muted-foreground">Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {queue.map((row, index) => (
-                  <TableRow key={row.id} className="border-white/[0.05] hover:bg-white/[0.02]">
-                    <TableCell className="pl-4 text-gray-500">{index + 1}</TableCell>
-                    <TableCell className="font-semibold text-white">{row.title}</TableCell>
+                  <TableRow key={row.id} className="border-border hover:bg-foreground/[0.02]">
+                    <TableCell className="pl-4 text-muted-foreground">{index + 1}</TableCell>
+                    <TableCell className="font-semibold text-foreground">{row.title}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <Avatar size="sm" className="h-7 w-7">
-                          <AvatarFallback className="bg-[#B6F70B]/15 text-[9px] font-bold text-[#B6F70B]">
+                          <AvatarFallback className="bg-[#B6F70B]/15 text-[9px] font-bold text-brand">
                             {initials(row.tutorName || "Tutor")}
                           </AvatarFallback>
                         </Avatar>
                         <div className="leading-tight">
-                          <p className="font-semibold text-white">
+                          <p className="font-semibold text-foreground">
                             {row.tutorName || "Unknown tutor"}
                           </p>
-                          <p className="text-[9px] text-gray-500">{row.tutorEmail || "—"}</p>
+                          <p className="text-[9px] text-muted-foreground">{row.tutorEmail || "—"}</p>
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="text-gray-400">
+                    <TableCell className="text-muted-foreground">
                       {row.subject}
-                      <span className="block text-[9px] text-gray-600">
+                      <span className="block text-[9px] text-muted-foreground">
                         {row.classLevel}
                       </span>
                     </TableCell>
-                    <TableCell className="text-gray-400">
+                    <TableCell className="text-muted-foreground">
                       {formatDate(row.createdAt)}
                     </TableCell>
                     <TableCell>
@@ -382,7 +382,7 @@ function TuitionApprovalQueue({
                           size="xs"
                           disabled={busyId === row.id}
                           onClick={() => onReview(row.id, "approved")}
-                          className="h-6 gap-1 rounded-md bg-[#B6F70B]/[0.12] px-2 text-[10px] font-bold text-[#B6F70B] hover:bg-[#B6F70B]/20 disabled:opacity-40"
+                          className="h-6 gap-1 rounded-md bg-[#B6F70B]/[0.12] px-2 text-[10px] font-bold text-brand hover:bg-[#B6F70B]/20 disabled:opacity-40"
                         >
                           <Check className="h-3 w-3" />
                           Approve
@@ -422,32 +422,32 @@ function RecentTuitionActivity({ items }: { items: Tuition[] }) {
       </PanelHeading>
       <CardContent className="px-0 pb-1">
         {items.length === 0 ? (
-          <p className="px-4 py-10 text-center text-[11px] text-gray-500">
+          <p className="px-4 py-10 text-center text-[11px] text-muted-foreground">
             No tuitions have been posted yet.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <Table className="text-[11px]">
               <TableHeader>
-                <TableRow className="border-white/[0.06] hover:bg-transparent">
-                  <TableHead className="h-9 pl-4 text-[10px] font-semibold text-gray-500">Title</TableHead>
-                  <TableHead className="h-9 text-[10px] font-semibold text-gray-500">Tutor</TableHead>
-                  <TableHead className="h-9 text-[10px] font-semibold text-gray-500">Subject</TableHead>
-                  <TableHead className="h-9 text-[10px] font-semibold text-gray-500">Fee</TableHead>
-                  <TableHead className="h-9 text-[10px] font-semibold text-gray-500">Submitted</TableHead>
-                  <TableHead className="h-9 pr-4 text-[10px] font-semibold text-gray-500">Status</TableHead>
+                <TableRow className="border-border hover:bg-transparent">
+                  <TableHead className="h-9 pl-4 text-[10px] font-semibold text-muted-foreground">Title</TableHead>
+                  <TableHead className="h-9 text-[10px] font-semibold text-muted-foreground">Tutor</TableHead>
+                  <TableHead className="h-9 text-[10px] font-semibold text-muted-foreground">Subject</TableHead>
+                  <TableHead className="h-9 text-[10px] font-semibold text-muted-foreground">Fee</TableHead>
+                  <TableHead className="h-9 text-[10px] font-semibold text-muted-foreground">Submitted</TableHead>
+                  <TableHead className="h-9 pr-4 text-[10px] font-semibold text-muted-foreground">Status</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {items.map((row) => (
-                  <TableRow key={row.id} className="border-white/[0.05] hover:bg-white/[0.02]">
-                    <TableCell className="pl-4 font-semibold text-white">{row.title}</TableCell>
-                    <TableCell className="text-gray-400">{row.tutorName || "—"}</TableCell>
-                    <TableCell className="text-gray-400">{row.subject}</TableCell>
-                    <TableCell className="font-semibold text-white">
+                  <TableRow key={row.id} className="border-border hover:bg-foreground/[0.02]">
+                    <TableCell className="pl-4 font-semibold text-foreground">{row.title}</TableCell>
+                    <TableCell className="text-muted-foreground">{row.tutorName || "—"}</TableCell>
+                    <TableCell className="text-muted-foreground">{row.subject}</TableCell>
+                    <TableCell className="font-semibold text-foreground">
                       ${row.fee || "0"}
                     </TableCell>
-                    <TableCell className="text-gray-400">{formatDate(row.createdAt)}</TableCell>
+                    <TableCell className="text-muted-foreground">{formatDate(row.createdAt)}</TableCell>
                     <TableCell className="pr-4">
                       <StatusPill status={row.status} />
                     </TableCell>
@@ -468,7 +468,7 @@ function PlatformActivity({ activities }: { activities: ActivityItem[] }) {
       <PanelHeading icon={Zap}>Platform Activity</PanelHeading>
       <CardContent className="px-4 py-1.5">
         {activities.length === 0 ? (
-          <p className="py-10 text-center text-[11px] text-gray-500">
+          <p className="py-10 text-center text-[11px] text-muted-foreground">
             No activity recorded yet.
           </p>
         ) : (
@@ -484,9 +484,9 @@ function PlatformActivity({ activities }: { activities: ActivityItem[] }) {
                     ? XCircle
                     : BookOpen
               const iconClass = item.kind === "user"
-                ? "bg-[#B6F70B]/12 text-[#B6F70B]"
+                ? "bg-[#B6F70B]/12 text-brand"
                 : approved
-                  ? "bg-[#B6F70B]/12 text-[#B6F70B]"
+                  ? "bg-[#B6F70B]/12 text-brand"
                   : declined
                     ? "bg-rose-500/10 text-rose-300"
                     : "bg-[#38BDF8]/12 text-[#38BDF8]"
@@ -502,12 +502,12 @@ function PlatformActivity({ activities }: { activities: ActivityItem[] }) {
                     <Icon className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-bold text-white">{item.title}</p>
-                    <p className="mt-0.5 text-[10px] leading-snug text-gray-500">
+                    <p className="text-[11px] font-bold text-foreground">{item.title}</p>
+                    <p className="mt-0.5 text-[10px] leading-snug text-muted-foreground">
                       {item.detail}
                     </p>
                   </div>
-                  <span className="shrink-0 pt-0.5 text-[9px] whitespace-nowrap text-gray-600">
+                  <span className="shrink-0 pt-0.5 text-[9px] whitespace-nowrap text-muted-foreground">
                     {item.time}
                   </span>
                 </li>
@@ -547,9 +547,9 @@ function UserRoleDistribution({
 
   return (
     <Card className={cardClass}>
-      <CardHeader className="flex flex-row items-center gap-2 border-b border-white/[0.06] px-4 py-3">
-        <CardTitle className="flex items-center gap-2 text-[13px] font-bold text-white">
-          <Layers3 className="h-4 w-4 text-[#B6F70B]" />
+      <CardHeader className="flex flex-row items-center gap-2 border-b border-border px-4 py-3">
+        <CardTitle className="flex items-center gap-2 text-[13px] font-bold text-foreground">
+          <Layers3 className="h-4 w-4 text-brand" />
           User Role Distribution
         </CardTitle>
       </CardHeader>
@@ -574,10 +574,10 @@ function UserRoleDistribution({
             </g>
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-[19px] leading-none font-extrabold text-white">
+            <span className="text-[19px] leading-none font-extrabold text-foreground">
               {total.toLocaleString("en-US")}
             </span>
-            <span className="mt-1 text-[10px] text-gray-500">Total Users</span>
+            <span className="mt-1 text-[10px] text-muted-foreground">Total Users</span>
           </div>
         </div>
 
@@ -585,13 +585,13 @@ function UserRoleDistribution({
           {slices.map((item) => (
             <li key={item.label} className="flex items-center gap-2">
               <span className={cn("h-2 w-2 shrink-0 rounded-full", item.dot)} />
-              <span className="min-w-0 flex-1 truncate text-[11px] text-gray-400">
+              <span className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground">
                 {item.label}
               </span>
-              <span className="text-[11px] font-bold text-white">
+              <span className="text-[11px] font-bold text-foreground">
                 {item.count.toLocaleString("en-US")}
               </span>
-              <span className="w-11 text-right text-[10px] text-gray-500">
+              <span className="w-11 text-right text-[10px] text-muted-foreground">
                 {item.percent}
               </span>
             </li>
@@ -694,32 +694,32 @@ export default function AdminDashboardPage() {
   })
 
   return (
-    <div className="-mx-4 -mt-4 min-h-screen bg-[#080D0F] text-white sm:-mx-6 sm:-mt-6">
+    <div className="-mx-4 -mt-4 min-h-screen bg-background text-foreground sm:-mx-6 sm:-mt-6">
       {/* ---------- TOP BAR ---------- */}
-      <div className="border-b border-white/[0.06] bg-[#0B1012] px-5 py-3 sm:px-7">
+      <div className="border-b border-border bg-background px-5 py-3 sm:px-7">
         <div className="mx-auto flex max-w-[1500px] items-center gap-3">
           <button
             type="button"
             aria-label="Toggle menu"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
           >
             <Menu className="h-[18px] w-[18px]" />
           </button>
 
           <div className="flex shrink-0 items-center gap-2 text-[13px]">
-            <span className="text-gray-500">Dashboard</span>
+            <span className="text-muted-foreground">Dashboard</span>
             <span className="text-gray-700">/</span>
-            <span className="font-semibold text-white">Overview</span>
+            <span className="font-semibold text-foreground">Overview</span>
           </div>
 
           <div className="ml-auto hidden w-full max-w-[340px] md:block">
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search pending tuitions..."
-                className="h-8 rounded-lg border-white/10 bg-[#141B1E] pr-3 pl-8 text-[11px] text-gray-300 placeholder:text-gray-600 focus-visible:border-[#B6F70B]/40 focus-visible:ring-[#B6F70B]/20"
+                className="h-8 rounded-lg border-border bg-card pr-3 pl-8 text-[11px] text-foreground/80 placeholder:text-muted-foreground focus-visible:border-[#B6F70B]/40 focus-visible:ring-[#B6F70B]/20"
               />
             </div>
           </div>
@@ -729,7 +729,7 @@ export default function AdminDashboardPage() {
             onClick={reload}
             disabled={loading}
             title="Refresh data"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#141B1E] text-gray-400 transition-colors hover:border-[#B6F70B]/40 hover:text-[#B6F70B] disabled:opacity-50"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-[#B6F70B]/40 hover:text-brand disabled:opacity-50"
           >
             <RefreshCw className={cn("h-3.5 w-3.5", loading && "animate-spin")} />
           </button>
@@ -742,10 +742,10 @@ export default function AdminDashboardPage() {
           <div className="flex items-stretch gap-3">
             <span className="w-1 shrink-0 rounded-full bg-[#B6F70B]" />
             <div>
-              <h1 className="text-[23px] leading-tight font-extrabold tracking-tight text-white">
+              <h1 className="text-[23px] leading-tight font-extrabold tracking-tight text-foreground">
                 Platform Overview
               </h1>
-              <p className="mt-1 text-[12px] text-gray-500">
+              <p className="mt-1 text-[12px] text-muted-foreground">
                 Manage users, tuitions, approvals and activity across Tutors —
                 live from the database.
               </p>
@@ -755,11 +755,11 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
-              className="h-9 gap-2 rounded-lg border-white/10 bg-[#141B1E] px-3 text-[11px] font-semibold text-gray-300 hover:bg-[#1A2327] hover:text-white"
+              className="h-9 gap-2 rounded-lg border-border bg-card px-3 text-[11px] font-semibold text-foreground/80 hover:bg-secondary hover:text-foreground"
             >
-              <CalendarDays className="h-4 w-4 text-gray-400" />
+              <CalendarDays className="h-4 w-4 text-muted-foreground" />
               All time
-              <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
+              <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
             </Button>
             <Button
               onClick={reload}

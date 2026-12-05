@@ -63,24 +63,24 @@ export function MostAppliedSubjects() {
   const max = subjects[0]?.count ?? 1;
 
   return (
-    <section className="w-full bg-[#080D0F] px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-14">
+    <section className="w-full bg-background px-5 py-14 text-foreground sm:px-8 sm:py-16 lg:px-14">
       <div className="mx-auto max-w-[1280px]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-bold tracking-wide text-[#B6F70B] uppercase">
+            <div className="flex items-center gap-2 text-[11px] font-bold tracking-wide text-brand uppercase">
               <TrendingUp className="h-4 w-4" />
               What students are learning
             </div>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
               Most Applied Subjects
             </h2>
-            <p className="mt-2 text-sm leading-6 text-gray-400">
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Based on real tuition applications from students like you.
             </p>
           </div>
           <Link
             href="/tuitions"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B6F70B] transition-colors hover:text-[#C9FF42]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand transition-colors hover:text-brand"
           >
             Explore all subjects <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -91,18 +91,18 @@ export function MostAppliedSubjects() {
             {[1, 2, 3, 4, 5, 6].map((item) => (
               <div
                 key={item}
-                className="h-[92px] animate-pulse rounded-2xl bg-[#10191D]"
+                className="h-[92px] animate-pulse rounded-2xl bg-card"
               />
             ))}
           </div>
         ) : subjects.length === 0 ? (
-          <Card className="mt-8 rounded-2xl border border-dashed border-white/10 bg-[#0D1417] py-0 shadow-none">
+          <Card className="mt-8 rounded-2xl border border-dashed border-border bg-card py-0 shadow-none">
             <CardContent className="flex flex-col items-center gap-2 p-8 text-center">
-              <Users className="h-6 w-6 text-[#B6F70B]" />
-              <p className="text-[13px] font-extrabold text-white">
+              <Users className="h-6 w-6 text-brand" />
+              <p className="text-[13px] font-extrabold text-foreground">
                 No applications yet
               </p>
-              <p className="text-[11px] text-gray-500">
+              <p className="text-[11px] text-muted-foreground">
                 Subjects will appear here as students apply for tuition.
               </p>
             </CardContent>
@@ -113,7 +113,7 @@ export function MostAppliedSubjects() {
               <Link
                 key={item.subject}
                 href={`/tuitions?search=${encodeURIComponent(item.subject)}`}
-                className="group rounded-2xl border border-white/[0.07] bg-[#10191D] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B6F70B]/40 hover:shadow-lg"
+                className="group rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B6F70B]/40 hover:shadow-lg"
               >
                 <div className="flex items-center gap-3">
                   <SubjectIconTile
@@ -122,19 +122,19 @@ export function MostAppliedSubjects() {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-sm font-extrabold text-white">
+                      <p className="truncate text-sm font-extrabold text-foreground">
                         {item.subject}
                       </p>
-                      <Badge className="border-[#B6F70B]/25 bg-[#B6F70B]/10 text-[10px] font-bold text-[#B6F70B]">
+                      <Badge className="border-[#B6F70B]/25 bg-[#B6F70B]/10 text-[10px] font-bold text-brand">
                         #{index + 1}
                       </Badge>
                     </div>
-                    <p className="mt-0.5 text-[10px] font-semibold text-gray-500">
+                    <p className="mt-0.5 text-[10px] font-semibold text-muted-foreground">
                       {item.count} application{item.count === 1 ? "" : "s"}
                     </p>
                   </div>
                 </div>
-                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-foreground/[0.06]">
                   <div
                     className="h-full rounded-full bg-[#B6F70B] transition-all group-hover:bg-[#C9FF42]"
                     style={{ width: `${Math.max(12, (item.count / max) * 100)}%` }}

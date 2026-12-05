@@ -52,12 +52,12 @@ export default function Navbar() {
   const toggleTheme = () => setTheme(isDark ? "light" : "dark")
 
   const headerStyle = isDark
-    ? "bg-[#080D0F] text-white border-white/10"
+    ? "bg-background text-foreground border-border"
     : "bg-white text-[#101418] border-[#E9ECE8]"
 
   const navText = isDark
-    ? "text-gray-300 hover:text-[#B6F70B]"
-    : "text-[#424B50] hover:text-[#78B900]"
+    ? "text-foreground/80 hover:text-brand"
+    : "text-[#424B50] hover:text-brand"
 
   return (
     <header
@@ -72,7 +72,7 @@ export default function Navbar() {
         >
           <svg
             viewBox="0 0 48 40"
-            className="h-9 w-9 text-[#B6F70B]"
+            className="h-9 w-9 text-brand"
             fill="currentColor"
             aria-hidden="true"
           >
@@ -83,7 +83,7 @@ export default function Navbar() {
 
           <span
             className={`text-[23px] font-extrabold tracking-tight ${
-              isDark ? "text-white" : "text-[#101418]"
+              isDark ? "text-foreground" : "text-[#101418]"
             }`}
           >
             MentorLagbe
@@ -108,7 +108,7 @@ export default function Navbar() {
                   link.disabled
                     ? "cursor-not-allowed opacity-60"
                     : active
-                      ? "text-[#B6F70B]"
+                      ? "text-brand"
                       : navText
                 }`}
               >
@@ -130,14 +130,14 @@ export default function Navbar() {
             aria-label="Toggle light and dark mode"
             className={`flex h-10 items-center gap-1 rounded-full border p-1 transition-all duration-300 ${
               isDark
-                ? "border-white/15 bg-[#11191C]"
-                : "border-gray-200 bg-gray-100"
+                ? "border-border bg-card"
+                : "border-border bg-gray-100"
             }`}
           >
             {/* SUN */}
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full transition-all ${
-                !isDark ? "bg-[#B6F70B] text-black" : "text-gray-400"
+                !isDark ? "bg-[#B6F70B] text-black" : "text-muted-foreground"
               }`}
             >
               <svg
@@ -156,7 +156,7 @@ export default function Navbar() {
             {/* MOON */}
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full transition-all ${
-                isDark ? "bg-[#B6F70B] text-black" : "text-gray-400"
+                isDark ? "bg-[#B6F70B] text-black" : "text-muted-foreground"
               }`}
             >
               <svg
@@ -205,8 +205,8 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors xl:hidden ${
               isDark
-                ? "border-white/15 text-white"
-                : "border-gray-200 text-gray-800"
+                ? "border-border text-foreground"
+                : "border-border text-gray-800"
             }`}
           >
             {menuOpen ? (
@@ -239,7 +239,7 @@ export default function Navbar() {
         <div
           id="primary-navigation"
           className={`border-t px-5 py-4 shadow-lg xl:hidden ${
-            isDark ? "border-white/10 bg-[#080D0F]" : "border-gray-200 bg-white"
+            isDark ? "border-border bg-background" : "border-border bg-white"
           }`}
         >
           <div className="flex flex-col gap-1">
@@ -263,7 +263,7 @@ export default function Navbar() {
                     link.disabled
                       ? "cursor-not-allowed opacity-60"
                       : active
-                        ? "bg-[#B6F70B]/10 text-[#78B900]"
+                        ? "bg-[#B6F70B]/10 text-brand"
                         : navText
                   }`}
                 >

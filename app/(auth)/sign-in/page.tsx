@@ -141,13 +141,13 @@ export default function SignInPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F3F7F1] p-2 transition-colors duration-300 sm:p-4 dark:bg-[#050B0E]">
-      <div className="mx-auto grid min-h-[calc(100vh-16px)] max-w-[1500px] overflow-hidden rounded-[22px] border border-gray-200 bg-white shadow-xl lg:grid-cols-2 dark:border-white/5 dark:bg-[#080D0F]">
+    <main className="min-h-screen bg-[#F3F7F1] p-2 transition-colors duration-300 sm:p-4 dark:bg-background">
+      <div className="mx-auto grid min-h-[calc(100vh-16px)] max-w-[1500px] overflow-hidden rounded-[22px] border border-border bg-white shadow-xl lg:grid-cols-2 dark:border-border dark:bg-background">
         {/* =====================================
             LEFT BRANDING SECTION
         ===================================== */}
 
-        <section className="relative flex min-h-[720px] flex-col overflow-hidden bg-[#F5FAF2] px-7 py-7 sm:px-11 sm:py-9 dark:bg-[#080D0F]">
+        <section className="relative flex min-h-[720px] flex-col overflow-hidden bg-[#F5FAF2] px-7 py-7 sm:px-11 sm:py-9 dark:bg-background">
           {/* Background Decoration */}
 
           <div className="absolute -right-20 bottom-10 h-[400px] w-[400px] rounded-full bg-[#B6F70B]/15 blur-[100px] dark:bg-[#B6F70B]/10" />
@@ -155,14 +155,14 @@ export default function SignInPage() {
           {/* Hero Content */}
 
           <div className="relative z-10 mt-10 max-w-[390px]">
-            <h1 className="text-3xl leading-[1.2] font-extrabold tracking-tight text-[#101418] sm:text-[38px] dark:text-white">
+            <h1 className="text-3xl leading-[1.2] font-extrabold tracking-tight text-[#101418] sm:text-[38px] dark:text-foreground">
               Find the Right Tutor for Your{" "}
-              <span className="text-[#76B900] dark:text-[#B6F70B]">
+              <span className="text-brand dark:text-brand">
                 Learning Goals
               </span>
             </h1>
 
-            <p className="mt-4 max-w-[310px] text-sm leading-6 text-gray-700 dark:text-gray-300">
+            <p className="mt-4 max-w-[310px] text-sm leading-6 text-gray-700 dark:text-foreground/80">
               Connect with verified tutors, learn smarter and achieve more.
             </p>
 
@@ -174,11 +174,11 @@ export default function SignInPage() {
 
                 return (
                   <div key={feature.title} className="flex items-center gap-3">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#B6F70B]/15 text-[#76B900] dark:text-[#B6F70B]">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#B6F70B]/15 text-brand dark:text-brand">
                       <Icon className="h-[17px] w-[17px]" />
                     </div>
 
-                    <span className="text-sm font-semibold text-[#252B2D] dark:text-gray-200">
+                    <span className="text-sm font-semibold text-[#252B2D] dark:text-foreground/80">
                       {feature.title}
                     </span>
                   </div>
@@ -200,16 +200,16 @@ export default function SignInPage() {
             RIGHT LOGIN SECTION
         ===================================== */}
 
-        <section className="flex min-h-[720px] items-center justify-center bg-white p-4 transition-colors duration-300 sm:p-7 lg:p-10 dark:bg-[#11191F]">
+        <section className="flex min-h-[720px] items-center justify-center bg-white p-4 transition-colors duration-300 sm:p-7 lg:p-10 dark:bg-card">
           <Card className="w-full max-w-[450px] gap-0 border-none bg-transparent py-0 shadow-none ring-0 outline-none">
             {/* Login Heading */}
 
             <CardHeader className="px-0 pt-0 pb-7">
-              <CardTitle className="text-2xl font-extrabold tracking-tight text-[#101418] sm:text-[29px] dark:text-white">
+              <CardTitle className="text-2xl font-extrabold tracking-tight text-[#101418] sm:text-[29px] dark:text-foreground">
                 Welcome Back! 👋
               </CardTitle>
 
-              <CardDescription className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+              <CardDescription className="mt-2 text-sm text-muted-foreground dark:text-muted-foreground">
                 Sign in to your MentorLagbe account
               </CardDescription>
             </CardHeader>
@@ -227,8 +227,8 @@ export default function SignInPage() {
                   onClick={() => setRole("student")}
                   className={`relative h-[88px] flex-col gap-1 rounded-2xl border-2 px-2 py-3 transition-all ${
                     role === "student"
-                      ? "border-[#B6F70B] bg-[#B6F70B]/10 text-[#101418] hover:bg-[#B6F70B]/15 dark:bg-[#B6F70B]/10 dark:text-white"
-                      : "border-gray-200 bg-white text-[#101418] hover:border-gray-300 dark:border-[#29343B] dark:bg-[#1A252C] dark:text-white dark:hover:border-gray-500"
+                      ? "border-[#B6F70B] bg-[#B6F70B]/10 text-[#101418] hover:bg-[#B6F70B]/15 dark:bg-[#B6F70B]/10 dark:text-foreground"
+                      : "border-border bg-white text-[#101418] hover:border-brand/40 dark:border-border dark:bg-secondary dark:text-foreground dark:hover:border-brand/40"
                   }`}
                 >
                   {role === "student" && (
@@ -240,14 +240,14 @@ export default function SignInPage() {
                   <GraduationCap
                     className={`h-7 w-7 ${
                       role === "student"
-                        ? "text-[#76B900] dark:text-[#B6F70B]"
-                        : "text-gray-700 dark:text-gray-300"
+                        ? "text-brand dark:text-brand"
+                        : "text-gray-700 dark:text-foreground/80"
                     }`}
                   />
 
                   <span className="text-sm font-bold">I am a Student</span>
 
-                  <span className="text-center text-[11px] leading-tight font-normal text-gray-600 dark:text-gray-400">
+                  <span className="text-center text-[11px] leading-tight font-normal text-muted-foreground dark:text-muted-foreground">
                     Find tutors, join classes and learn
                   </span>
                 </Button>
@@ -261,8 +261,8 @@ export default function SignInPage() {
                   onClick={() => setRole("tutor")}
                   className={`relative h-[88px] flex-col gap-1 rounded-2xl border-2 px-2 py-3 transition-all ${
                     role === "tutor"
-                      ? "border-[#B6F70B] bg-[#B6F70B]/10 text-[#101418] hover:bg-[#B6F70B]/15 dark:bg-[#B6F70B]/10 dark:text-white"
-                      : "border-gray-200 bg-white text-[#101418] hover:border-gray-300 dark:border-[#29343B] dark:bg-[#1A252C] dark:text-white dark:hover:border-gray-500"
+                      ? "border-[#B6F70B] bg-[#B6F70B]/10 text-[#101418] hover:bg-[#B6F70B]/15 dark:bg-[#B6F70B]/10 dark:text-foreground"
+                      : "border-border bg-white text-[#101418] hover:border-brand/40 dark:border-border dark:bg-secondary dark:text-foreground dark:hover:border-brand/40"
                   }`}
                 >
                   {role === "tutor" && (
@@ -274,14 +274,14 @@ export default function SignInPage() {
                   <UserRound
                     className={`h-7 w-7 ${
                       role === "tutor"
-                        ? "text-[#76B900] dark:text-[#B6F70B]"
-                        : "text-gray-700 dark:text-gray-300"
+                        ? "text-brand dark:text-brand"
+                        : "text-gray-700 dark:text-foreground/80"
                     }`}
                   />
 
                   <span className="text-sm font-bold">I am a Tutor</span>
 
-                  <span className="text-center text-[11px] leading-tight font-normal text-gray-600 dark:text-gray-400">
+                  <span className="text-center text-[11px] leading-tight font-normal text-muted-foreground dark:text-muted-foreground">
                     Create tuitions, teach and earn
                   </span>
                 </Button>
@@ -293,7 +293,7 @@ export default function SignInPage() {
                 {/* Email Input */}
 
                 <div className="relative">
-                  <Mail className="absolute top-1/2 left-4 z-10 h-5 w-5 -translate-y-1/2 text-gray-500 dark:text-gray-400" />
+                  <Mail className="absolute top-1/2 left-4 z-10 h-5 w-5 -translate-y-1/2 text-muted-foreground dark:text-muted-foreground" />
 
                   <Input
                     type="email"
@@ -302,14 +302,14 @@ export default function SignInPage() {
                     aria-label="Email address"
                     autoComplete="email"
                     required
-                    className="h-[50px] rounded-xl border-gray-200 bg-white pl-12 text-sm text-[#101418] placeholder:text-gray-500 focus-visible:border-[#B6F70B] focus-visible:ring-[#B6F70B]/20 dark:border-[#303B42] dark:bg-[#141D23] dark:text-white dark:placeholder:text-gray-400"
+                    className="h-[50px] rounded-xl border-border bg-white pl-12 text-sm text-[#101418] placeholder:text-muted-foreground focus-visible:border-[#B6F70B] focus-visible:ring-[#B6F70B]/20 dark:border-border dark:bg-card dark:text-foreground dark:placeholder:text-muted-foreground"
                   />
                 </div>
 
                 {/* Password Input */}
 
                 <div className="relative">
-                  <LockKeyhole className="absolute top-1/2 left-4 z-10 h-5 w-5 -translate-y-1/2 text-gray-500 dark:text-gray-400" />
+                  <LockKeyhole className="absolute top-1/2 left-4 z-10 h-5 w-5 -translate-y-1/2 text-muted-foreground dark:text-muted-foreground" />
 
                   <Input
                     type={showPassword ? "text" : "password"}
@@ -319,7 +319,7 @@ export default function SignInPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="h-[50px] rounded-xl border-gray-200 bg-white pr-12 pl-12 text-sm text-[#101418] placeholder:text-gray-500 focus-visible:border-[#B6F70B] focus-visible:ring-[#B6F70B]/20 dark:border-[#303B42] dark:bg-[#141D23] dark:text-white dark:placeholder:text-gray-400"
+                    className="h-[50px] rounded-xl border-border bg-white pr-12 pl-12 text-sm text-[#101418] placeholder:text-muted-foreground focus-visible:border-[#B6F70B] focus-visible:ring-[#B6F70B]/20 dark:border-border dark:bg-card dark:text-foreground dark:placeholder:text-muted-foreground"
                   />
 
                   <button
@@ -328,7 +328,7 @@ export default function SignInPage() {
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
-                    className="absolute top-1/2 right-2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md bg-transparent text-gray-500 transition-colors outline-none hover:bg-transparent hover:text-[#B6F70B] focus:outline-none active:scale-100 dark:text-gray-400"
+                    className="absolute top-1/2 right-2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md bg-transparent text-muted-foreground transition-colors outline-none hover:bg-transparent hover:text-brand focus:outline-none active:scale-100 dark:text-muted-foreground"
                   >
                     {showPassword ? (
                       <EyeOff className="h-5 w-5 shrink-0" />
@@ -344,18 +344,18 @@ export default function SignInPage() {
                   <div className="flex items-center gap-2">
                     <Checkbox
                       id="remember"
-                      className="border-gray-400 data-[state=checked]:border-[#B6F70B] data-[state=checked]:bg-[#B6F70B] data-[state=checked]:text-black dark:border-gray-500"
+                      className="border-border data-[state=checked]:border-[#B6F70B] data-[state=checked]:bg-[#B6F70B] data-[state=checked]:text-black dark:border-border"
                     />
 
                     <Label
                       htmlFor="remember"
-                      className="cursor-pointer text-xs font-medium text-gray-700 dark:text-gray-300"
+                      className="cursor-pointer text-xs font-medium text-gray-700 dark:text-foreground/80"
                     >
                       Remember me
                     </Label>
                   </div>
 
-                  <span className="text-[11px] text-gray-400 dark:text-gray-500">
+                  <span className="text-[11px] text-muted-foreground dark:text-muted-foreground">
                     Need help? Contact an administrator.
                   </span>
                 </div>
@@ -384,13 +384,13 @@ export default function SignInPage() {
               {/* Divider */}
 
               <div className="my-6 flex items-center gap-3">
-                <div className="h-px flex-1 bg-gray-200 dark:bg-[#303B42]" />
+                <div className="h-px flex-1 bg-gray-200 dark:bg-secondary" />
 
-                <span className="text-xs text-gray-500 dark:text-gray-400">
+                <span className="text-xs text-muted-foreground dark:text-muted-foreground">
                   or continue with
                 </span>
 
-                <div className="h-px flex-1 bg-gray-200 dark:bg-[#303B42]" />
+                <div className="h-px flex-1 bg-gray-200 dark:bg-secondary" />
               </div>
 
               {/* Google Login */}
@@ -400,7 +400,7 @@ export default function SignInPage() {
                 variant="outline"
                 disabled={socialLoading}
                 onClick={handleGoogleLogin}
-                className="h-[46px] w-full gap-3 rounded-xl border-gray-200 bg-white text-sm font-semibold text-[#101418] hover:bg-gray-50 disabled:opacity-70 dark:border-[#303B42] dark:bg-[#1A252C] dark:text-white dark:hover:bg-[#223039]"
+                className="h-[46px] w-full gap-3 rounded-xl border-border bg-white text-sm font-semibold text-[#101418] hover:bg-gray-50 disabled:opacity-70 dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-foreground/5"
               >
                 {socialLoading ? (
                   <Loader2 className="h-5 w-5 animate-spin" />
@@ -432,11 +432,11 @@ export default function SignInPage() {
 
               {/* Sign Up */}
 
-              <p className="mt-6 text-center text-sm text-gray-700 dark:text-gray-300">
+              <p className="mt-6 text-center text-sm text-gray-700 dark:text-foreground/80">
                 Don&apos;t have an account?{" "}
                 <Link
                   href="/sign-up"
-                  className="font-bold text-[#76B900] hover:underline dark:text-[#B6F70B]"
+                  className="font-bold text-brand hover:underline dark:text-brand"
                 >
                   Sign Up
                 </Link>

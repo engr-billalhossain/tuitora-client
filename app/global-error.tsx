@@ -15,11 +15,11 @@ export default function GlobalError({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-[#050B0E] text-white">
+      <body className="min-h-screen bg-background text-foreground">
         <main className="flex min-h-screen items-center justify-center px-5">
-          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0B1215] p-8 text-center">
+          <div className="w-full max-w-md rounded-2xl border border-border bg-secondary p-8 text-center">
             <h1 className="text-2xl font-extrabold">Something went wrong</h1>
-            <p className="mt-2 text-[13px] text-gray-400">
+            <p className="mt-2 text-[13px] text-muted-foreground">
               {error instanceof Error ? error.message : "An unexpected error occurred."}
             </p>
             <button
@@ -31,7 +31,7 @@ export default function GlobalError({
             </button>
             <Link
               href="/"
-              className="mt-3 inline-block text-[12px] font-semibold text-[#B6F70B] hover:underline"
+              className="mt-3 inline-block text-[12px] font-semibold text-brand hover:underline"
             >
               Back to Home
             </Link>

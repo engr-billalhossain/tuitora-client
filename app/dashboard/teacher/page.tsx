@@ -95,18 +95,18 @@ export default function TeacherDashboardPage() {
   ];
 
   return (
-    <div className="-mx-4 -mt-4 min-h-screen bg-[#080D0F] text-white sm:-mx-6 sm:-mt-6">
+    <div className="-mx-4 -mt-4 min-h-screen bg-background text-foreground sm:-mx-6 sm:-mt-6">
       <div className="mx-auto max-w-[1100px] px-4 py-7 sm:px-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B6F70B]/50 bg-[#B6F70B]/5">
-              <LayoutDashboard className="h-5 w-5 text-[#B6F70B]" />
+              <LayoutDashboard className="h-5 w-5 text-brand" />
             </span>
             <div>
-              <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-white">
+              <h1 className="text-[22px] leading-tight font-extrabold tracking-tight text-foreground">
                 Tutor Dashboard
               </h1>
-              <p className="mt-1.5 text-[11px] text-gray-500">
+              <p className="mt-1.5 text-[11px] text-muted-foreground">
                 Manage your tuitions, applicants and earnings.
               </p>
             </div>
@@ -148,15 +148,15 @@ export default function TeacherDashboardPage() {
           ].map((card) => (
             <div
               key={card.title}
-              className="flex h-full flex-col rounded-2xl border border-white/[0.07] bg-[#10191D] p-5"
+              className="flex h-full flex-col rounded-2xl border border-border bg-card p-5"
             >
-              <h2 className="text-[14px] font-extrabold text-white">{card.title}</h2>
-              <p className="mt-2 flex-1 text-[12px] leading-relaxed text-gray-400">
+              <h2 className="text-[14px] font-extrabold text-foreground">{card.title}</h2>
+              <p className="mt-2 flex-1 text-[12px] leading-relaxed text-muted-foreground">
                 {card.description}
               </p>
               <Link
                 href={card.href}
-                className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#B6F70B] hover:text-[#C9FF42]"
+                className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold text-brand hover:text-brand"
               >
                 {card.cta} <ArrowRight className="h-3.5 w-3.5" />
               </Link>

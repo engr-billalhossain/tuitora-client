@@ -59,10 +59,10 @@ const HIGHLIGHTS = [
 function DetailSkeleton() {
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 lg:px-12">
-      <div className="h-4 w-56 animate-pulse rounded bg-white/5" />
+      <div className="h-4 w-56 animate-pulse rounded bg-foreground/5" />
       <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
-        <div className="h-[520px] animate-pulse rounded-2xl bg-[#10191D]" />
-        <div className="h-[360px] animate-pulse rounded-2xl bg-[#10191D]" />
+        <div className="h-[520px] animate-pulse rounded-2xl bg-card" />
+        <div className="h-[360px] animate-pulse rounded-2xl bg-card" />
       </div>
     </div>
   );
@@ -160,13 +160,13 @@ export function TuitionDetails() {
 
   if (!tuition) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#080D0F] px-4 text-white">
+      <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 text-foreground">
         <div className="max-w-md text-center">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#B6F70B]/20 bg-[#B6F70B]/5">
-            <Search className="h-7 w-7 text-[#B6F70B]" />
+            <Search className="h-7 w-7 text-brand" />
           </span>
           <h1 className="mt-5 text-[20px] font-extrabold">Tuition not found</h1>
-          <p className="mt-2 text-[12px] leading-relaxed text-gray-400">
+          <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">
             This tuition may have been removed, or the link is incorrect. Browse
             the full catalogue to find something similar.
           </p>
@@ -201,32 +201,32 @@ export function TuitionDetails() {
     .slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-[#080D0F] pb-16 text-white">
+    <div className="min-h-screen bg-background pb-16 text-foreground">
       <div className="mx-auto max-w-[1280px] px-5 pt-8 sm:px-8 lg:px-10">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-gray-500"
+          className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-muted-foreground"
         >
-          <Link href="/" className="transition-colors hover:text-[#B6F70B]">
+          <Link href="/" className="transition-colors hover:text-brand">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <Link
             href="/tuitions"
-            className="transition-colors hover:text-[#B6F70B]"
+            className="transition-colors hover:text-brand"
           >
             Browse Tuitions
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <span className="max-w-[280px] truncate text-gray-300">
+          <span className="max-w-[280px] truncate text-foreground/80">
             {tuition.title}
           </span>
         </nav>
 
         <Link
           href="/tuitions"
-          className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#B6F70B] transition-colors hover:text-[#C9FF42]"
+          className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-brand transition-colors hover:text-brand"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to results
         </Link>
@@ -237,7 +237,7 @@ export function TuitionDetails() {
             {/* Hero card */}
             <article
               style={bannerBackgroundStyle(tuition.bannerUrl)}
-              className="overflow-hidden rounded-3xl border border-white/[0.07] bg-[#141C21] p-6 shadow-[0_12px_40px_rgba(0,0,0,0.12)] sm:p-8"
+              className="overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-[0_12px_40px_rgba(0,0,0,0.12)] sm:p-8"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex min-w-0 items-start gap-3">
@@ -248,20 +248,20 @@ export function TuitionDetails() {
                   />
                   <div className="min-w-0">
                     <div className="flex flex-wrap gap-1.5">
-                      <span className="rounded-md border border-[#B6F70B]/25 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-[#B6F70B]">
+                      <span className="rounded-md border border-[#B6F70B]/25 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-brand">
                         {tuition.classLevel}
                       </span>
-                      <span className="rounded-md border border-white/10 bg-[#1B252B] px-2 py-0.5 text-[10px] font-semibold text-gray-300">
+                      <span className="rounded-md border border-border bg-secondary px-2 py-0.5 text-[10px] font-semibold text-foreground/80">
                         {tuition.subject}
                       </span>
                       {tuition.status === "approved" && (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-[#B6F70B]/25 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-[#B6F70B]">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-[#B6F70B]/25 bg-[#B6F70B]/10 px-2 py-0.5 text-[10px] font-bold text-brand">
                           <CheckCircle2 className="h-2.5 w-2.5" />
                           Approved
                         </span>
                       )}
                     </div>
-                    <h1 className="mt-2 text-2xl leading-snug font-extrabold tracking-tight text-white sm:text-3xl">
+                    <h1 className="mt-2 text-2xl leading-snug font-extrabold tracking-tight text-foreground sm:text-3xl">
                       {tuition.title}
                     </h1>
                   </div>
@@ -278,7 +278,7 @@ export function TuitionDetails() {
                   }}
                   aria-label={favorite ? "Remove from wishlist" : "Add to wishlist"}
                   aria-pressed={favorite}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#0F171B] text-gray-500 transition-colors hover:border-rose-400/40 hover:text-rose-400"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-colors hover:border-rose-400/40 hover:text-rose-400"
                 >
                   <Heart
                     className={cn(
@@ -289,7 +289,7 @@ export function TuitionDetails() {
                 </button>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-border pt-6">
                 <div className="flex items-center gap-2.5">
                   <TutorAvatar
                     name={tuition.tutorName}
@@ -297,13 +297,13 @@ export function TuitionDetails() {
                     className="h-10 w-10 text-xs"
                   />
                   <div>
-                    <p className="flex items-center gap-1.5 text-[13px] font-bold text-white">
+                    <p className="flex items-center gap-1.5 text-[13px] font-bold text-foreground">
                       {tuition.tutorName}
                       {tuition.verified && (
-                        <BadgeCheck className="h-4 w-4 text-[#B6F70B]" />
+                        <BadgeCheck className="h-4 w-4 text-brand" />
                       )}
                     </p>
-                    <p className="flex items-center gap-1 text-[10px] font-semibold text-gray-400">
+                    <p className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground">
                       {tuition.rating !== null ? (
                         <>
                           <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
@@ -311,35 +311,35 @@ export function TuitionDetails() {
                             {tuition.rating.toFixed(1)}
                           </span>
                           {tuition.reviews > 0 && (
-                            <span className="font-normal text-gray-500">
+                            <span className="font-normal text-muted-foreground">
                               ({tuition.reviews} reviews)
                             </span>
                           )}
                         </>
                       ) : (
-                        <span className="font-normal text-gray-500">
+                        <span className="font-normal text-muted-foreground">
                           New tutor
                         </span>
                       )}
                     </p>
                   </div>
                 </div>
-                <span className="hidden h-8 w-px bg-white/10 sm:block" />
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-gray-300">
+                <span className="hidden h-8 w-px bg-foreground/10 sm:block" />
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-foreground/80">
                   <span className="inline-flex items-center gap-1.5">
                     {isOnline ? (
-                      <Video className="h-4 w-4 text-[#B6F70B]" />
+                      <Video className="h-4 w-4 text-brand" />
                     ) : (
-                      <MapPin className="h-4 w-4 text-[#B6F70B]" />
+                      <MapPin className="h-4 w-4 text-brand" />
                     )}
                     {isOnline ? "Online" : "In person"}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <CalendarDays className="h-4 w-4 text-[#B6F70B]" />
+                    <CalendarDays className="h-4 w-4 text-brand" />
                     {tuition.days}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-[#B6F70B]" />
+                    <MapPin className="h-4 w-4 text-brand" />
                     {tuition.location}
                   </span>
                 </div>
@@ -347,25 +347,25 @@ export function TuitionDetails() {
             </article>
 
             {/* About */}
-            <section className="rounded-2xl border border-white/[0.07] bg-[#10191D] p-5 sm:p-6">
-              <h2 className="flex items-center gap-2 text-[15px] font-extrabold text-white">
-                <BookOpen className="h-4 w-4 text-[#B6F70B]" />
+            <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 text-[15px] font-extrabold text-foreground">
+                <BookOpen className="h-4 w-4 text-brand" />
                 About this tuition
               </h2>
-              <p className="mt-3 text-sm leading-7 text-gray-400">
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
                 {tuition.description || "No description was provided for this tuition."}
               </p>
 
-              <h3 className="mt-6 text-[13px] font-extrabold text-white">
+              <h3 className="mt-6 text-[13px] font-extrabold text-foreground">
                 What you&apos;ll get
               </h3>
               <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {HIGHLIGHTS.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 text-[11px] leading-relaxed text-gray-300"
+                    className="flex items-start gap-2 text-[11px] leading-relaxed text-foreground/80"
                   >
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
                     {item}
                   </li>
                 ))}
@@ -373,8 +373,8 @@ export function TuitionDetails() {
             </section>
 
             {/* Class details */}
-            <section className="rounded-2xl border border-white/[0.07] bg-[#10191D] p-5 sm:p-6">
-              <h2 className="text-[15px] font-extrabold text-white">
+            <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <h2 className="text-[15px] font-extrabold text-foreground">
                 Class details
               </h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -412,16 +412,16 @@ export function TuitionDetails() {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-[#141C21] p-3"
+                    className="flex items-start gap-3 rounded-xl border border-border bg-card p-3"
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#B6F70B]/20 bg-[#B6F70B]/5">
-                      <item.icon className="h-4 w-4 text-[#B6F70B]" />
+                      <item.icon className="h-4 w-4 text-brand" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[10px] font-semibold text-gray-500">
+                      <p className="text-[10px] font-semibold text-muted-foreground">
                         {item.label}
                       </p>
-                      <p className="mt-0.5 text-[11px] font-bold text-gray-200">
+                      <p className="mt-0.5 text-[11px] font-bold text-foreground/80">
                         {item.value}
                       </p>
                     </div>
@@ -431,12 +431,12 @@ export function TuitionDetails() {
             </section>
 
             {/* Available slots */}
-            <section className="rounded-2xl border border-white/[0.07] bg-[#10191D] p-5 sm:p-6">
-              <h2 className="flex items-center gap-2 text-base font-extrabold text-white">
-                <Clock3 className="h-4 w-4 text-[#B6F70B]" />
+            <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 text-base font-extrabold text-foreground">
+                <Clock3 className="h-4 w-4 text-brand" />
                 Available time slots
               </h2>
-              <p className="mt-1 text-[11px] text-gray-500">
+              <p className="mt-1 text-[11px] text-muted-foreground">
                 Select one of the open slots before applying. Booked slots are
                 never shown.
               </p>
@@ -446,11 +446,11 @@ export function TuitionDetails() {
                     key={slot.id}
                     className="rounded-xl border border-[#B6F70B]/20 bg-[#B6F70B]/[0.04] p-3"
                   >
-                    <p className="text-[11px] font-bold text-white">{slot.label}</p>
-                    <p className="mt-1 text-[10px] font-semibold text-[#B6F70B]">
+                    <p className="text-[11px] font-bold text-foreground">{slot.label}</p>
+                    <p className="mt-1 text-[10px] font-semibold text-brand">
                       {slot.start} – {slot.end}
                     </p>
-                    <p className="mt-0.5 text-[10px] text-gray-500">
+                    <p className="mt-0.5 text-[10px] text-muted-foreground">
                       {slot.duration}
                     </p>
                   </div>
@@ -459,8 +459,8 @@ export function TuitionDetails() {
             </section>
 
             {/* Tutor */}
-            <section className="rounded-2xl border border-white/[0.07] bg-[#10191D] p-5 sm:p-6">
-              <h2 className="text-base font-extrabold text-white">
+            <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <h2 className="text-base font-extrabold text-foreground">
                 About the tutor
               </h2>
               <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -470,13 +470,13 @@ export function TuitionDetails() {
                   className="h-14 w-14 text-sm"
                 />
                 <div className="min-w-0">
-                  <p className="flex items-center gap-1.5 text-[15px] font-extrabold text-white">
+                  <p className="flex items-center gap-1.5 text-[15px] font-extrabold text-foreground">
                     {tuition.tutorName}
                     {tuition.verified && (
-                      <BadgeCheck className="h-4 w-4 text-[#B6F70B]" />
+                      <BadgeCheck className="h-4 w-4 text-brand" />
                     )}
                   </p>
-                  <p className="mt-1 text-[11px] text-gray-400">
+                  <p className="mt-1 text-[11px] text-muted-foreground">
                     {tuition.verified ? "Verified tutor" : "Tutor"} ·{" "}
                     {tuition.reviews > 0
                       ? `${tuition.reviews} student reviews`
@@ -484,7 +484,7 @@ export function TuitionDetails() {
                   </p>
                 </div>
               </div>
-              <p className="mt-4 text-[12px] leading-[1.8] text-gray-400">
+              <p className="mt-4 text-[12px] leading-[1.8] text-muted-foreground">
                 This tuition covers {tuition.subject} for{" "}
                 {tuition.classLevel} students. Additional tutor profile details
                 are not available yet.
@@ -493,17 +493,17 @@ export function TuitionDetails() {
 
             {/* Review — only after the tutor adds this student to the course */}
             {isStudent && isEnrolled && (
-              <section className="rounded-2xl border border-white/[0.07] bg-[#10191D] p-5 sm:p-6">
-                <h2 className="flex items-center gap-2 text-[15px] font-extrabold text-white">
-                  <Star className="h-4 w-4 text-[#B6F70B]" />
+              <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+                <h2 className="flex items-center gap-2 text-[15px] font-extrabold text-foreground">
+                  <Star className="h-4 w-4 text-brand" />
                   Review {tuition.tutorName}
                 </h2>
-                <p className="mt-1 text-[11px] text-gray-500">
+                <p className="mt-1 text-[11px] text-muted-foreground">
                   You joined this course. Share your experience with other students.
                 </p>
                 <div className="mt-4">
                   {alreadyReviewed ? (
-                    <p className="flex items-center gap-2 rounded-xl border border-[#B6F70B]/25 bg-[#B6F70B]/5 px-4 py-3 text-[12px] font-semibold text-[#B6F70B]">
+                    <p className="flex items-center gap-2 rounded-xl border border-[#B6F70B]/25 bg-[#B6F70B]/5 px-4 py-3 text-[12px] font-semibold text-brand">
                       <CheckCircle2 className="h-4 w-4" />
                       You have already reviewed this tutor. Thank you!
                     </p>
@@ -523,18 +523,18 @@ export function TuitionDetails() {
 
           {/* Booking sidebar */}
           <aside className="lg:sticky lg:top-[86px]">
-            <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#141C21] shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
-              <div className="border-b border-white/[0.06] bg-[#B6F70B]/5 p-5">
-                <p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
+              <div className="border-b border-border bg-[#B6F70B]/5 p-5">
+                <p className="text-[10px] font-bold tracking-wide text-muted-foreground uppercase">
                   Monthly fee
                 </p>
-                <p className="mt-1 text-[30px] leading-none font-extrabold tracking-tight text-white">
+                <p className="mt-1 text-[30px] leading-none font-extrabold tracking-tight text-foreground">
                   ${tuition.fee}
-                  <span className="ml-1 text-[12px] font-semibold text-gray-400">
+                  <span className="ml-1 text-[12px] font-semibold text-muted-foreground">
                     / month
                   </span>
                 </p>
-                <p className="mt-2 flex items-center gap-1.5 text-[10px] font-semibold text-[#B6F70B]">
+                <p className="mt-2 flex items-center gap-1.5 text-[10px] font-semibold text-brand">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   No payment until the tutor confirms
                 </p>
@@ -552,9 +552,9 @@ export function TuitionDetails() {
                   ].map((item) => (
                     <li
                       key={item.label}
-                      className="flex items-start gap-2.5 text-[11px] font-semibold text-gray-300"
+                      className="flex items-start gap-2.5 text-[11px] font-semibold text-foreground/80"
                     >
-                      <item.icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B6F70B]" />
+                      <item.icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
                       {item.label}
                     </li>
                   ))}
@@ -572,7 +572,7 @@ export function TuitionDetails() {
                       <button
                         type="button"
                         disabled
-                        className="mt-3 inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[12px] font-bold text-gray-500"
+                        className="mt-3 inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-xl border border-border bg-foreground/5 text-[12px] font-bold text-muted-foreground"
                       >
                         Apply Now (Students only)
                       </button>
@@ -580,7 +580,7 @@ export function TuitionDetails() {
                   )}
                 </div>
 
-                <p className="mt-3 text-center text-[10px] leading-relaxed text-gray-500">
+                <p className="mt-3 text-center text-[10px] leading-relaxed text-muted-foreground">
                   Booking requests can only be sent by signed-in students.
                 </p>
 
@@ -593,7 +593,7 @@ export function TuitionDetails() {
         {/* Related */}
         {related.length > 0 && (
           <section className="mt-10">
-            <h2 className="text-[16px] font-extrabold text-white">
+            <h2 className="text-[16px] font-extrabold text-foreground">
               More tuitions like this
             </h2>
             <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
