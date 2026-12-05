@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
 
 import { useSession } from "@/lib/auth-client"
@@ -30,6 +31,7 @@ const adminNavLinks: NavLink[] = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = usePathname()
   const { data: session, isPending } = useSession()
   // One theme source for the whole app (landing pages + dashboard). The
   // previous local classList toggle could desync from next-themes / the `d`
@@ -59,7 +61,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b shadow-sm transition-colors duration-300 ${headerStyle}`}
+      className={`sticky top-0 z-50 w-full border-b shadow-sm backdrop-blur-xl transition-colors duration-300 ${headerStyle}`}
     >
       <nav className="mx-auto flex h-[66px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         {/* LOGO */}
@@ -89,23 +91,34 @@ export default function Navbar() {
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <div className="hidden items-center gap-7 lg:flex">
-          {navLinks.map((link, index) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={link.disabled ? (event) => event.preventDefault() : undefined}
-              className={`relative py-6 text-[13px] font-semibold transition-colors duration-200 ${
-                link.disabled
-                  ? "cursor-not-allowed opacity-60"
-                  : index === 0
-                    ? "text-[#B6F70B]"
-                    : navText
-              }`}
-            >
-              {link.name}
-            </Link>
-          ))}
+        <div className="hidden items-center gap-5 xl:flex">
+          {navLinks.map((link) => {
+            const active =
+              !link.disabled &&
+              (pathname === link.href ||
+                (link.href !== "/" && pathname.startsWith(`${link.href}/`)))
+
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                onClick={link.disabled ? (event) => event.preventDefault() : undefined}
+                className={`group relative py-6 text-[13px] font-semibold transition-colors duration-200 ${
+                  link.disabled
+                    ? "cursor-not-allowed opacity-60"
+                    : active
+                      ? "text-[#B6F70B]"
+                      : navText
+                }`}
+              >
+                {link.name}
+                {active && (
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#B6F70B]" />
+                )}
+              </Link>
+            )
+          })}
         </div>
 
         {/* RIGHT ACTIONS */}
@@ -115,7 +128,7 @@ export default function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle light and dark mode"
-            className={`flex h-9 items-center gap-1 rounded-full border p-1 transition-all duration-300 ${
+            className={`flex h-10 items-center gap-1 rounded-full border p-1 transition-all duration-300 ${
               isDark
                 ? "border-white/15 bg-[#11191C]"
                 : "border-gray-200 bg-gray-100"
@@ -187,9 +200,10 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation menu"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-controls="primary-navigation"
             aria-expanded={menuOpen}
-            className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors lg:hidden ${
+            className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors xl:hidden ${
               isDark
                 ? "border-white/15 text-white"
                 : "border-gray-200 text-gray-800"
@@ -223,31 +237,40 @@ export default function Navbar() {
       {/* MOBILE NAVIGATION */}
       {menuOpen && (
         <div
-          className={`border-t px-5 py-5 lg:hidden ${
+          id="primary-navigation"
+          className={`border-t px-5 py-4 shadow-lg xl:hidden ${
             isDark ? "border-white/10 bg-[#080D0F]" : "border-gray-200 bg-white"
           }`}
         >
           <div className="flex flex-col gap-1">
-            {navLinks.map((link, index) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={
-                  link.disabled
-                    ? (event) => event.preventDefault()
-                    : () => setMenuOpen(false)
-                }
-                className={`rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${
-                  link.disabled
-                    ? "cursor-not-allowed opacity-60"
-                    : index === 0
-                      ? "bg-[#B6F70B]/10 text-[#78B900]"
-                      : navText
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const active =
+                !link.disabled &&
+                (pathname === link.href ||
+                  (link.href !== "/" && pathname.startsWith(`${link.href}/`)))
+
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={
+                    link.disabled
+                      ? (event) => event.preventDefault()
+                      : () => setMenuOpen(false)
+                  }
+                  className={`rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                    link.disabled
+                      ? "cursor-not-allowed opacity-60"
+                      : active
+                        ? "bg-[#B6F70B]/10 text-[#78B900]"
+                        : navText
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              )
+            })}
           </div>
 
           {/* MOBILE AUTH AREA */}

@@ -131,18 +131,18 @@ export function TopTutorsAndReviews() {
     .slice(0, 4);
 
   return (
-    <section className="w-full border-t border-white/[0.05] bg-[#0B1215] px-6 py-10 text-white sm:px-10 lg:px-14">
-      <div className="mx-auto max-w-[1440px]">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+    <section className="w-full border-t border-white/[0.05] bg-[#0B1215] px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-14">
+      <div className="mx-auto max-w-[1280px]">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-[11px] font-bold tracking-wide text-[#B6F70B] uppercase">
               <Trophy className="h-4 w-4" />
               Rated by students
             </div>
-            <h2 className="mt-2 text-[22px] font-extrabold tracking-tight sm:text-[26px]">
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
               Top 6 Tutors
             </h2>
-            <p className="mt-1.5 text-[12px] text-gray-400">
+            <p className="mt-2 text-sm leading-6 text-gray-400">
               Ranked by real reviews from students who joined their courses.
             </p>
           </div>
@@ -150,7 +150,7 @@ export function TopTutorsAndReviews() {
             href="/tuitions"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "h-9 rounded-full border-[#B6F70B]/50 bg-transparent px-4 text-[11px] font-bold text-[#B6F70B] hover:bg-[#B6F70B]/10 hover:text-[#C9FF42]"
+              "h-10 rounded-full border-[#B6F70B]/50 bg-transparent px-4 text-xs font-bold text-[#B6F70B] hover:bg-[#B6F70B]/10 hover:text-[#C9FF42]"
             )}
           >
             Find a tutor <ArrowRight className="h-3.5 w-3.5" />
@@ -176,11 +176,11 @@ export function TopTutorsAndReviews() {
             </CardContent>
           </Card>
         ) : (
-          <div className="mt-6 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_330px]">
+          <div className="mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
             {/* Top tutors */}
             <Card className="rounded-2xl border-white/[0.07] bg-[#10191D] py-0 shadow-none">
               <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2 text-[13px] font-extrabold text-white">
+                <CardTitle className="flex items-center gap-2 text-sm font-extrabold text-white">
                   <BadgeCheck className="h-4 w-4 text-[#B6F70B]" />
                   Highest rated tutors
                 </CardTitle>
@@ -238,7 +238,7 @@ export function TopTutorsAndReviews() {
             {/* Best student reviews — sidebar */}
             <Card className="rounded-2xl border-white/[0.07] bg-[#10191D] py-0 shadow-none">
               <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2 text-[13px] font-extrabold text-white">
+                <CardTitle className="flex items-center gap-2 text-sm font-extrabold text-white">
                   <MessageSquareQuote className="h-4 w-4 text-[#B6F70B]" />
                   Student Reviews
                 </CardTitle>
@@ -247,13 +247,13 @@ export function TopTutorsAndReviews() {
                 {bestReviews.map((review) => (
                   <article
                     key={review.id}
-                    className="rounded-xl border border-white/[0.06] bg-[#0D1417] p-3"
+                    className="rounded-xl border border-white/[0.06] bg-[#0D1417] p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <Stars value={review.rating} />
                       <Quote className="h-3.5 w-3.5 text-[#B6F70B]/50" />
                     </div>
-                    <p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-gray-300">
+                    <p className="mt-3 line-clamp-3 text-xs leading-6 text-gray-300">
                       “{review.comment}”
                     </p>
                     <div className="mt-2.5 flex items-center justify-between gap-2">

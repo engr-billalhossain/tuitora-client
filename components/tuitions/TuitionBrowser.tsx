@@ -74,7 +74,7 @@ function FilterSection({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center justify-between text-[12px] font-bold text-[#0B1100] dark:text-white"
+        className="flex w-full items-center justify-between text-[13px] font-bold text-[#0B1100] dark:text-white"
       >
         {title}
         <ChevronDown
@@ -101,7 +101,7 @@ function FilterCheckbox({
   onChange: () => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2.5 rounded-lg py-0.5 text-[11px] font-semibold text-[#424B50] transition-colors hover:text-[#0B1100] dark:text-gray-300 dark:hover:text-white">
+    <label className="flex cursor-pointer items-center gap-2.5 rounded-lg py-1 text-xs font-semibold text-[#424B50] transition-colors hover:text-[#0B1100] dark:text-gray-300 dark:hover:text-white">
       <input
         type="checkbox"
         checked={checked}
@@ -110,7 +110,7 @@ function FilterCheckbox({
       />
       <span className="min-w-0 flex-1">{label}</span>
       {count !== undefined && (
-        <span className="text-[10px] font-semibold text-gray-500">{count}</span>
+        <span className="text-[11px] font-semibold text-gray-500">{count}</span>
       )}
     </label>
   );
@@ -141,7 +141,7 @@ function Select({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className={cn(
-          "h-10 w-full min-w-0 appearance-none rounded-xl border border-[#0B1100]/10 bg-white pr-9 text-[11px] font-semibold text-[#101418] outline-none transition-colors focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-200",
+          "h-12 w-full min-w-0 appearance-none rounded-xl border border-[#0B1100]/10 bg-white pr-9 text-xs font-semibold text-[#101418] outline-none transition-colors focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-200",
           Icon ? "pl-9" : "pl-3"
         )}
       >
@@ -292,16 +292,16 @@ export function TuitionBrowser({
 
   return (
     <div className="min-h-screen bg-[#F3F7F1] pb-16 text-[#0B1100] transition-colors duration-300 dark:bg-[#080D0F] dark:text-white">
-      <div className="mx-auto max-w-[1440px] px-4 pt-7 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-5 pt-9 sm:px-8 lg:px-10">
         {/* Page heading */}
-        <div className="mb-5">
-          <p className="text-[11px] font-bold tracking-[0.16em] text-[#78B900] uppercase dark:text-[#B6F70B]">
+        <div className="mb-7">
+          <p className="text-xs font-bold tracking-[0.16em] text-[#78B900] uppercase dark:text-[#B6F70B]">
             Explore tuitions
           </p>
-          <h1 className="mt-1.5 text-[26px] leading-tight font-extrabold tracking-tight sm:text-[30px]">
+          <h1 className="mt-2 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
             Find a tuition that fits you
           </h1>
-          <p className="mt-1.5 text-[12px] text-[#5A666B] dark:text-gray-400">
+          <p className="mt-2 text-sm leading-6 text-[#5A666B] dark:text-gray-400">
             Browse all posted tuitions, compare details and request a booking
             in a few clicks.
           </p>
@@ -313,7 +313,7 @@ export function TuitionBrowser({
             event.preventDefault();
             applyFilters();
           }}
-          className="rounded-2xl border border-[#0B1100]/10 bg-white p-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.04)] sm:p-3 dark:border-white/[0.07] dark:bg-[#10191D] dark:shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
+          className="rounded-3xl border border-[#0B1100]/10 bg-white p-3 shadow-[0_8px_32px_rgba(0,0,0,0.04)] sm:p-4 dark:border-white/[0.07] dark:bg-[#10191D] dark:shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
         >
           <div className="grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
             <div className="relative flex items-center">
@@ -324,7 +324,7 @@ export function TuitionBrowser({
                 onChange={(event) => updateDraft("query", event.target.value)}
                 placeholder="Search by subject, class, location or tutor name..."
                 aria-label="Search tuitions"
-                className="h-10 w-full rounded-xl border border-[#0B1100]/10 bg-[#F7F9F5] pr-3 pl-9 text-[11px] text-[#101418] outline-none transition-colors placeholder:text-gray-500 focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-200"
+                className="h-12 w-full rounded-xl border border-[#0B1100]/10 bg-[#F7F9F5] pr-3 pl-9 text-xs text-[#101418] outline-none transition-colors placeholder:text-gray-500 focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-200"
               />
             </div>
             <Select
@@ -350,7 +350,7 @@ export function TuitionBrowser({
             />
             <button
               type="submit"
-              className="flex h-10 items-center justify-center gap-2 rounded-xl bg-[#B6F70B] px-6 text-[12px] font-extrabold text-[#0B1100] transition-colors hover:bg-[#C9FF42]"
+              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#B6F70B] px-6 text-sm font-extrabold text-[#0B1100] transition-colors hover:bg-[#C9FF42]"
             >
               <Search className="h-4 w-4" />
               Search
@@ -359,18 +359,18 @@ export function TuitionBrowser({
         </form>
 
         {/* Filters + results */}
-        <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+        <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
           {/* Sidebar */}
           <aside className="rounded-2xl border border-[#0B1100]/10 bg-white p-4 shadow-[0_8px_32px_rgba(0,0,0,0.03)] lg:sticky lg:top-[86px] dark:border-white/[0.07] dark:bg-[#10191D] dark:shadow-[0_8px_32px_rgba(0,0,0,0.2)]">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-[13px] font-extrabold">
+              <h2 className="flex items-center gap-2 text-sm font-extrabold">
                 <SlidersHorizontal className="h-4 w-4 text-[#78B900] dark:text-[#B6F70B]" />
                 Filters
               </h2>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="text-[11px] font-bold text-[#78B900] transition-colors hover:text-[#C9FF42] dark:text-[#B6F70B]"
+                className="text-xs font-bold text-[#78B900] transition-colors hover:text-[#C9FF42] dark:text-[#B6F70B]"
               >
                 Reset
               </button>
@@ -491,7 +491,7 @@ export function TuitionBrowser({
                     aria-label="Filter by days per week"
                     value={draft.days}
                     onChange={(event) => updateDraft("days", event.target.value)}
-                    className="h-9 w-full appearance-none rounded-lg border border-[#0B1100]/10 bg-[#F7F9F5] pr-8 pl-8 text-[11px] font-semibold outline-none focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21]"
+                    className="h-10 w-full appearance-none rounded-lg border border-[#0B1100]/10 bg-[#F7F9F5] pr-8 pl-8 text-xs font-semibold outline-none focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21]"
                   >
                     {DAY_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -526,7 +526,7 @@ export function TuitionBrowser({
                           )
                         }
                         className={cn(
-                          "rounded-full border px-2.5 py-1 text-[10px] font-bold transition-colors",
+                          "rounded-full border px-3 py-1.5 text-[11px] font-bold transition-colors",
                           active
                             ? "border-[#B6F70B]/50 bg-[#B6F70B]/10 text-[#78B900] dark:text-[#B6F70B]"
                             : "border-[#0B1100]/10 bg-[#F7F9F5] text-[#5A666B] hover:text-[#0B1100] dark:border-white/10 dark:bg-[#141C21] dark:text-gray-400 dark:hover:text-white"
@@ -543,7 +543,7 @@ export function TuitionBrowser({
             <button
               type="button"
               onClick={applyFilters}
-              className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#B6F70B] text-[12px] font-extrabold text-[#0B1100] transition-colors hover:bg-[#C9FF42]"
+              className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#B6F70B] text-[13px] font-extrabold text-[#0B1100] transition-colors hover:bg-[#C9FF42]"
             >
               <Filter className="h-4 w-4" />
               Apply Filters
@@ -555,7 +555,7 @@ export function TuitionBrowser({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p
                 className={cn(
-                  "text-[11px] font-semibold text-[#5A666B] dark:text-gray-400",
+                  "text-xs font-semibold text-[#5A666B] dark:text-gray-400",
                   isPending && "opacity-60"
                 )}
               >
@@ -572,7 +572,7 @@ export function TuitionBrowser({
                 )}
               </p>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-semibold text-gray-500">
+                <span className="text-xs font-semibold text-gray-500">
                   Sort by:
                 </span>
                 <div className="relative">
@@ -580,7 +580,7 @@ export function TuitionBrowser({
                     aria-label="Sort tuitions"
                     value={draft.sort}
                     onChange={(event) => changeSort(event.target.value)}
-                    className="h-9 appearance-none rounded-lg border border-[#0B1100]/10 bg-white pr-8 pl-3 text-[11px] font-semibold outline-none focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-200"
+                    className="h-10 appearance-none rounded-lg border border-[#0B1100]/10 bg-white pr-8 pl-3 text-xs font-semibold outline-none focus:border-[#B6F70B]/50 dark:border-white/10 dark:bg-[#141C21] dark:text-gray-200"
                   >
                     {sortSelectOptions.map((option) => (
                       <option key={option.value} value={option.value}>

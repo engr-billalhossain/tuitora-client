@@ -83,43 +83,43 @@ export default function Banner() {
 
       <div className="pointer-events-none absolute bottom-0 left-0 h-[300px] w-[300px] rounded-full bg-[#B6F70B]/5 blur-[100px]" />
 
-      <div className="relative mx-auto max-w-[1440px] px-6 pt-8 pb-7 sm:px-10 lg:px-14">
+      <div className="relative mx-auto max-w-[1440px] px-5 pt-10 pb-8 sm:px-8 sm:pt-12 lg:px-14 lg:pt-14 lg:pb-10">
         {/* =================================
             HERO SECTION
         ================================= */}
 
-        <div className="grid items-center gap-5 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="grid items-center gap-7 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
           {/* Left Content */}
 
           <div className="relative z-10">
             {/* Badge */}
 
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#B6F70B]/40 bg-[#B6F70B]/5 px-3 py-1.5 text-xs font-medium text-gray-200">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B6F70B]/40 bg-[#B6F70B]/5 px-3.5 py-2 text-xs font-semibold text-gray-200">
               <Search className="h-3.5 w-3.5 text-[#B6F70B]" />
               Smart Tuition & Mentorship Platform
             </div>
 
             {/* Heading */}
 
-            <h1 className="max-w-[570px] text-3xl leading-[1.18] font-extrabold tracking-tight sm:text-4xl lg:text-[38px]">
+            <h1 className="max-w-[620px] text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl lg:text-[52px]">
               Find Your Ideal Tutor or{" "}
               <span className="text-[#B6F70B]">Mentorship Batch</span> Today
             </h1>
 
             {/* Description */}
 
-            <p className="mt-4 max-w-[510px] text-sm leading-[1.65] text-gray-300 sm:text-[13px]">
+            <p className="mt-5 max-w-[510px] text-[15px] leading-7 text-gray-300 sm:text-base">
               Discover verified tutors, quality tuitions and mentorship batches
               for your academic and career goals – online or offline.
             </p>
 
             {/* Action Buttons */}
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button
                 type="button"
                 onClick={() => router.push("/tuitions")}
-                className="h-10 gap-2 rounded-full bg-[#B6F70B] px-5 text-xs font-bold text-black hover:bg-[#C9FF42]"
+                className="h-12 gap-2 rounded-xl bg-[#B6F70B] px-6 text-sm font-bold text-black shadow-[0_8px_24px_rgba(182,247,11,0.16)] hover:bg-[#C9FF42]"
               >
                 Browse Tuitions
                 <span>→</span>
@@ -129,7 +129,7 @@ export default function Banner() {
                 type="button"
                 variant="outline"
                 onClick={() => router.push("/how-it-works")}
-                className="h-10 gap-2 rounded-full border border-[#B6F70B]/70 bg-transparent px-5 text-xs font-semibold text-white hover:bg-[#B6F70B]/10 hover:text-[#B6F70B]"
+                className="h-12 gap-2 rounded-xl border border-[#B6F70B]/50 bg-transparent px-5 text-sm font-semibold text-white hover:bg-[#B6F70B]/10 hover:text-[#B6F70B]"
               >
                 <PlayCircle className="h-4 w-4 text-[#B6F70B]" />
                 How It Works
@@ -139,7 +139,7 @@ export default function Banner() {
 
           {/* Right Illustration */}
 
-          <div className="relative mx-auto h-[260px] w-full max-w-[590px] sm:h-[320px] lg:h-[245px]">
+          <div className="relative mx-auto h-[280px] w-full max-w-[590px] sm:h-[350px] lg:h-[330px]">
             {/* Green Shape */}
 
             <div className="absolute top-5 right-[15%] h-[190px] w-[65%] -skew-x-12 rounded-[45px] bg-gradient-to-br from-[#B6F70B] to-[#527D00] opacity-90 sm:h-[240px]" />
@@ -187,8 +187,8 @@ export default function Banner() {
             SEARCH SECTION
         ================================= */}
 
-        <form onSubmit={handleSearch} className="mt-2">
-          <Card className="overflow-visible rounded-[22px] border border-[#26343A] bg-[#141E23] py-0 shadow-none">
+        <form onSubmit={handleSearch} className="mt-5 lg:mt-8">
+          <Card className="overflow-visible rounded-3xl border border-[#26343A] bg-[#141E23] py-0 shadow-[0_20px_60px_rgba(0,0,0,0.16)]">
             <CardContent className="p-3 sm:p-4">
               <div className="grid grid-cols-1 items-center gap-1 md:grid-cols-[minmax(0,1.35fr)_1px_minmax(0,1fr)_1px_minmax(0,1fr)_auto]">
                 {/* Search Input */}
@@ -276,7 +276,7 @@ export default function Banner() {
 
                 <Button
                   type="submit"
-                  className="h-11 w-full gap-2 rounded-full bg-[#B6F70B] px-6 text-sm font-bold text-black hover:bg-[#C9FF42] md:w-auto"
+                  className="h-12 w-full gap-2 rounded-xl bg-[#B6F70B] px-6 text-sm font-bold text-black hover:bg-[#C9FF42] md:w-auto"
                 >
                   <Search className="h-4 w-4" />
                   Search
@@ -290,7 +290,7 @@ export default function Banner() {
             STATISTICS SECTION
         ================================= */}
 
-        <Card className="mt-3 rounded-[22px] border border-[#1F2C31] bg-[#111B20] py-0 shadow-none">
+        <Card className="mt-4 rounded-3xl border border-[#1F2C31] bg-[#111B20] py-0 shadow-sm">
           <CardContent className="p-3 sm:p-4">
             <div className="grid grid-cols-2 lg:grid-cols-4">
               {statistics.map((stat, index) => {

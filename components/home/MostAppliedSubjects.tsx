@@ -63,31 +63,31 @@ export function MostAppliedSubjects() {
   const max = subjects[0]?.count ?? 1;
 
   return (
-    <section className="w-full bg-[#080D0F] px-6 py-10 text-white sm:px-10 lg:px-14">
-      <div className="mx-auto max-w-[1440px]">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+    <section className="w-full bg-[#080D0F] px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-14">
+      <div className="mx-auto max-w-[1280px]">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-[11px] font-bold tracking-wide text-[#B6F70B] uppercase">
               <TrendingUp className="h-4 w-4" />
               What students are learning
             </div>
-            <h2 className="mt-2 text-[22px] font-extrabold tracking-tight sm:text-[26px]">
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
               Most Applied Subjects
             </h2>
-            <p className="mt-1.5 text-[12px] text-gray-400">
+            <p className="mt-2 text-sm leading-6 text-gray-400">
               Based on real tuition applications from students like you.
             </p>
           </div>
           <Link
             href="/tuitions"
-            className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#B6F70B] transition-colors hover:text-[#C9FF42]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B6F70B] transition-colors hover:text-[#C9FF42]"
           >
             Explore all subjects <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         {loading ? (
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((item) => (
               <div
                 key={item}
@@ -96,7 +96,7 @@ export function MostAppliedSubjects() {
             ))}
           </div>
         ) : subjects.length === 0 ? (
-          <Card className="mt-6 rounded-2xl border border-dashed border-white/10 bg-[#0D1417] py-0 shadow-none">
+          <Card className="mt-8 rounded-2xl border border-dashed border-white/10 bg-[#0D1417] py-0 shadow-none">
             <CardContent className="flex flex-col items-center gap-2 p-8 text-center">
               <Users className="h-6 w-6 text-[#B6F70B]" />
               <p className="text-[13px] font-extrabold text-white">
@@ -108,12 +108,12 @@ export function MostAppliedSubjects() {
             </CardContent>
           </Card>
         ) : (
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {subjects.map((item, index) => (
               <Link
                 key={item.subject}
                 href={`/tuitions?search=${encodeURIComponent(item.subject)}`}
-                className="group rounded-2xl border border-white/[0.07] bg-[#10191D] p-4 transition-colors hover:border-[#B6F70B]/40"
+                className="group rounded-2xl border border-white/[0.07] bg-[#10191D] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B6F70B]/40 hover:shadow-lg"
               >
                 <div className="flex items-center gap-3">
                   <SubjectIconTile
@@ -122,7 +122,7 @@ export function MostAppliedSubjects() {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-[13px] font-extrabold text-white">
+                      <p className="truncate text-sm font-extrabold text-white">
                         {item.subject}
                       </p>
                       <Badge className="border-[#B6F70B]/25 bg-[#B6F70B]/10 text-[10px] font-bold text-[#B6F70B]">

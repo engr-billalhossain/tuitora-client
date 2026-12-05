@@ -2,69 +2,179 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Light Mode */
 :root {
   color-scheme: light;
-  --site-background: #FFFFFF;
+  --site-background: #f7f9f5;
+  --site-foreground: #17211a;
+  --surface: #ffffff;
+  --surface-subtle: #eef3e9;
+  --muted-foreground: #647067;
+  --accent: #b6f70b;
+  --accent-foreground: #101800;
+  --danger: #d73c4a;
   --popover: #ffffff;
-  --popover-foreground: #101418;
-  --border: #e9ece8;
-  --radius: 0.75rem;
+  --popover-foreground: #17211a;
+  --border: #e2e8de;
+  --radius: 1rem;
+  --background: var(--site-background);
+  --foreground: var(--site-foreground);
+  --card: var(--surface);
+  --card-foreground: var(--site-foreground);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-foreground);
+  --secondary: var(--surface-subtle);
+  --secondary-foreground: var(--site-foreground);
+  --muted: var(--surface-subtle);
+  --input: var(--border);
+  --ring: var(--accent);
+  --destructive: var(--danger);
 }
 
-/* Dark Mode */
 .dark {
   color-scheme: dark;
-  --site-background: #050B0E;
+  --site-background: #080d0f;
+  --site-foreground: #f5f7f4;
+  --surface: #10191d;
+  --surface-subtle: #182328;
+  --muted-foreground: #a0aaa3;
+  --accent: #b6f70b;
+  --accent-foreground: #101800;
+  --danger: #fb7185;
   --popover: #11191c;
   --popover-foreground: #f5f7f5;
   --border: rgba(255, 255, 255, 0.1);
 }
 
-/* Entire Website Background */
+@theme inline {
+  --color-background: var(--site-background);
+  --color-foreground: var(--site-foreground);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--site-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-secondary: var(--surface-subtle);
+  --color-secondary-foreground: var(--site-foreground);
+  --color-muted: var(--surface-subtle);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--surface-subtle);
+  --color-accent-foreground: var(--site-foreground);
+  --color-destructive: var(--danger);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+}
+
 html {
   min-height: 100%;
   background-color: var(--site-background);
+  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
   background-color: var(--site-background);
+  color: var(--site-foreground);
+  font-family: var(--font-sans), Inter, sans-serif;
 }
 
-/* -------------------------------------------------------------------------
-   Light-mode bridge for legacy sections that hard-code dark colours.
-   The theme switch is powered by next-themes; these rules make older
-   dark-only surfaces follow it too, without rewriting every component.
-   ------------------------------------------------------------------------- */
+/* Let existing dark-first surfaces keep their hierarchy in light mode. */
 html:not(.dark) [class~="bg-[#080D0F]"],
 html:not(.dark) [class~="bg-[#050B0E]"],
-html:not(.dark) [class~="bg-[#0B1215]"],
-html:not(.dark) [class~="bg-[#0D1518]"],
+html:not(.dark) [class~="bg-[#0B1012]"] {
+  background-color: #f7f9f5 !important;
+}
+
+html:not(.dark) [class~="bg-[#0B1215]"] {
+  background-color: #eef3e9 !important;
+}
+
 html:not(.dark) [class~="bg-[#0D1417]"],
-html:not(.dark) [class~="bg-[#10191D]"],
-html:not(.dark) [class~="bg-[#142025]"],
-html:not(.dark) [class~="bg-[#1B252B]"],
-html:not(.dark) [class~="bg-[#273136]"],
-html:not(.dark) [class~="bg-[#334047]"],
+html:not(.dark) [class~="bg-[#0D1518]"],
 html:not(.dark) [class~="bg-[#0F1519]"],
+html:not(.dark) [class~="bg-[#0F171B]"],
+html:not(.dark) [class~="bg-[#10181C]"],
+html:not(.dark) [class~="bg-[#10191D]"],
+html:not(.dark) [class~="bg-[#11181B]"],
+html:not(.dark) [class~="bg-[#11191C]"],
+html:not(.dark) [class~="bg-[#11191D]"],
+html:not(.dark) [class~="bg-[#11191F]"],
+html:not(.dark) [class~="bg-[#111A1D]"],
+html:not(.dark) [class~="bg-[#111B20]"],
+html:not(.dark) [class~="bg-[#141B1E]"],
+html:not(.dark) [class~="bg-[#141C21]"],
+html:not(.dark) [class~="bg-[#141D23]"],
+html:not(.dark) [class~="bg-[#141E23]"],
+html:not(.dark) [class~="bg-[#142025]"],
+html:not(.dark) [class~="bg-[#142025]/95"] {
+  background-color: #ffffff !important;
+}
+
 html:not(.dark) [class~="bg-[#151D22]"],
-html:not(.dark) [class~="bg-[#1A2329]"] {
-  background-color: #f3f7f1 !important;
+html:not(.dark) [class~="bg-[#182127]"],
+html:not(.dark) [class~="bg-[#182328]"],
+html:not(.dark) [class~="bg-[#1A2327]"],
+html:not(.dark) [class~="bg-[#1A2329]"],
+html:not(.dark) [class~="bg-[#1B252B]"],
+html:not(.dark) [class~="bg-[#1E2A2E]"],
+html:not(.dark) [class~="bg-[#222E35]"],
+html:not(.dark) [class~="bg-[#223039]"],
+html:not(.dark) [class~="bg-[#273136]"],
+html:not(.dark) [class~="bg-[#2A363D]"],
+html:not(.dark) [class~="bg-[#303B42]"],
+html:not(.dark) [class~="bg-[#334047]"] {
+  background-color: #edf2e9 !important;
 }
 
 html:not(.dark) [class~="text-white"] {
-  color: #101418 !important;
+  color: #17211a !important;
 }
 html:not(.dark) [class~="text-gray-200"] {
-  color: #2c363a !important;
+  color: #344139 !important;
 }
 html:not(.dark) [class~="text-gray-300"] {
-  color: #424b50 !important;
+  color: #48544b !important;
 }
 html:not(.dark) [class~="text-gray-400"] {
-  color: #5a666b !important;
+  color: #647067 !important;
+}
+
+html:not(.dark) [class~="text-[#B6F70B]"],
+html:not(.dark) [class~="text-[#76B900]"],
+html:not(.dark) [class~="text-[#78B900]"],
+html:not(.dark) [class~="text-[#C9FF42]"],
+html:not(.dark) [class~="text-[#D9F69A]"] {
+  color: #527b00 !important;
+}
+
+html:not(.dark) [class~="text-[#E8C34A]"],
+html:not(.dark) [class~="text-[#B8860B]"] {
+  color: #795c00 !important;
+}
+
+html:not(.dark) [class~="border-white/5"],
+html:not(.dark) [class~="border-white/10"],
+html:not(.dark) [class~="border-white/15"],
+html:not(.dark) [class~="border-white/20"],
+html:not(.dark) [class~="border-white/[0.05]"],
+html:not(.dark) [class~="border-white/[0.06]"],
+html:not(.dark) [class~="border-white/[0.07]"],
+html:not(.dark) [class~="border-white/[0.08]"],
+html:not(.dark) [class~="border-[#1E2A2E]"],
+html:not(.dark) [class~="border-[#1F2C31]"],
+html:not(.dark) [class~="border-[#26343A]"],
+html:not(.dark) [class~="border-[#273136]"],
+html:not(.dark) [class~="border-[#29383D]"],
+html:not(.dark) [class~="border-[#303B42]"],
+html:not(.dark) [class~="border-[#334047]"] {
+  border-color: #e2e8de !important;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 2px;
 }
 
 /* Subtle entrance animation used on the home-page sections */
@@ -84,8 +194,21 @@ html:not(.dark) [class~="text-gray-400"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .fade-up {
     animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

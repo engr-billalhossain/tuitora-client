@@ -202,11 +202,11 @@ export function TuitionDetails() {
 
   return (
     <div className="min-h-screen bg-[#080D0F] pb-16 text-white">
-      <div className="mx-auto max-w-[1200px] px-4 pt-6 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-5 pt-8 sm:px-8 lg:px-10">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-gray-500"
+          className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-gray-500"
         >
           <Link href="/" className="transition-colors hover:text-[#B6F70B]">
             Home
@@ -226,18 +226,18 @@ export function TuitionDetails() {
 
         <Link
           href="/tuitions"
-          className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#B6F70B] transition-colors hover:text-[#C9FF42]"
+          className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#B6F70B] transition-colors hover:text-[#C9FF42]"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to results
         </Link>
 
-        <div className="mt-4 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
+        <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_330px]">
           {/* Main content */}
           <div className="min-w-0 space-y-5">
             {/* Hero card */}
             <article
               style={bannerBackgroundStyle(tuition.bannerUrl)}
-              className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#141C21] p-5 shadow-[0_10px_40px_rgba(0,0,0,0.25)] sm:p-6"
+              className="overflow-hidden rounded-3xl border border-white/[0.07] bg-[#141C21] p-6 shadow-[0_12px_40px_rgba(0,0,0,0.12)] sm:p-8"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex min-w-0 items-start gap-3">
@@ -261,7 +261,7 @@ export function TuitionDetails() {
                         </span>
                       )}
                     </div>
-                    <h1 className="mt-2 text-[21px] leading-snug font-extrabold tracking-tight text-white sm:text-[25px]">
+                    <h1 className="mt-2 text-2xl leading-snug font-extrabold tracking-tight text-white sm:text-3xl">
                       {tuition.title}
                     </h1>
                   </div>
@@ -289,7 +289,7 @@ export function TuitionDetails() {
                 </button>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-5">
+              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-6">
                 <div className="flex items-center gap-2.5">
                   <TutorAvatar
                     name={tuition.tutorName}
@@ -352,7 +352,7 @@ export function TuitionDetails() {
                 <BookOpen className="h-4 w-4 text-[#B6F70B]" />
                 About this tuition
               </h2>
-              <p className="mt-3 text-[12px] leading-[1.85] text-gray-400">
+              <p className="mt-3 text-sm leading-7 text-gray-400">
                 {tuition.description || "No description was provided for this tuition."}
               </p>
 
@@ -432,7 +432,7 @@ export function TuitionDetails() {
 
             {/* Available slots */}
             <section className="rounded-2xl border border-white/[0.07] bg-[#10191D] p-5 sm:p-6">
-              <h2 className="flex items-center gap-2 text-[15px] font-extrabold text-white">
+              <h2 className="flex items-center gap-2 text-base font-extrabold text-white">
                 <Clock3 className="h-4 w-4 text-[#B6F70B]" />
                 Available time slots
               </h2>
@@ -460,7 +460,7 @@ export function TuitionDetails() {
 
             {/* Tutor */}
             <section className="rounded-2xl border border-white/[0.07] bg-[#10191D] p-5 sm:p-6">
-              <h2 className="text-[15px] font-extrabold text-white">
+              <h2 className="text-base font-extrabold text-white">
                 About the tutor
               </h2>
               <div className="mt-4 flex flex-wrap items-center gap-4">

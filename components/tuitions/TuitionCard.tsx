@@ -81,7 +81,7 @@ export function TuitionCard({
   return (
     <article
       className={cn(
-        "group relative isolate overflow-hidden rounded-[20px] border border-[#0B1100]/10 dark:border-white/[0.07] bg-white dark:bg-[#0D1518] p-4 shadow-[0_8px_30px_rgba(0,0,0,0.28)] transition-colors duration-300 hover:border-[#F5B849]/30"
+        "group relative isolate overflow-hidden rounded-3xl border border-[#0B1100]/10 bg-white p-5 shadow-[0_12px_32px_rgba(17,33,20,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F5B849]/30 hover:shadow-[0_18px_40px_rgba(17,33,20,0.12)] dark:border-white/[0.07] dark:bg-[#0D1518] dark:shadow-[0_8px_30px_rgba(0,0,0,0.28)]"
       )}
     >
       {/* Golden crescent accents in the top-right corner */}
@@ -128,7 +128,7 @@ export function TuitionCard({
                 {tuition.rating !== null ? (
                   <>
                     <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    <span className="text-amber-300">
+                    <span className="text-amber-700 dark:text-amber-300">
                       {tuition.rating.toFixed(1)}
                     </span>
                     {tuition.reviews > 0 && (
@@ -151,7 +151,7 @@ export function TuitionCard({
           <span aria-hidden className="mt-1.5 h-5 w-1 shrink-0 rounded-full bg-[#F5B849]" />
           <Link
             href={`/tuitions/${tuition.id}`}
-            className="line-clamp-2 text-[22px] leading-tight font-extrabold text-[#0B1100] dark:text-white transition-colors hover:text-[#F5B849]"
+            className="line-clamp-2 text-[22px] leading-tight font-extrabold text-[#0B1100] transition-colors hover:text-[#8A5A00] dark:text-white dark:hover:text-[#F5B849]"
           >
             {tuition.title}
           </Link>
@@ -180,8 +180,8 @@ export function TuitionCard({
             className={cn(
               "inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[12px] font-semibold",
               isOnline
-                ? "border-sky-400/25 bg-sky-400/[0.07] text-sky-300"
-                : "border-violet-400/25 bg-violet-400/[0.07] text-violet-300"
+                ? "border-sky-400/25 bg-sky-400/[0.07] text-sky-700 dark:text-sky-300"
+                : "border-violet-400/25 bg-violet-400/[0.07] text-violet-700 dark:text-violet-300"
             )}
           >
             {isOnline ? (
@@ -197,9 +197,9 @@ export function TuitionCard({
             {tuition.days}
           </span>
           <span aria-hidden className="h-5 w-px bg-white/10" />
-          <span className="inline-flex items-center gap-2 rounded-lg border border-[#F5B849]/15 bg-[#F5B849]/[0.07] px-2.5 py-1.5 text-[12px] font-bold text-[#F5B849]">
+          <span className="inline-flex items-center gap-2 rounded-lg border border-[#F5B849]/15 bg-[#F5B849]/[0.07] px-2.5 py-1.5 text-[12px] font-bold text-[#8A5A00] dark:text-[#F5B849]">
             <DollarSign className="h-[18px] w-[18px]" />${tuition.fee}
-            <span className="font-medium text-[#F5B849]/70">/ month</span>
+            <span className="font-medium text-[#8A5A00]/75 dark:text-[#F5B849]/70">/ month</span>
           </span>
           {!isOnline && (
             <span className="text-[12px] text-gray-500">{tuition.location}</span>

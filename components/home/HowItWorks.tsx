@@ -37,28 +37,28 @@ const steps: { icon: LucideIcon; title: string; description: string }[] = [
 
 export function HowItWorks() {
   return (
-    <section className="fade-up w-full border-t border-white/[0.05] bg-[#0B1215] px-6 py-12 text-white sm:px-10 lg:px-14">
-      <div className="mx-auto max-w-[1440px]">
+    <section className="fade-up w-full border-t border-white/[0.05] bg-[#0B1215] px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-14">
+      <div className="mx-auto max-w-[1280px]">
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide text-[#B6F70B] uppercase">
             <Sparkles className="h-4 w-4" />
             Simple by design
           </div>
-          <h2 className="mt-2 text-[22px] font-extrabold tracking-tight sm:text-[26px]">
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
             How MentorLagbe Works
           </h2>
-          <p className="mt-1.5 text-[12px] text-gray-400">
+          <p className="mt-2 text-sm leading-6 text-gray-400">
             From search to your first class in four straightforward steps.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
               <div
                 key={step.title}
-                className="relative flex h-full flex-col rounded-2xl border border-white/[0.07] bg-[#10191D] p-5"
+                className="relative flex h-full flex-col rounded-2xl border border-white/[0.07] bg-[#10191D] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#B6F70B]/25 bg-[#B6F70B]/10 text-[#B6F70B]">
                   <Icon className="h-5 w-5" />
@@ -66,10 +66,10 @@ export function HowItWorks() {
                 <span className="mt-4 text-[11px] font-extrabold tracking-wide text-[#B6F70B]">
                   STEP {index + 1}
                 </span>
-                <h3 className="mt-1 text-[15px] font-extrabold text-white">
+                <h3 className="mt-1 text-lg font-extrabold text-white">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[12px] leading-relaxed text-gray-400">
+                <p className="mt-2 text-sm leading-6 text-gray-400">
                   {step.description}
                 </p>
               </div>
@@ -77,10 +77,10 @@ export function HowItWorks() {
           })}
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-9 text-center">
           <Link
             href="/how-it-works"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#B6F70B] px-6 text-[12px] font-bold text-black transition-colors hover:bg-[#C9FF42]"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#B6F70B] px-6 text-[13px] font-bold text-black transition-colors hover:bg-[#C9FF42]"
           >
             See the full guide <ArrowRight className="h-4 w-4" />
           </Link>

@@ -67,14 +67,14 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="w-full bg-[#080D0F] text-white">
-      <div className="mx-auto max-w-[1440px] px-6 pt-8 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1320px] px-5 pt-10 sm:px-8 lg:px-10 lg:pt-12">
         {/* Top Separator */}
 
         <Separator className="mb-6 bg-[#273136]" />
 
         {/* Main Footer */}
 
-        <div className="grid grid-cols-1 gap-9 pb-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-1 gap-9 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand Section */}
 
           <div className="lg:col-span-3">
